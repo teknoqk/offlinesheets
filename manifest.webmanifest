@@ -1,0 +1,16 @@
+{
+  "name": "Offline Sheets",
+  "short_name": "Offline Sheets",
+  "description": "Edit Excel and Smartsheet exports offline, with scanner support and team merge.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b2229",
+  "theme_color": "#1b2229",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
