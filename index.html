@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Offline Sheets">
+<meta name="apple-mobile-web-app-title" content="Offline Excel">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Offline Sheets</title>
+<title>Offline Excel</title>
 <style>
   :root{
     --bg:#f3f4f2; --panel:#fff; --ink:#15191d; --muted:#5d6670; --line:#d9ddd8; --gline:#e2e5e9;
@@ -317,13 +317,14 @@
   .mbar.low i{background:var(--bad)}
   .linkbtn{border:0;background:none;padding:0;color:var(--act);font-weight:600;cursor:pointer;text-align:left}
   .linkbtn:hover{text-decoration:underline}
+  .appver{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 18px}
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Offline Sheets <span class="tag">OFFLINE</span></div>
+    <div class="brand">Offline Excel <span class="tag">OFFLINE</span></div>
     <div class="status">
       <span class="pill file"><span id="filePill" class="fname">No file open</span><button class="pclose hidden" id="closeWb" title="Close workbook" aria-label="Close workbook">×</button></span>
       <button class="pill user" id="userPill" title="Signed-in user. Tap for settings"><span class="dot"></span><span>—</span></button>
@@ -537,13 +538,14 @@
         <p>Closes the open workbook and removes it and its edits from this device. If anything hasn't been exported or shared, you'll get the chance to save it first. Names, sign-in history and settings are kept.</p>
         <button class="btn danger" data-action="close" data-needs-file>Close workbook…</button>
       </div>
+      <p class="appver" id="appVer"></p>
     </div>
   </section>
 </main>
 
 <div class="login hidden" id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand">Offline Sheets <span class="tag">OFFLINE</span></div>
+    <div class="brand">Offline Excel <span class="tag">OFFLINE</span></div>
     <h2>Sign in</h2>
     <p>Your name goes on every change you make, so the team can see who changed what.</p>
     <label>Name<input id="lgName" type="text" list="lgUsers" autocomplete="name" autocapitalize="words" required></label>
@@ -906,7 +908,7 @@ const Store = (() => {
 
 
 /* =====================================================================
-   Offline Sheets — app
+   Offline Excel — app
    Model:  WB = imported workbook (never changed).  WK[i] = my edits per sheet.
    Edits are keyed by Excel row (er, 0-based) and column (c, 0-based).
    View rows r: r = er + OFF, where OFF = 0 when row 1 is a header row, else 1.
@@ -917,6 +919,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
+const APP_VERSION = "5.2";
 const PASSWORD = "aaa";   // shared sign-in password. Change it here. (A sign-in step, not real security: anyone can read this file.)
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
@@ -2287,7 +2290,7 @@ function download(blob, name){
 /* =====================================================================
    Open / export / share / merge
    ===================================================================== */
-const CHANGE_SHEET = "Offline Sheets Changes";
+const CHANGE_SHEET = "Offline Sheets Changes";   // kept as-is so change files from older versions still merge
 function fingerprint(sheets){
   let s = ""; for (const sh of sheets) s += sh.name + "|" + sh.raw.length + "|" + JSON.stringify(sh.raw[0] || []) + "|" + JSON.stringify(sh.raw[1] || []) + "\n";
   let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -2746,6 +2749,7 @@ function updateUserUI(){
   if (current === "settings") renderSettings();
 }
 function renderSettings(){
+  $("#appVer").textContent = `Offline Excel · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
   $("#stName").value = prefs.current || "";
   $("#stRemember").checked = prefs.remember !== false;
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
