@@ -7,10 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Offline Excel">
+<meta name="apple-mobile-web-app-title" content="Offline Sheets">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Offline Excel</title>
+<title>Offline Sheets</title>
 <style>
   :root{
     --bg:#f3f4f2; --panel:#fff; --ink:#15191d; --muted:#5d6670; --line:#d9ddd8; --gline:#e2e5e9;
@@ -318,13 +318,84 @@
   .linkbtn{border:0;background:none;padding:0;color:var(--act);font-weight:600;cursor:pointer;text-align:left}
   .linkbtn:hover{text-decoration:underline}
   .appver{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 18px}
+
+  /* ---- v5.3: color themes ---- */
+  [data-palette=ocean]{--head:#0c3553;--accent:#4cc3ff;--accent-ink:#032235;--act:#0b6bcb;--bg:#eef3f7;--hdr:#e4edf4;--selhdr:#d4e7f8;--selhdr-ink:#0b4f91;--btn:#0c3553;--sel:rgba(11,107,203,.13)}
+  [data-palette=ocean][data-theme=dark]{--head:#06192a;--act:#61b5ff;--bg:#0a1219;--surface:#121b23;--panel:#121b23;--surface2:#16212b;--hdr:#15212c;--soft:#1d2a36;--selhdr:#16334f;--selhdr-ink:#a6d2ff;--btn:#1d4a6e;--sel:rgba(97,181,255,.2)}
+  [data-palette=forest]{--head:#173d2b;--accent:#8fd694;--accent-ink:#0c2416;--act:#1e7d4f;--bg:#eff3ef;--hdr:#e5ede7;--selhdr:#d6eadc;--selhdr-ink:#145c37;--btn:#173d2b;--sel:rgba(30,125,79,.13)}
+  [data-palette=forest][data-theme=dark]{--head:#08160f;--act:#5ed39a;--bg:#0b120e;--surface:#121a15;--panel:#121a15;--surface2:#16201a;--hdr:#17221c;--soft:#1e2c24;--selhdr:#1b3a2a;--selhdr-ink:#a6e8c4;--btn:#245a40;--sel:rgba(94,211,154,.18)}
+  [data-palette=plum]{--head:#35203f;--accent:#e3a6ff;--accent-ink:#2a0d38;--act:#8a3fc1;--bg:#f4f0f6;--hdr:#ece5f1;--selhdr:#e8d9f4;--selhdr-ink:#6a2a99;--btn:#35203f;--sel:rgba(138,63,193,.13)}
+  [data-palette=plum][data-theme=dark]{--head:#140a1a;--act:#c58bff;--bg:#110c14;--surface:#19131d;--panel:#19131d;--surface2:#1e1723;--hdr:#211a26;--soft:#2a2131;--selhdr:#3a2550;--selhdr-ink:#e0c2ff;--btn:#4c2d5e;--sel:rgba(197,139,255,.2)}
+  [data-palette=sunset]{--head:#4a1d12;--accent:#ff9f43;--accent-ink:#3a1200;--act:#c4471a;--bg:#f7f1ed;--hdr:#f2e7e0;--selhdr:#f8ddce;--selhdr-ink:#9a3412;--btn:#4a1d12;--sel:rgba(196,71,26,.13)}
+  [data-palette=sunset][data-theme=dark]{--head:#1c0b06;--act:#ff8a5c;--bg:#140d0a;--surface:#1c1411;--panel:#1c1411;--surface2:#221915;--hdr:#241915;--soft:#2f221c;--selhdr:#4a2618;--selhdr-ink:#ffc4a8;--btn:#6a2c1a;--sel:rgba(255,138,92,.2)}
+  [data-palette=graphite]{--head:#262626;--accent:#d4d4d4;--accent-ink:#111;--act:#4a6cf7;--bg:#f1f1f1;--hdr:#e7e7e7;--selhdr:#dfe3f6;--selhdr-ink:#2c46c4;--btn:#262626;--sel:rgba(74,108,247,.12)}
+  [data-palette=graphite][data-theme=dark]{--head:#000;--act:#8ea2ff;--bg:#0f0f0f;--surface:#171717;--panel:#171717;--surface2:#1c1c1c;--hdr:#1c1c1c;--soft:#262626;--selhdr:#262d4a;--selhdr-ink:#c4cdff;--btn:#3a3a3a;--sel:rgba(142,162,255,.18)}
+  .setrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+  .setl{min-width:96px;font-weight:650}
+  .seth{font-size:12.5px;margin:-2px 0 8px}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid transparent;background:none;border-radius:10px;padding:4px 6px;cursor:pointer;color:var(--ink);font-size:12px;font-weight:600}
+  .sw i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+  .sw.on{border-color:var(--act)}
+  /* ---- v5.3: less chrome ---- */
+  .fbar.nofilt{display:none}
+  .gstatus .rcount{color:var(--muted)}
+  #gfoot{flex:0 0 auto}
+  .focusbar{display:none;position:absolute;right:calc(10px + var(--safe-r));bottom:10px;z-index:30;gap:6px}
+  body.focus .focusbar{display:flex}
+  .focusbar button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:9px 13px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--head) 90%,transparent);color:var(--head-ink);box-shadow:0 2px 10px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+  .focusbar button svg{width:16px;height:16px}
+  .focusbar button:disabled{opacity:.45}
+  body.focus header,body.focus #storeBanner,body.focus #toolbar,body.focus #fbar,body.focus #fxBar,body.focus #gstatus{display:none!important}
+  body.focus #gfoot{padding-bottom:var(--safe-b)}
+  body.nofx #fxBar{display:none!important}
+  .compact header{display:flex;align-items:center;gap:6px;padding:0 calc(6px + var(--safe-r)) 0 calc(4px + var(--safe-l))}
+  .compact header nav{order:1;flex:1 1 auto;min-width:0;margin-top:0}
+  .compact header .bar{order:2;flex:0 0 auto;gap:4px}
+  .compact .brand{display:none}
+  .compact nav button{padding:11px 9px 8px;font-size:13.5px}
+  .compact nav .nl{display:none}
+  .compact .status{gap:4px}
+  .compact .pill{padding:3px 7px}
+  .compact #savePill>span:not(.dot),.compact #netPill>span:not(.dot){display:none}
+  .compact #userPill>span:not(.dot){max-width:72px;overflow:hidden;text-overflow:ellipsis}
+  .compact .pill.file{display:none}
+  .compact .tb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:5px calc(6px + var(--safe-r)) 5px calc(6px + var(--safe-l));gap:6px}
+  .compact .tb::-webkit-scrollbar{display:none}
+  .compact .tb .search{flex:0 0 auto;flex-basis:auto;gap:5px}
+  .compact .tb input[type=search]{width:170px;flex:0 0 auto;padding:6px 9px}
+  .compact .tb select{max-width:150px;padding:5px 6px}
+  .compact .tbtns{flex:0 0 auto;flex-basis:auto;overflow:visible}
+  .compact .tbtn{padding:6px 9px}
+  .compact .fxbar{min-height:27px}
+  .compact .fxbar .ref,.compact .fxbar .fxl,.compact .fxbar .val{padding-top:4px;padding-bottom:4px}
+  .compact #gfoot{display:flex;align-items:stretch;background:var(--hdr);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+  .compact #gfoot .sheettabs{flex:1 1 auto;min-width:0;border-top:0}
+  .compact #gfoot .gstatus{flex:0 0 auto;border-top:0;padding:0 calc(6px + var(--safe-r)) 0 6px;gap:8px}
+  .compact .gstatus>span:not(.zm):not(.rcount){display:none}
+  .compact .gstatus .zm{position:static;padding-left:0;background:transparent}
+  .compact .gstatus .zm button{min-width:30px;height:28px}
+  .compact .gstatus .zm button[data-z="0"]{min-width:44px}
+  .compact .stab{padding:7px 12px}
+  .compact .stab.tclose .tl{display:none}
+  .compact .focusbar{bottom:8px}
+  @media (max-width:699px){
+    .compact .tbtn .tl{display:none}
+    .compact .tb input[type=search]{width:120px}
+    .compact .tb select{max-width:108px}
+    .compact .gstatus .rcount{display:none!important}
+    .compact #userPill{display:none}
+    .compact #gfoot .gstatus{display:none}
+  }
+  .short #fxBar{display:none!important}
+  .short .tbtn .tl{display:none}
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Offline Excel <span class="tag">OFFLINE</span></div>
+    <div class="brand">Offline Sheets <span class="tag">OFFLINE</span></div>
     <div class="status">
       <span class="pill file"><span id="filePill" class="fname">No file open</span><button class="pclose hidden" id="closeWb" title="Close workbook" aria-label="Close workbook">×</button></span>
       <button class="pill user" id="userPill" title="Signed-in user. Tap for settings"><span class="dot"></span><span>—</span></button>
@@ -334,9 +405,9 @@
   </div>
   <nav>
     <button data-view="grid" class="active">Sheet</button>
-    <button data-view="missing">Find Missing</button>
+    <button data-view="missing"><span class="nl">Find </span>Missing</button>
     <button data-view="changes">Changes <span class="badge hidden" id="chgBadge">0</span></button>
-    <button data-view="file">File &amp; Team</button>
+    <button data-view="file">File<span class="nl"> &amp; Team</span></button>
     <button data-view="settings">Settings</button>
   </nav>
 </header>
@@ -359,6 +430,7 @@
         <button class="tbtn" id="bDetail" title="Open the selected row as a form"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h4"/></svg><span class="tl">Row</span></button>
         <button class="tbtn" id="bUndo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg><span class="tl">Undo</span></button>
         <button class="tbtn" id="bAdd" title="Add a new row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg><span class="tl">New row</span></button>
+        <button class="tbtn" id="bFocus" title="Focus mode: hide the menus and show only the sheet"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span class="tl">Focus</span></button>
       </div>
     </div>
     <div class="fbar" id="fbar"></div>
@@ -380,9 +452,15 @@
         </div>
         <p style="margin-top:14px;font-size:13px">Tip: you can also drag a file onto this window.</p>
       </div>
+      <div class="focusbar" id="focusBar">
+        <button id="fUndo" title="Undo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg></button>
+        <button id="fExit" title="Show the menus again"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>Menus</button>
+      </div>
     </div>
-    <div class="sheettabs" id="sheettabs"></div>
-    <div class="gstatus" id="gstatus"></div>
+    <div id="gfoot">
+      <div class="sheettabs" id="sheettabs"></div>
+      <div class="gstatus" id="gstatus"></div>
+    </div>
   </section>
 
   <!-- ================= FIND MISSING ================= -->
@@ -519,7 +597,13 @@
       </div>
       <div class="panel">
         <h2>Appearance</h2>
-        <span class="seg" id="stTheme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="auto">Match device</button></span>
+        <div class="setrow"><span class="setl">Mode</span><span class="seg" id="stTheme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="auto">Match device</button></span></div>
+        <div class="setrow"><span class="setl">Color</span><div class="swatches" id="stPalette"></div></div>
+        <div class="setrow"><span class="setl">Layout</span><span class="seg" id="stLayout"><button data-v="auto">Auto</button><button data-v="compact">Compact</button><button data-v="comfortable">Roomy</button></span></div>
+        <p class="seth">Auto uses the compact layout on phones and tablets: menus on one line, smaller rows, icon buttons on phones.</p>
+        <div class="setrow"><span class="setl">Formula bar</span><span class="seg" id="stFx"><button data-v="show">Show</button><button data-v="hide">Hide</button></span></div>
+        <div class="setrow"><span class="setl">Focus mode</span><button class="btn sm ghost" id="stFocus">Turn on</button></div>
+        <p class="seth">Focus mode hides everything except the sheet and its tabs. Use the <b>Focus</b> button on the sheet toolbar to turn it on, and <b>Menus</b> at the bottom right to get them back.</p>
       </div>
       <div class="panel">
         <h2>Enter key &amp; scanning</h2>
@@ -545,7 +629,7 @@
 
 <div class="login hidden" id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand">Offline Excel <span class="tag">OFFLINE</span></div>
+    <div class="brand">Offline Sheets <span class="tag">OFFLINE</span></div>
     <h2>Sign in</h2>
     <p>Your name goes on every change you make, so the team can see who changed what.</p>
     <label>Name<input id="lgName" type="text" list="lgUsers" autocomplete="name" autocapitalize="words" required></label>
@@ -563,7 +647,7 @@
 
 <script>
 "use strict";
-try { const t = localStorage.getItem("at-theme"); document.documentElement.dataset.theme = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) {}
+try { const t = localStorage.getItem("at-theme"); document.documentElement.dataset.theme = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; document.documentElement.dataset.palette = localStorage.getItem("at-palette") || "classic"; const L = localStorage.getItem("at-layout") || "auto"; if (L === "compact" || (L === "auto" && matchMedia("(pointer: coarse)").matches)) document.body.classList.add("compact"); } catch (e) {}
 /* =====================================================================
    XLSX reader / writer — all sheets, styles, widths, formulas, merges.
    No libraries; works offline.
@@ -775,7 +859,7 @@ const XL = (() => {
     e.setUint32(12, cSize, true); e.setUint32(16, off, true);
     return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
-  const esc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F  ]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hex8 = c => "FF" + c.replace("#", "").toUpperCase();
 
   /* book = { sheets: [{ name, rows, sty, f, colW, hidden, merges, freezeRow }], styles } */
@@ -908,7 +992,7 @@ const Store = (() => {
 
 
 /* =====================================================================
-   Offline Excel — app
+   Offline Sheets — app
    Model:  WB = imported workbook (never changed).  WK[i] = my edits per sheet.
    Edits are keyed by Excel row (er, 0-based) and column (c, 0-based).
    View rows r: r = er + OFF, where OFF = 0 when row 1 is a header row, else 1.
@@ -919,7 +1003,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "5.2";
+const APP_VERSION = "5.3";
 const PASSWORD = "aaa";   // shared sign-in password. Change it here. (A sign-in step, not real security: anyone can read this file.)
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
@@ -932,7 +1016,7 @@ let log = [], lastExport = null, lastShare = null;
 let colTypes = [], searchIdx = [];
 let undoStack = [], redoStack = [];
 const STASH = [];       // per-sheet view state while another sheet is active
-let prefs = { current: "", last: "", remember: true, theme: "light", users: {}, sessions: [], scan: null };
+let prefs = { current: "", last: "", remember: true, theme: "light", palette: "classic", layout: "auto", fxbar: "show", focus: false, users: {}, sessions: [], scan: null };
 const SCAN = { dir: "down", end: "stop", skipFilled: false, beep: true };
 let ZOOM = 1;           // grid zoom (Ctrl + wheel, Ctrl +/-, pinch)
 const USER = () => prefs.current || "Unknown";
@@ -1189,8 +1273,9 @@ const V = { ended: false, rows: [], cols: [], left: [], totalW: 0, sort: null, f
 const S = { r: 0, c: 0, ar: 0, ac: 0, fr: 0, fc: 0 };
 let TOUCH = matchMedia("(pointer: coarse)").matches;
 let RH, HH, RNW;
+let COMPACT = false;
 function setMetrics(){
-  const base = TOUCH ? [44, 46, 52] : [28, 34, 50];
+  const base = TOUCH ? (COMPACT ? [36, 38, 44] : [44, 46, 52]) : (COMPACT ? [26, 30, 44] : [28, 34, 50]);
   RH = Math.round(base[0] * ZOOM); HH = Math.round(base[1] * ZOOM); RNW = Math.round(base[2] * ZOOM);
   document.documentElement.style.setProperty("--gz", ZOOM);
 }
@@ -1369,7 +1454,7 @@ function renderFbar(){
   let html = chips.join("");
   if (chips.length > 1) html += `<button class="linkbtn" data-clr="all">Clear all</button>`;
   if (V.stale) html += `<button class="stale" data-clr="refresh" title="Re-check the filters against your latest edits">↻ Refresh</button>`;
-  if (!chips.length) html += `<span style="color:var(--muted)">No filters. Use <b>Find Missing</b> or a column's ▾ menu.</span>`;
+  $("#fbar").classList.toggle("nofilt", !chips.length);
   html += `<span class="fcount">${V.rows.length.toLocaleString()} of ${nRows().toLocaleString()} rows</span>`;
   $("#fbar").innerHTML = html;
 }
@@ -1386,6 +1471,7 @@ function renderStatus(){
   const enter = sc.dir === "none" ? "stay" : sc.dir === "down" ? "down ↓" : "right →";
   $("#gstatus").innerHTML = `<span><b>${escH(keyText(r))}</b> · ${escH(HEAD[c])}${isEditable(c) ? "" : " (locked)"}</span>` +
     (mm ? `<span>Last edit: <b>${escH(mm.u)}</b> · ${fmtShort(mm.t)}</span>` : "") +
+    `<span class="rcount">${V.rows.length.toLocaleString()}${V.rows.length !== nRows() ? " of " + nRows().toLocaleString() : ""} rows</span>` +
     (cells > 1 ? `<span>Range: <b>${(R.r2 - R.r1 + 1)} × ${(R.c2 - R.c1 + 1)}</b> · ${sc.end === "stop" ? "stops at end" : "wraps"}</span>` : "") + sum +
     `<span>Enter: ${enter}${sc.skipFilled ? " · skip filled" : ""}</span>` +
     (V.ended ? `<span style="color:var(--bad);font-weight:700">■ Range finished. Select new cells</span>` : "") + zoomCtl();
@@ -2234,7 +2320,7 @@ function updateBadges(){
   $("#filePill").textContent = WB ? WB.fileName : "No file open";
   $("#closeWb").classList.toggle("hidden", !WB);
 }
-const updateUndoBtn = () => { $("#bUndo").disabled = !undoStack.length; };
+const updateUndoBtn = () => { $("#bUndo").disabled = !undoStack.length; $("#fUndo").disabled = !undoStack.length; };
 function setSave(s){
   const p = $("#savePill");
   if (!Store.available) { p.innerHTML = `<span class="dot off"></span><span>Not saving</span>`; return; }
@@ -2641,6 +2727,7 @@ function show(v){
   current = v;
   for (const s of ["grid", "missing", "changes", "file", "settings"]) $("#view-" + s).classList.toggle("hidden", s !== v);
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  applyLayout();
   if (v === "changes") renderChanges(); if (v === "file") renderFile(); if (v === "missing") renderMissing(); if (v === "settings") renderSettings();
   if (v === "grid" && WB) { renderGrid(); focusSink(); }
 }
@@ -2648,6 +2735,7 @@ function renderAll(){
   const has = !!WB;
   $("#emptyState").classList.toggle("hidden", has);
   ["#toolbar", "#fbar", "#fxBar", "#gstatus", "#scroller", "#sheettabs"].forEach(s => $(s).classList.toggle("hidden", !has));
+  applyLayout();
   if (has) { renderGroupSel(); renderGrid(); }
   renderTabs(); renderFile(); updateBadges(); updateUndoBtn(); updateScanUI();
   if (current === "changes") renderChanges(); if (current === "missing") renderMissing();
@@ -2706,14 +2794,40 @@ $("#closeWb").addEventListener("click", closeWorkbook);
 window.addEventListener("online", setNet); window.addEventListener("offline", setNet);
 window.addEventListener("beforeunload", e => { if (V.editing) commitEdit(); if (saving) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (V.editing) commitEdit(); saveWork(); } });
-matchMedia("(pointer: coarse)").addEventListener("change", ev => { TOUCH = ev.matches; setMetrics(); $("#bRange").classList.toggle("hidden", !TOUCH); if (WB) renderGrid(); });
+matchMedia("(pointer: coarse)").addEventListener("change", ev => { TOUCH = ev.matches; applyLayout(); setMetrics(); $("#bRange").classList.toggle("hidden", !TOUCH); if (WB) renderGrid(); });
 
 /* ---- sign-in, settings, theme ---- */
-const savePrefs = () => { Store.set("prefs", prefs).catch(() => {}); try { localStorage.setItem("at-theme", prefs.theme); } catch (e) {} };
+const savePrefs = () => { Store.set("prefs", prefs).catch(() => {}); try { localStorage.setItem("at-theme", prefs.theme); localStorage.setItem("at-palette", prefs.palette || "classic"); localStorage.setItem("at-layout", prefs.layout || "auto"); } catch (e) {} };
+const PALETTES = [["classic", "Classic", "#1b2229", "#f2b705"], ["ocean", "Ocean", "#0c3553", "#4cc3ff"], ["forest", "Forest", "#173d2b", "#8fd694"], ["plum", "Plum", "#35203f", "#e3a6ff"], ["sunset", "Sunset", "#4a1d12", "#ff9f43"], ["graphite", "Graphite", "#262626", "#d4d4d4"]];
+/* compact layout on touch screens (or when chosen), focus mode, formula bar */
+function applyLayout(){
+  const L = prefs.layout || "auto";
+  const compact = L === "compact" || (L === "auto" && TOUCH);
+  const cl = document.body.classList;
+  cl.toggle("compact", compact);
+  cl.toggle("short", compact && innerHeight < 560);
+  cl.toggle("focus", !!prefs.focus && current === "grid" && !!WB);
+  cl.toggle("nofx", prefs.fxbar === "hide");
+  $("#bFocus").classList.toggle("on", !!prefs.focus);
+  if (compact !== COMPACT) { COMPACT = compact; setMetrics(); if (WB) { renderGrid(); renderBody(); } }
+}
+function setFocus(on){
+  if (V.editing) commitEdit();
+  prefs.focus = on; savePrefs();
+  if (on && current !== "grid") show("grid");
+  applyLayout();
+  if (WB) { renderBody(); ensureVisible(S.r, S.c); }
+  if (on && !prefs.focusTold) { prefs.focusTold = true; savePrefs(); toast("Focus mode. Tap Menus (bottom right) to get everything back"); }
+  if (current === "settings") renderSettings();
+  focusSink();
+}
+let layoutT = null;
+addEventListener("resize", () => { clearTimeout(layoutT); layoutT = setTimeout(() => { applyLayout(); if (WB && current === "grid") renderBody(); }, 120); });
 function applyTheme(){
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : prefs.theme;
   document.documentElement.dataset.theme = t;
-  document.querySelector("meta[name=theme-color]").content = t === "dark" ? "#0a0d10" : "#1b2229";
+  document.documentElement.dataset.palette = prefs.palette || "classic";
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--head").trim() || (t === "dark" ? "#0a0d10" : "#1b2229");
   if (WB) renderBody();
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (prefs.theme === "auto") applyTheme(); });
@@ -2749,10 +2863,14 @@ function updateUserUI(){
   if (current === "settings") renderSettings();
 }
 function renderSettings(){
-  $("#appVer").textContent = `Offline Excel · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
+  $("#appVer").textContent = `Offline Sheets · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
   $("#stName").value = prefs.current || "";
   $("#stRemember").checked = prefs.remember !== false;
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
+  $("#stPalette").innerHTML = PALETTES.map(([k, n, h, ac]) => `<button class="sw ${k === (prefs.palette || "classic") ? "on" : ""}" data-p="${k}" title="${n}"><i style="background:linear-gradient(135deg,${h} 0 55%,${ac} 55%)"></i><span>${n}</span></button>`).join("");
+  document.querySelectorAll("#stLayout button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.layout || "auto")));
+  document.querySelectorAll("#stFx button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.fxbar || "show")));
+  $("#stFocus").textContent = prefs.focus ? "Turn off" : "Turn on";
   $("#stScanSum").innerHTML = `After Enter / each scan: <b>${SCAN.dir === "none" ? "stay" : SCAN.dir}</b> · at end of range: <b>${SCAN.end}</b>${SCAN.skipFilled ? " · <b>skip filled cells</b>" : ""} · beep <b>${SCAN.beep ? "on" : "off"}</b>`;
   const counts = {}; for (const e of log) { const u = e.u || "Unknown"; counts[u] = (counts[u] || 0) + 1; }
   const names = [...new Set([...Object.keys(prefs.users), ...Object.keys(counts)])];
@@ -2776,6 +2894,13 @@ $("#stSave").addEventListener("click", () => {
 $("#stName").addEventListener("keydown", e => { if (e.key === "Enter") $("#stSave").click(); });
 $("#stOut").addEventListener("click", signOut);
 $("#stRemember").addEventListener("change", e => { prefs.remember = e.target.checked; savePrefs(); });
+$("#stPalette").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; prefs.palette = b.dataset.p; savePrefs(); applyTheme(); renderSettings(); if (WB) renderBody(); });
+$("#stLayout").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.layout = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
+$("#stFx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.fxbar = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
+$("#stFocus").addEventListener("click", () => setFocus(!prefs.focus));
+$("#bFocus").addEventListener("click", () => setFocus(!prefs.focus));
+$("#fExit").addEventListener("click", () => setFocus(false));
+$("#fUndo").addEventListener("click", () => { undo(); focusSink(); });
 $("#stTheme").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.theme = b.dataset.v; savePrefs(); applyTheme(); renderSettings(); });
 $("#stScan").addEventListener("click", openScanSettings);
 
@@ -2796,7 +2921,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
   try { const p = await Store.get("prefs"); if (p) prefs = Object.assign(prefs, p); } catch (e) {}
   if (prefs.scan) { Object.assign(SCAN, prefs.scan); delete SCAN.scanMode; }
   if (prefs.zoom) { ZOOM = prefs.zoom; setMetrics(); }
-  applyTheme(); updateUserUI();
+  applyTheme(); applyLayout(); updateUserUI();
   if (!prefs.current || prefs.remember === false) showLogin();
   if (!Store.available) { const b = $("#storeBanner"); b.classList.remove("hidden"); b.textContent = "This browser isn't letting the app save on this device. Export before closing, or open the file in Edge or Chrome."; }
   setSave("idle");
