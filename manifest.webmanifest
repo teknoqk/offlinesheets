@@ -1,6 +1,6 @@
 {
-  "name": "Offline Excel",
-  "short_name": "Offline Excel",
+  "name": "Offline Sheets",
+  "short_name": "Offline Sheets",
   "description": "Edit Excel and Smartsheet exports offline, with scanner support and team merge.",
   "start_url": "./",
   "scope": "./",
@@ -14,3 +14,4 @@
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
+
