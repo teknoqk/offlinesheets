@@ -389,13 +389,6 @@
   }
   .short #fxBar{display:none!important}
   .short .tbtn .tl{display:none}
-  /* ---- v5.4: pinned columns, pinch ---- */
-  .gc.pin{position:sticky;z-index:2}
-  .gc.pinlast,.ghc.pinlast{border-right:2px solid var(--hline)}
-  .gc.kc{font-weight:700}
-  #scroller{touch-action:pan-x pan-y}
-  .pinb{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 7px;font-size:14px;line-height:1.2;cursor:pointer;filter:grayscale(1);opacity:.45;flex:0 0 auto}
-  .pinb.on{filter:none;opacity:1;border-color:var(--act);background:color-mix(in srgb,var(--act) 12%,transparent)}
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
@@ -1010,7 +1003,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "5.4";
+const APP_VERSION = "5.3";
 const PASSWORD = "aaa";   // shared sign-in password. Change it here. (A sign-in step, not real security: anyone can read this file.)
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
@@ -1288,20 +1281,7 @@ function setMetrics(){
 }
 setMetrics();
 const scroller = $("#scroller"), canvas = $("#canvas"), ghead = $("#ghead"), gbody = $("#gbody"), ed = $("#editor");
-/* Pinned columns stay on the left while you scroll sideways. Any column can be pinned; order = the order they were pinned. */
-function pinList(){
-  if (!Array.isArray(cfg.pins)) cfg.pins = cfg.freeze ? [cfg.headerRow ? cfg.key : 0] : [];
-  return cfg.pins;
-}
-const isPinned = c => pinList().includes(c);
-const frozen = () => V.nPin > 0;
-function togglePin(c){
-  const p = pinList(), i = p.indexOf(c);
-  if (i >= 0) p.splice(i, 1); else { p.push(c); if (isHidden(c)) cfg.roles[c] = isEditable(c) ? "edit" : "show"; }
-  cfg.freeze = p.length > 0;
-  saveCfg(); computeCols(); computeView(true); renderGrid();
-  toast(i >= 0 ? `Unpinned ${HEAD[c]}` : `Pinned ${HEAD[c]}. It stays on the left while you scroll`);
-}
+const frozen = () => !!cfg.freeze;
 
 const colWidth = c => Math.round(baseColWidth(c) * ZOOM);
 function baseColWidth(c){
@@ -1317,16 +1297,11 @@ function baseColWidth(c){
 }
 function computeCols(){
   const all = HEAD.map((h, i) => i).filter(i => !isHidden(i));
-  const pins = pinList().filter(c => all.includes(c));
-  V.cols = [...pins, ...all.filter(i => !pins.includes(i))];
+  if (cfg.headerRow && cfg.freeze) { const k = cfg.key; V.cols = [k, ...all.filter(i => i !== k)]; }
+  else V.cols = all;
   if (!V.cols.length) V.cols = [0];
   V.left = []; let x = RNW;
   V.cols.forEach((c, j) => { V.left[j] = x; x += colWidth(c); });
-  // pinned columns may use at most ~60% of the screen width, so there's always room to scroll the rest
-  const room = Math.max(160, (scroller.clientWidth || innerWidth) * 0.6);
-  V.nPin = 0;
-  for (let j = 0; j < pins.length; j++) { if (V.left[j] + colWidth(V.cols[j]) - RNW > room && j > 0) break; V.nPin = j + 1; }
-  V.pinW = V.nPin ? V.left[V.nPin - 1] + colWidth(V.cols[V.nPin - 1]) : RNW;
   V.totalW = x;
   canvas.style.width = x + "px";
   document.documentElement.style.setProperty("--rh", RH + "px");
@@ -1384,12 +1359,12 @@ function renderGrid(){ computeCols(); renderHead(); sizeCanvas(); renderBody(); 
 function sizeCanvas(){ canvas.style.height = (HH + V.rows.length * RH) + "px"; }
 const LOCK_SVG = '<svg class="lk" viewBox="0 0 12 12" fill="currentColor"><path d="M3.5 5V3.6a2.5 2.5 0 015 0V5h.7c.4 0 .8.4.8.8v4.4c0 .4-.4.8-.8.8H2.8c-.4 0-.8-.4-.8-.8V5.8c0-.4.4-.8.8-.8h.7zm1.2 0h2.6V3.6a1.3 1.3 0 00-2.6 0V5z"/></svg>';
 function renderHead(){
-  const R = rect(), NP = V.nPin;
+  const R = rect(), fz = frozen();
   let h = `<div class="ghc corner" style="width:${RNW}px" title="Select all">#</div>`;
   V.cols.forEach((c, j) => {
     const name = HEAD[c], f = V.filters[c], s = V.sort && V.sort.c === c ? (V.sort.dir > 0 ? "▲" : "▼") : "";
     const ed_ = isEditable(c), selc = V.rows.length && j >= R.c1 && j <= R.c2;
-    h += `<div class="ghc ${j < NP ? "frz" : ""} ${j === NP - 1 ? "pinlast" : ""} ${ed_ ? "edit" : ""} ${selc ? "selc" : ""} ${cfg.headerRow ? "" : "letters"}" data-hc="${j}" style="width:${colWidth(c)}px;${j < NP ? `left:${V.left[j]}px` : ""}" title="${escH(name)}${ed_ ? "" : " (locked: can't be edited)"}${j < NP ? " · pinned" : ""}">
+    h += `<div class="ghc ${j === 0 && fz ? "frz" : ""} ${ed_ ? "edit" : ""} ${selc ? "selc" : ""} ${cfg.headerRow ? "" : "letters"}" data-hc="${j}" style="width:${colWidth(c)}px;${j === 0 && fz ? `left:${RNW}px` : ""}" title="${escH(name)}${ed_ ? "" : " (locked)"}">
       <span class="hn" data-hm="${j}">${ed_ ? "" : LOCK_SVG}${escH(name)}</span>${f || (V.missing && V.missing.cols.includes(c)) ? '<i class="fdot"></i>' : ""}${s ? `<i class="srt">${s}</i>` : ""}
       <button class="hm" data-hm="${j}" aria-label="Column options">▾</button><span class="rs" data-rs="${j}"></span></div>`;
   });
@@ -1400,7 +1375,7 @@ function renderBody(){
   if (!WB) { gbody.innerHTML = ""; return; }
   const st = scroller.scrollTop, vh = scroller.clientHeight || 600;
   const first = Math.max(0, Math.floor(st / RH) - 8), last = Math.min(V.rows.length - 1, Math.ceil((st + vh) / RH) + 8);
-  const R = rect(), multi = isRange(), NP = V.nPin, keyC = cfg.headerRow ? cfg.key : -1;
+  const R = rect(), multi = isRange(), fz = frozen();
   const widths = V.cols.map(colWidth), edt = V.cols.map(isEditable), bl = V.cols.map(isBool);
   let out = "";
   for (let i = first; i <= last; i++) {
@@ -1409,8 +1384,7 @@ function renderBody(){
     for (let j = 0; j < V.cols.length; j++) {
       const c = V.cols[j], v = curVal(r, c), chg = cellChanged(r, c);
       let cls = "gc";
-      if (j < NP) cls += j === NP - 1 ? " pin pinlast" : " pin";
-      if (c === keyC) cls += " kc";
+      if (j === 0 && fz) cls += " k";
       if (!edt[j]) cls += " lock";
       if (chg) cls += " chg";
       if (bl[j]) cls += " b";
@@ -1421,7 +1395,7 @@ function renderBody(){
       if (fx) cls += " fxc";
       const isFxEdit = v && typeof v === "object" && "fx" in v;
       const content = bl[j] ? `<span class="chk ${v === true ? "on" : ""}" data-chk="1"></span>` : isFxEdit ? `<span class="fxt">=${escH(v.fx)}</span>` : escH(displayVal(r, c, v));
-      let css = `width:${widths[j]}px${j < NP ? `;left:${V.left[j]}px` : ""};`;
+      let css = `width:${widths[j]}px${j === 0 && fz ? `;left:${RNW}px` : ""};`;
       const s = styleOf(r, c); if (s) css += cellStyleCss(s, chg);
       if (!s || !s.ha) if (typeof v === "number" || (v && typeof v === "object" && "d" in v)) css += "text-align:right;";
       out += `<div class="${cls}" data-vr="${i}" data-vc="${j}" style="${css}">${content}</div>`;
@@ -1435,7 +1409,7 @@ function renderBody(){
 function positionEditor(){
   if (!WB || !V.rows.length) { ed.style.display = "none"; return; }
   ed.style.display = "";
-  const j = S.c, left = j < V.nPin ? scroller.scrollLeft + V.left[j] : V.left[j];
+  const j = S.c, left = j === 0 && frozen() ? scroller.scrollLeft + RNW : V.left[j];
   Object.assign(ed.style, { left: left + "px", top: (HH + S.r * RH) + "px", width: Math.max(colWidth(V.cols[j]), V.editing ? 160 : 0) + "px", height: RH + "px" });
 }
 let rafPending = false;
@@ -1446,8 +1420,8 @@ function ensureVisible(i, j){
   const top = HH + i * RH, sv = scroller;
   if (top - HH < sv.scrollTop) sv.scrollTop = top - HH;
   else if (top + RH > sv.scrollTop + sv.clientHeight) sv.scrollTop = top + RH - sv.clientHeight;
-  const fzW = V.pinW || RNW;
-  if (j >= V.nPin) {
+  const fzW = frozen() ? RNW + colWidth(V.cols[0]) : RNW;
+  if (j > 0 || !frozen()) {
     const L = V.left[j], Rr = L + colWidth(V.cols[j]);
     if (L < sv.scrollLeft + fzW) sv.scrollLeft = Math.max(0, L - fzW);
     else if (Rr > sv.scrollLeft + sv.clientWidth) sv.scrollLeft = Rr - sv.clientWidth;
@@ -1813,7 +1787,7 @@ canvas.addEventListener("pointerdown", e => {
     if (e.target.dataset.chk && isEditable(V.cols[j])) { setActive(i, j); toggleCells([[V.rows[i], V.cols[j]]]); return; }
     if (e.shiftKey) extendTo(i, j); else setActive(i, j);
     drag = { i, j };
-  } else if (!pinch && Date.now() - pinchEndedAt > 300) tap = { x: e.clientX, y: e.clientY, cell, rn, chk: !!e.target.dataset.chk };
+  } else tap = { x: e.clientX, y: e.clientY, cell, rn, chk: !!e.target.dataset.chk };
 });
 window.addEventListener("pointermove", e => {
   if (drag && e.pointerType === "mouse" && e.buttons === 1) {
@@ -1824,7 +1798,7 @@ window.addEventListener("pointermove", e => {
 });
 window.addEventListener("pointerup", () => {
   drag = null;
-  if (!tap || pinch || Date.now() - pinchEndedAt < 300) { tap = null; return; }
+  if (!tap) return;
   const t = tap; tap = null;
   if (t.rn) { openRowDetail(V.rows[+t.rn.dataset.rn]); return; }
   const i = +t.cell.dataset.vr, j = +t.cell.dataset.vc;
@@ -1887,7 +1861,7 @@ function zoomCtl(){ return `<span class="zm"><button data-z="-" title="Zoom out 
 let zoomSaveT = null;
 function setZoom(z, cx, cy){
   z = Math.max(ZMIN, Math.min(ZMAX, Math.round(z * 100) / 100));
-  if (!WB || z === ZOOM) { if (WB) renderBody(); return; }
+  if (!WB || z === ZOOM) return;
   const sv = scroller, rect_ = sv.getBoundingClientRect();
   const ax = cx === undefined ? sv.clientWidth / 2 : cx - rect_.left, ay = cy === undefined ? sv.clientHeight / 2 : cy - rect_.top;
   const k = z / ZOOM, x0 = sv.scrollLeft + ax, y0 = sv.scrollTop + ay;
@@ -1904,50 +1878,16 @@ scroller.addEventListener("wheel", e => {
   if (Math.abs(e.deltaY) >= 40) setZoom((Math.round(ZOOM * 10) + (e.deltaY < 0 ? 1 : -1)) / 10, e.clientX, e.clientY);   // mouse wheel notch
   else setZoom(ZOOM * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);                                                // trackpad pinch
 }, { passive: false });
-/* Pinch: during the gesture the sheet is only scaled on screen (GPU, no redraw, so it tracks your fingers);
-   when you let go it redraws once at the new zoom, keeping the spot under your fingers in place. */
-let pinch = null, pinchEndedAt = 0;
-function pinchBegin(cx, cy){
-  if (!WB || pinch) return;
-  if (V.editing) commitEdit();
-  const r = scroller.getBoundingClientRect();
-  pinch = { z: ZOOM, k: 1, cx, cy, tx: 0, ty: 0, ox: scroller.scrollLeft + cx - r.left, oy: scroller.scrollTop + cy - r.top };
-  tap = null;
-  canvas.style.transformOrigin = `${pinch.ox}px ${pinch.oy}px`;
-  canvas.style.willChange = "transform";
-}
-function pinchMove(scale, cx, cy){
-  if (!pinch) return;
-  pinch.k = Math.max(ZMIN / pinch.z, Math.min(ZMAX / pinch.z, scale));
-  if (cx !== undefined) { pinch.tx = cx - pinch.cx; pinch.ty = cy - pinch.cy; }
-  canvas.style.transform = `translate(${pinch.tx}px,${pinch.ty}px) scale(${pinch.k})`;
-}
-function pinchEnd(){
-  if (!pinch) return;
-  const P = pinch; pinch = null; pinchEndedAt = Date.now();
-  canvas.style.transform = ""; canvas.style.willChange = ""; canvas.style.transformOrigin = "";
-  setZoom(P.z * P.k, P.cx, P.cy);
-  scroller.scrollLeft -= P.tx; scroller.scrollTop -= P.ty;
-  renderBody();
-}
-if ("ongesturechange" in window) {
-  // iPhone / iPad: Safari's own gesture events report a smooth scale even while the sheet is scrolling
-  document.addEventListener("gesturestart", e => {
-    if (!(e.target.closest && e.target.closest("#scroller"))) return;
-    e.preventDefault(); pinchBegin(e.clientX, e.clientY);
-  }, { passive: false });
-  document.addEventListener("gesturechange", e => { if (!pinch) return; e.preventDefault(); pinchMove(e.scale, e.clientX, e.clientY); }, { passive: false });
-  document.addEventListener("gestureend", e => { if (!pinch) return; e.preventDefault(); pinchEnd(); }, { passive: false });
-} else {
-  // Android / other touchscreens
-  const mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2];
-  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  let d0 = 0;
-  scroller.addEventListener("touchstart", e => { if (e.touches.length === 2) { d0 = dist(e.touches) || 1; const [x, y] = mid(e.touches); pinchBegin(x, y); } }, { passive: true });
-  window.addEventListener("touchmove", e => { if (!pinch || e.touches.length !== 2) return; if (e.cancelable) e.preventDefault(); const [x, y] = mid(e.touches); pinchMove(dist(e.touches) / d0, x, y); }, { passive: false });
-  window.addEventListener("touchend", e => { if (pinch && e.touches.length < 2) pinchEnd(); });
-  window.addEventListener("touchcancel", () => pinchEnd());
-}
+let pinch = null;
+scroller.addEventListener("touchstart", e => { if (e.touches.length === 2) { const [p, q] = e.touches; pinch = { d: Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY), z: ZOOM }; tap = null; } }, { passive: true });
+scroller.addEventListener("touchmove", e => {
+  if (!pinch || e.touches.length !== 2) return;
+  e.preventDefault();
+  const [p, q] = e.touches, d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY);
+  setZoom(pinch.z * d / pinch.d, (p.clientX + q.clientX) / 2, (p.clientY + q.clientY) / 2);
+}, { passive: false });
+scroller.addEventListener("touchend", e => { if (e.touches.length < 2) pinch = null; });
+document.addEventListener("gesturestart", e => { if (e.target.closest && e.target.closest("#scroller")) e.preventDefault(); });
 $("#gstatus").addEventListener("click", e => { const b = e.target.closest("[data-z]"); if (!b) return; zoomStep(b.dataset.z === "+" ? 1 : b.dataset.z === "-" ? -1 : 0); focusSink(); });
 
 /* =====================================================================
@@ -1979,9 +1919,8 @@ function openColMenu(j){
     ${fopts.map(([v, l]) => `<button class="mi ${(f.t || "") === v ? "on" : ""}" data-m="f:${v}">${(f.t || "") === v ? "✓ " : ""}${l}</button>`).join("")}
     ${isBool(c) ? "" : `<div class="contains"><input id="fc" type="text" placeholder="Contains…" value="${escH(f.t === "contains" ? f.v : "")}"><button class="btn sm" data-m="contains">Apply</button></div>`}
     <h4>Column</h4>
-    <button class="mi" data-m="pin">${isPinned(c) ? "📌 Unpin (scroll with the rest)" : "📌 Pin to the left (stays put while you scroll)"}</button>
     <button class="mi" data-m="lock">${isEditable(c) ? "🔒 Lock (stop editing)" : "✏️ Unlock for editing"}</button>
-    <button class="mi" data-m="hide">Hide this column</button>
+    ${(j === 0 && frozen()) ? "" : `<button class="mi" data-m="hide">Hide this column</button>`}
     <button class="mi" data-m="selcol">Select whole column (for scanning)</button>
     <button class="mi" data-m="width">Reset width</button>
   </div>`);
@@ -1992,7 +1931,6 @@ function openColMenu(j){
     if (m.startsWith("sort:")) { const d = +m.slice(5); V.sort = d ? { c, dir: d } : null; computeView(true); }
     else if (m.startsWith("f:")) { const t = m.slice(2); if (t) V.filters[c] = { t }; else delete V.filters[c]; computeView(); }
     else if (m === "contains") { const v = $("#fc").value.trim(); if (v) V.filters[c] = { t: "contains", v }; else delete V.filters[c]; computeView(); }
-    else if (m === "pin") { closeDlg(); togglePin(c); return; }
     else if (m === "lock") { cfg.roles[c] = isEditable(c) ? "show" : "edit"; saveCfg(); }
     else if (m === "hide") { cfg.roles[c] = "hide"; delete V.filters[c]; saveCfg(); computeCols(); S.c = Math.min(S.c, V.cols.length - 1); buildSearch(); computeView(true); }
     else if (m === "width") { delete cfg.widths[c]; saveCfg(); }
@@ -2005,7 +1943,7 @@ function openSheetMenu(){
   const n = sheetChangeCount(A);
   openDlg(`Sheet: ${SH.name}`, `<div class="menu">
     <div class="opt"><input type="checkbox" id="smH" ${cfg.headerRow ? "checked" : ""}><label class="lbl" for="smH"><b>First row is column headers</b><small>On for Smartsheet exports and tables. Off shows A, B, C… like Excel</small></label></div>
-    <div class="opt"><div class="lbl"><b>Pinned columns</b><small>${pinList().length ? pinList().map(c => escH(HEAD[c])).join(", ") : "None. Pin any column from its ▾ menu or from Show / hide / lock columns"}</small></div>${pinList().length ? `<button class="btn sm ghost" data-m="unpinall">Unpin all</button>` : `<button class="btn sm ghost" data-m="pinkey">Pin ${cfg.headerRow ? "key column" : "column A"}</button>`}</div>
+    <div class="opt"><input type="checkbox" id="smF" ${cfg.freeze ? "checked" : ""}><label class="lbl" for="smF"><b>Freeze ${cfg.headerRow ? "the key column" : "column A"}</b><small>Keeps it pinned on the left while you scroll</small></label></div>
     ${cfg.headerRow ? `<div class="opt"><div class="lbl"><b>Key column</b><small>The name that identifies each row in the change log and exports</small></div><select id="smK" class="sel-in" style="min-width:0;max-width:55%">${HEAD.map((h, i) => `<option value="${i}" ${i === cfg.key ? "selected" : ""}>${escH(h)}</option>`).join("")}</select></div>
     <div class="opt"><div class="lbl"><b>Area filter column</b><small>Adds a quick dropdown filter to the toolbar</small></div><select id="smG" class="sel-in" style="min-width:0;max-width:55%"><option value="-1">(none)</option>${HEAD.map((h, i) => `<option value="${i}" ${i === cfg.group ? "selected" : ""}>${escH(h)}</option>`).join("")}</select></div>` : ""}
     <h4>This sheet</h4>
@@ -2016,22 +1954,20 @@ function openSheetMenu(){
     <p style="color:var(--muted);font-size:12.5px;margin:10px 0 0">${n ? `${n} change(s) on this sheet.` : "No changes on this sheet yet."}</p>
   </div>`, `<button class="btn accent" data-close>Done</button>`);
   dlgHandler = e => {
-    if (e.type === "change" && e.target.id === "smH") { cfg.headerRow = e.target.checked; cfg.freeze = cfg.headerRow; cfg.pins = cfg.headerRow ? [cfg.key] : []; cfg.initialized = false; cfg.roles = {}; cfg.widths = {}; saveCfg(); STASH[A] = null; activateSheet(A, { fresh: true }); openSheetMenu(); return; }
-
+    if (e.type === "change" && e.target.id === "smH") { cfg.headerRow = e.target.checked; cfg.freeze = cfg.headerRow; cfg.initialized = false; cfg.roles = {}; cfg.widths = {}; saveCfg(); STASH[A] = null; activateSheet(A, { fresh: true }); openSheetMenu(); return; }
+    if (e.type === "change" && e.target.id === "smF") { cfg.freeze = e.target.checked; saveCfg(); computeCols(); computeView(true); renderGrid(); return; }
     if (e.type === "change" && e.target.id === "smK") { cfg.key = +e.target.value; if (cfg.roles[cfg.key] === "hide") cfg.roles[cfg.key] = "show"; saveCfg(); afterRoles(); return; }
     if (e.type === "change" && e.target.id === "smG") { cfg.group = +e.target.value; V.group = ""; saveCfg(); renderGroupSel(); computeView(true); renderGrid(); return; }
     const b = e.type === "click" && e.target.closest("[data-m]"); if (!b) return;
     if (b.dataset.m === "cols") openColumns();
-    if (b.dataset.m === "unpinall") { cfg.pins = []; cfg.freeze = false; saveCfg(); computeCols(); computeView(true); renderGrid(); openSheetMenu(); }
-    if (b.dataset.m === "pinkey") { togglePin(cfg.headerRow ? cfg.key : 0); openSheetMenu(); }
     if (b.dataset.m === "smart") { closeDlg(); exportSmartsheetRows(); }
     if (b.dataset.m === "closewb") closeWorkbook();
   };
 }
 
 function openColumns(){
-  const k = -1;
-  const list = HEAD.map((h, i) => ({ h, i }));
+  const k = cfg.headerRow && cfg.freeze ? cfg.key : -1;
+  const list = HEAD.map((h, i) => ({ h, i })).filter(x => x.i !== k);
   const body = `<div class="row" style="margin-bottom:6px">
       <button class="btn sm ghost" data-q="all">Show all</button>
       <button class="btn sm ghost" data-q="empty">Hide empty columns</button>
@@ -2040,9 +1976,7 @@ function openColumns(){
     ${k >= 0 ? `<div class="opt"><div class="lbl"><b>${escH(HEAD[k])}</b><small>Key column, always shown and pinned on the left</small></div></div>` : ""}
     ${list.map(({ h, i }) => `<div class="opt"><input type="checkbox" data-vis="${i}" ${!isHidden(i) ? "checked" : ""} id="cv${i}">
       <label class="lbl" for="cv${i}">${escH(h)}<small>${cfg.headerRow ? XL.colName(i) + " · " : ""}${{ bool: "Checkbox", date: "Date", num: "Number", text: "Text" }[colTypes[i]]}</small></label>
-      <button class="pinb ${isPinned(i) ? "on" : ""}" data-pin="${i}" title="${isPinned(i) ? "Pinned: stays on the left. Tap to unpin" : "Pin to the left"}">📌</button>
-      <span class="seg" data-lk="${i}"><button data-v="edit" class="${cfg.roles[i] === "edit" ? "on" : ""}">Edit</button><button data-v="show" class="${cfg.roles[i] === "show" ? "on" : ""}">Locked</button></span></div>`).join("")}
-    <p style="color:var(--muted);font-size:12.5px;margin:8px 0 0">📌 Pin keeps a column on the left while you scroll. 🔒 Locked means it can't be edited. They're separate.</p>`;
+      <span class="seg" data-lk="${i}"><button data-v="edit" class="${cfg.roles[i] === "edit" ? "on" : ""}">Edit</button><button data-v="show" class="${cfg.roles[i] === "show" ? "on" : ""}">Locked</button></span></div>`).join("")}`;
   openDlg(`Columns · ${SH.name}`, body, `<button class="btn accent" data-close>Done</button>`);
   dlgHandler = e => {
     const q = e.target.closest("[data-q]");
@@ -2057,8 +1991,6 @@ function openColumns(){
     }
     const vis = e.target.closest("[data-vis]");
     if (vis && e.type === "change") { const i = +vis.dataset.vis; cfg.roles[i] = vis.checked ? "edit" : "hide"; afterRoles(); openColumns(); return; }
-    const pb = e.target.closest("[data-pin]");
-    if (pb && e.type === "click") { const sc = $("#dlgBody").scrollTop; togglePin(+pb.dataset.pin); openColumns(); $("#dlgBody").scrollTop = sc; return; }
     const lk = e.target.closest("[data-lk] button");
     if (lk && e.type === "click") { cfg.roles[+lk.parentNode.dataset.lk] = lk.dataset.v; afterRoles(); openColumns(); }
   };
