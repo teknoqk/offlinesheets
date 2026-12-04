@@ -346,7 +346,9 @@
   #gfoot{flex:0 0 auto}
   .focusbar{display:none;position:absolute;right:calc(10px + var(--safe-r));bottom:10px;z-index:30;gap:6px}
   body.focus .focusbar{display:flex}
-  .focusbar button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:9px 13px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--head) 90%,transparent);color:var(--head-ink);box-shadow:0 2px 10px rgba(0,0,0,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+  .focusbar button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink);box-shadow:0 2px 12px rgba(0,0,0,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+  .focusbar button:hover{border-color:var(--act)}
+  .fdotOn{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
   .focusbar button svg{width:16px;height:16px}
   .focusbar button:disabled{opacity:.45}
   body.focus header,body.focus #storeBanner,body.focus #toolbar,body.focus #fbar,body.focus #fxBar,body.focus #gstatus{display:none!important}
@@ -438,7 +440,7 @@
   .dnum{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
   .dnote{font-size:12.5px;color:var(--muted);margin:0}
   .dbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1;min-width:40px;cursor:default}
-  .dbar i{display:block;height:100%;background:var(--act);border-radius:4px}
+  .dbar i{display:block;height:100%;background:var(--dash);border-radius:4px}
   .dhero .dbar{height:14px;flex:none;margin:6px 0 2px}
   .dsteps{display:flex;flex-direction:column;gap:12px}
   .dstep{display:flex;flex-direction:column;gap:5px}
@@ -454,7 +456,7 @@
   .dar{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
   .dcols{display:flex;align-items:flex-end;gap:2px;height:120px;padding-top:6px;border-bottom:1px solid var(--line)}
   .dcol{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
-  .dcol i{display:block;width:100%;background:var(--act);border-radius:4px 4px 0 0}
+  .dcol i{display:block;width:100%;background:var(--dash);border-radius:4px 4px 0 0}
   .dcol:hover i{filter:brightness(1.15)}
   .daxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
   .drecent{display:flex;flex-direction:column;gap:8px}
@@ -470,6 +472,26 @@
   body.present .dbtns{display:none}
   body.present #view-dash .pagescroll{padding-top:calc(18px + env(safe-area-inset-top))}
   body.present .dtitle{font-size:30px}
+  .psub,.pexit{display:none}
+  body.present .psub{display:block;margin:4px 0 0;color:var(--muted);font-size:14px}
+  body.present .pexit{display:inline-flex}
+  body.present .dsub{display:none}
+  body.present #dashScroll{overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding:24px}
+  body.present #view-dash .pagescroll{padding-top:24px}
+  body.present #dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-areas:"head head" "top map" "steps map" "skip map" "bot1 bot2" "foot foot";gap:14px 18px;align-items:start;max-width:none;margin:0}
+  body.present #dash>*{margin:0!important}
+  body.present .pz-head{grid-area:head;align-items:center}
+  body.present .pz-top{grid-area:top;grid-template-columns:1fr 1fr}
+  body.present .pz-top .dhero2{grid-column:1/-1}
+  body.present .pz-steps{grid-area:steps;grid-template-columns:1fr 1fr}
+  body.present .pz-skip{grid-area:skip}
+  body.present .pz-map{grid-area:map;align-self:stretch}
+  body.present .pz-map .dfams{--tsz:11px;gap:9px}
+  body.present .pz-bot1{grid-area:bot1;grid-template-columns:1fr 1fr}
+  body.present .pz-bot2{grid-area:bot2;grid-template-columns:1fr 1fr}
+  body.present .pz-foot{grid-area:foot}
+  body.present .dcard{padding:14px 16px}
+  body.present .dcard:hover{transform:none;box-shadow:none}
   @media (max-width:600px){ .dbig{font-size:38px} .dnum{font-size:24px} .darea{grid-template-columns:minmax(70px,1fr) 1.3fr 40px} .darea .dar{display:none} }
   @media print{
     @page{size:landscape;margin:10mm}
@@ -487,6 +509,112 @@
   .lcard label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
   .lcard .chkrow{flex-direction:row}
   .rcode{font:700 22px/1.3 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.06em;text-align:center;padding:14px 10px;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line);color:var(--ink);user-select:all;-webkit-user-select:all}
+  .fchip.term{padding-left:0}
+  .fchip.term .tlab{border:0;background:none;color:inherit;font:inherit;font-weight:700;padding:0 4px 0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;width:auto;height:auto;border-radius:0;line-height:inherit;white-space:nowrap}
+  .fchip.term .tlab i{font-style:normal;font-size:9px;opacity:.7}
+  .fchip.term.not{background:color-mix(in srgb,var(--bad, #d64545) 16%,var(--chip-bg));text-decoration:none}
+  .fchip.typing{opacity:.65;border:1px dashed currentColor;background:transparent}
+  .tmatch{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:99px;padding:2px;font-size:12px;font-weight:700}
+  .tmatch span{padding:0 6px 0 8px;color:var(--muted)}
+  .tmatch button{border:0;background:none;color:var(--ink);font:inherit;padding:4px 10px;border-radius:99px;cursor:pointer}
+  .tmatch button.on{background:var(--accent);color:var(--accent-ink)}
+  .gc mark{background:color-mix(in srgb,var(--accent) 45%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+  .tmenu input[type=text],.tmenu select{width:100%;box-sizing:border-box;margin-bottom:12px;height:40px}
+  .tmenu .chkrow{display:flex;align-items:center;gap:8px;margin:8px 0}
+  /* number bubbles: digits sit optically centered */
+  nav .badge,.stab .n,.mgpill{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:18px;min-width:18px;padding:0 6px 1px;line-height:1;font-variant-numeric:tabular-nums;vertical-align:middle}
+  .stab .n{height:16px;min-width:16px;padding:0 5px 1px}
+  /* dashboard progress color follows the theme (complete stays green) */
+  :root{--dash:var(--act)}
+  :root:not([data-palette]),[data-palette=classic]{--dash:#c48c00}
+  :root[data-theme=dark]:not([data-palette]),[data-palette=classic][data-theme=dark]{--dash:#f2b705}
+  :root{--dtile0:var(--soft)}
+  :root[data-theme=dark]:not([data-palette]),[data-palette=classic][data-theme=dark]{--dtile0:#2e2c27}
+  [data-palette=graphite]{--dash:#52525b}
+  [data-palette=graphite][data-theme=dark]{--dash:#d4d4d8}
+  /* ---- Find Missing (v6.4) ---- */
+  .fm{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .fmhead{display:flex;align-items:flex-end;gap:14px}
+  .fmtitle{flex:1;min-width:0}
+  .fmtitle h2{margin:0;font-size:22px}
+  .fmsheet{font-weight:600;color:var(--muted);font-size:15px}
+  .fmsum{margin:6px 0 0;color:var(--muted);font-size:15px}
+  .fmsum b{color:var(--ink)}
+  .fminfo{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);font-size:11px;font-weight:800;line-height:1;cursor:help;margin-left:4px;vertical-align:1px}
+  .fmbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+  .fmbar i{display:block;height:100%;background:var(--ok);border-radius:99px;min-width:6px}
+  .fmbar.sm{height:6px}.fmbar.sm i{background:var(--dash)}
+  .fmbar.xs{height:7px}.fmbar.xs i{background:var(--dash);opacity:.85}
+  .fmchips{display:flex;gap:8px;flex-wrap:wrap}
+  .fmchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .fmchip.on{border-color:var(--dash);background:color-mix(in srgb,var(--dash) 10%,var(--surface))}
+  .fmchip span{color:var(--muted);font-weight:600}
+  .fmchip select{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;max-width:220px;padding:0 2px;cursor:pointer}
+  .fmsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+  .fmstep{min-width:0}
+  .fmstep{--c:var(--s0);padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+  .fmstep.s1{--c:var(--s1)}.fmstep.s2{--c:var(--s2)}.fmstep.s3{--c:var(--s3)}.fmstep.s4{--c:var(--s4)}.fmstep.s5{--c:var(--s5)}
+  .fmsh{display:flex;align-items:center;gap:9px}
+  .fmsh .dico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+  .fmsh .dico svg{width:18px;height:18px}
+  .fmsn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmsv{display:flex;align-items:baseline;gap:6px}
+  .fmsv b{font-size:28px;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums}
+  .fmsv b.ok{color:var(--ok)}
+  .fmsv span{color:var(--muted);font-size:13px}
+  .fmsf{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .fmsf .linkbtn{font-weight:700;font-size:13px;color:var(--act)}
+  .fmgo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .fmgo:empty{display:none}
+  .fmgo b{color:var(--ink)}
+  .fmgo .btn{margin-left:auto}
+  .fmcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+  .fmcols .panel{margin:0}
+  .fmh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .fmh h3{flex:1;margin:0;font-size:16px}
+  .fmh h3 small{color:var(--muted);font-weight:500;font-size:13px}
+  .fmh input{width:190px;height:34px}
+  .fmahead,.fmarow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 64px 48px;align-items:center;gap:12px}
+  .fmahead{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 2px}
+  .fmahead span:nth-child(n+3){text-align:right}
+  .fmarow{border-top:1px solid var(--line);padding:2px}
+  .fman{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;padding:9px 0;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fman b{font-weight:600}
+  .fman small{color:var(--muted);font-size:12px}
+  .fman:hover b{color:var(--act)}
+  .fmn{text-align:right;font-variant-numeric:tabular-nums}
+  .fmp{text-align:right;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .fmarow.open{background:color-mix(in srgb,var(--dash) 6%,transparent)}
+  .fmkids .fmarow{padding-left:16px;background:color-mix(in srgb,var(--soft) 35%,transparent)}
+  .fmkids .fman{font-size:13px}
+  .fmmore{width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--act);font:inherit;font-weight:700;font-size:13px;padding:12px 0 4px;cursor:pointer}
+  .fmnote{color:var(--muted);font-size:13px;margin:4px 0 8px}
+  .fmorow{display:grid;grid-template-columns:minmax(0,1fr) 90px 56px 28px;align-items:center;gap:10px;border-top:1px solid var(--line);padding:7px 0;font-size:13px}
+  .fmon{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmorow b{text-align:right;font-variant-numeric:tabular-nums}
+  .fmorow .fmbar.xs i{background:var(--muted);opacity:.55}
+  .fmlk{opacity:.5;margin-right:3px}
+  .fmadd{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-size:16px;line-height:1;cursor:pointer}
+  .fmadd:hover{border-color:var(--act);color:var(--act)}
+  .fmpick{max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:2px;margin-top:8px}
+  @media (max-width:820px){ .fmcols{grid-template-columns:1fr} .fmhead{align-items:flex-start} }
+  @media (max-width:560px){ .fmsteps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .fmstep{padding:12px} .fmsn{white-space:normal;font-size:13px} .fmchip select{max-width:150px} .fmsv b{font-size:22px} .fmh{flex-wrap:wrap} .fmh input{width:100%} .fmahead,.fmarow{grid-template-columns:minmax(0,1fr) 64px 46px} .fmarow .fmbar{display:none} .fmahead span:nth-child(2){display:none} .fmgo .btn{margin-left:0;width:100%} }
+  /* touch range select + action bar */
+  body.lpsel #scroller,body.lpsel .gc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .gc{-webkit-touch-callout:none}
+  .rangebar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b,0px));z-index:31;display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100% - 20px);white-space:nowrap}
+  .rangebar button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:13.5px;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:40px}
+  .rangebar button:hover,.rangebar button:active{background:var(--soft)}
+  .rangebar .rbn{font-size:12px;color:var(--muted);padding:0 6px 0 8px;font-variant-numeric:tabular-nums}
+  .rangebar .rbx{font-size:18px;color:var(--muted);padding:8px 11px}
+  .rbmore{position:relative}
+  .rbmenu{position:absolute;bottom:calc(100% + 10px);right:0;display:flex;flex-direction:column;min-width:220px;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.28)}
+  .rbmenu.hidden{display:none}
+  .rbmenu button{text-align:left;font-weight:600}
+  .rbmenu .danger{color:var(--bad,#d64545)}
+  body.rbon .toast{bottom:calc(120px + var(--safe-b))}
+  .compact header nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:22px}
+  body.focus .rangebar{bottom:calc(58px + var(--safe-b,0px))}
   .rcbtns{gap:10px;margin:12px 0 16px;flex-wrap:wrap}
   .rcbtns .btn{flex:1;min-height:44px;justify-content:center}
   .lalt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
@@ -498,7 +626,7 @@
   .dash{--s0:#257de0;--s1:#00b894;--s2:#6a4ce2;--s3:#f47230;--s4:#ee7fac;--s5:#008a17}
   [data-theme=dark] .dash{--s0:#338ced;--s1:#00a888;--s2:#9887ef;--s3:#e76624;--s4:#e24d8b;--s5:#0aac23}
   .dtop2{grid-template-columns:1.6fr 1fr 1fr}
-  .dhero2{flex-direction:row;align-items:center;gap:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--act) 10%,var(--surface)),var(--surface) 60%)}
+  .dhero2{flex-direction:row;align-items:center;gap:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--dash) 10%,var(--surface)),var(--surface) 60%)}
   .dringw{position:relative;flex:0 0 auto;width:132px;height:132px}
   .dring circle:last-child{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
   .dringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -508,7 +636,7 @@
   .dnum small{font-size:14px;color:var(--muted);font-weight:600}
   .dmiles{display:flex;gap:6px;flex-wrap:wrap}
   .dmiles span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
-  .dmiles span.hit{background:var(--act);color:#fff}
+  .dmiles span.hit{background:var(--ok);color:#fff}
   .dweek{background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 10%,var(--surface)),var(--surface) 70%)}
   .dtrend{font-size:13px;font-weight:700}
   .dtrend.up{color:var(--ok)} .dtrend.down{color:var(--bad)}
@@ -536,22 +664,22 @@
   .dfh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dfh span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
   .dfbar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--soft);overflow:hidden}
-  .dfbar i{display:block;height:100%;background:var(--act);border-radius:99px}
+  .dfbar i{display:block;height:100%;background:var(--dash);border-radius:99px}
   .dfg{display:grid;gap:3px;grid-auto-rows:var(--tsz);align-items:center}
   .dfs{grid-column:1;font-size:10px;font-weight:700;color:var(--muted);line-height:1}
   .dfw{display:flex;flex-wrap:wrap;gap:3px;flex:1;min-width:200px}
   .dfw .dtile{width:var(--tsz);height:var(--tsz)}
-  .dtile{border:0;padding:0;border-radius:3px;cursor:pointer;background:color-mix(in srgb,var(--act) var(--p),var(--soft));transition:transform .12s;width:var(--tsz);height:var(--tsz)}
+  .dtile{border:0;padding:0;border-radius:3px;cursor:pointer;background:color-mix(in srgb,var(--dash) var(--p),var(--dtile0));transition:transform .12s;width:var(--tsz);height:var(--tsz)}
   .dtile.zero{background:color-mix(in srgb,var(--soft) 65%,transparent)}
   .dtile:hover,.dtile:focus-visible{transform:scale(1.5);outline:2px solid var(--ink);outline-offset:1px;z-index:1;position:relative}
   .dtile.done{background:var(--ok);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 45%,transparent)}
   .dlegend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-  .dlegend i{width:120px;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--act))}
+  .dlegend i{width:120px;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--dtile0),var(--dash))}
   .dlg-done{display:inline-flex;align-items:center;gap:5px}
   .dlg-done em{width:11px;height:11px;border-radius:3px;background:var(--ok);display:inline-block}
   .dbot2{grid-template-columns:1fr 1fr;align-items:start}
   .dcol.today i{background:var(--accent)}
-  .dcol i{background:color-mix(in srgb,var(--act) 75%,var(--surface))}
+  .dcol i{background:color-mix(in srgb,var(--dash) 75%,var(--surface))}
   .dper{grid-template-columns:28px minmax(70px,1fr) 2fr 44px}
   .dan.linkbtn{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:var(--ink)}
   .dan.linkbtn:hover{color:var(--act)}
@@ -582,7 +710,7 @@
   </div>
   <nav>
     <button data-view="grid" class="active">Sheet</button>
-    <button data-view="dash">Dash<span class="nl">board</span></button>
+    <button data-view="dash">Dashboard</button>
     <button data-view="missing"><span class="nl">Find </span>Missing</button>
     <button data-view="changes">Changes <span class="badge hidden" id="chgBadge">0</span></button>
     <button data-view="file">File<span class="nl"> &amp; Team</span></button>
@@ -596,7 +724,7 @@
   <section class="view" id="view-grid">
     <div class="tb" id="toolbar">
       <div class="search">
-        <input id="q" type="search" placeholder="Search this sheet…" autocomplete="off" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Search · Enter adds another term" autocomplete="off" enterkeyhint="search" aria-label="Search the sheet. Press Enter to add the term and search for another.">
         <select id="groupSel" title="Area"></select>
       </div>
       <div class="tbtns">
@@ -608,7 +736,7 @@
         <button class="tbtn" id="bDetail" title="Open the selected row as a form"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><path d="M5 5h6M5 8h6M5 11h4"/></svg><span class="tl">Row</span></button>
         <button class="tbtn" id="bUndo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg><span class="tl">Undo</span></button>
         <button class="tbtn" id="bAdd" title="Add a new row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg><span class="tl">New row</span></button>
-        <button class="tbtn" id="bFocus" title="Focus mode: hide the menus and show only the sheet"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span class="tl">Focus</span></button>
+        <button class="tbtn" id="bFocus" title="Focus mode: hide the menus and show only the sheet"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg><span class="tl">Focus: Off</span></button>
       </div>
     </div>
     <div class="fbar" id="fbar"></div>
@@ -630,9 +758,10 @@
         </div>
         <p style="margin-top:14px;font-size:13px">Tip: you can also drag a file onto this window.</p>
       </div>
+      <div class="rangebar hidden" id="rangeBar" role="toolbar" aria-label="Range actions"></div>
       <div class="focusbar" id="focusBar">
         <button id="fUndo" title="Undo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3L2 6l3 3"/><path d="M2 6h7.5a4 4 0 010 8H6"/></svg></button>
-        <button id="fExit" title="Show the menus again"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>Menus</button>
+        <button id="fExit" title="Turn focus mode off and show the menus again" aria-pressed="true"><i class="fdotOn"></i>Focus: On</button>
       </div>
     </div>
     <div id="gfoot">
@@ -652,42 +781,28 @@
   <!-- ================= FIND MISSING ================= -->
   <section class="view hidden" id="view-missing">
     <div class="pagescroll">
-      <div class="panel">
-        <div class="mhead"><h2>Find Missing · <span id="mSheet"></span></h2><button class="btn sm ghost" id="mExport" data-needs-file>Export report (.xlsx)</button></div>
-        <div class="row mfilters">
-          <label class="row">Area <select id="mGroup" class="sel-in"></select></label>
-          <label class="row">Leave out rows where <select id="mExcl" class="sel-in"></select> is checked</label>
+      <div class="fm">
+        <div class="fmhead">
+          <div class="fmtitle"><h2>Find Missing <span class="fmsheet" id="mSheet"></span></h2>
+            <p class="fmsum" id="mSum"></p></div>
+          <button class="btn sm ghost" id="mExport" data-needs-file>Export report</button>
         </div>
-        <div class="stats mstats" id="mStats"></div>
-        <div class="mprog" id="mProg"></div>
-        <p class="mbasis" id="mBasis"></p>
-      </div>
-
-      <div class="panel">
-        <div class="mhead"><h2>By column</h2>
-          <div class="row" style="gap:10px">
-            <label class="row" style="gap:6px"><input type="checkbox" id="mAll"> All columns</label>
-            <span class="seg" id="mSort"><button data-v="order">Sheet order</button><button data-v="missing">Most missing</button><button data-v="pct">Least complete</button></span>
-          </div>
+        <div class="fmprog" id="mProg"></div>
+        <div class="fmchips" id="mChips"></div>
+        <div class="fmsteps" id="mSteps"></div>
+        <div class="fmgo" id="mGoBar"></div>
+        <div class="fmcols">
+          <section class="panel fmareas" id="mAreaPanel">
+            <div class="fmh"><h3>Where the work is <small id="mAreaSub"></small></h3>
+              <input id="mAreaQ" type="search" class="sel-in" placeholder="Find an area" autocomplete="off" aria-label="Find an area"></div>
+            <div id="mArea"></div>
+          </section>
+          <section class="panel fmother" id="mOtherPanel">
+            <div class="fmh"><h3>Other columns <small id="mOtherSub"></small></h3></div>
+            <p class="fmnote">Gaps in columns you aren't tracking. Tap + to add one to your steps.</p>
+            <div id="mOther"></div>
+          </section>
         </div>
-        <p>Tick the columns you're working on. The totals above, the area breakdown and the button below all follow your ticks.</p>
-        <div class="scroll"><table class="t mtab"><thead><tr><th style="width:34px"></th><th>Column</th><th class="num">Total</th><th class="num">Filled</th><th class="num">Missing</th><th style="min-width:130px">Complete</th><th></th></tr></thead><tbody id="mBody"></tbody></table></div>
-        <div class="missres">
-          <div class="row" style="gap:6px"><span>Rows missing</span>
-            <span class="seg" id="mMode"><button data-v="any" class="on">any</button><button data-v="all">all</button></span>
-            <span id="mOf">of the ticked columns:</span><b id="mCount" style="font-size:20px">0</b></div>
-          <button class="btn accent" id="mGo">Show these rows on the sheet</button>
-        </div>
-        <p style="margin-top:10px;font-size:12.5px">For checkbox columns, "missing" means not checked. Completely blank rows aren't counted. The sheet list stays put while you work. Tap <b>Refresh</b> on the sheet to drop finished rows.</p>
-      </div>
-
-      <div class="panel" id="mAreaPanel">
-        <div class="mhead"><h2>By <span id="mAreaName">area</span> <small id="mAreaCount" style="color:var(--muted);font-weight:600"></small></h2>
-          <span class="seg" id="mASort"><button data-v="work">Most work</button><button data-v="pct">Least complete</button><button data-v="name">A–Z</button></span>
-        </div>
-        <div class="row" style="margin:6px 0 8px"><input id="mAreaQ" type="search" class="sel-in" placeholder="Filter areas…" autocomplete="off" style="flex:1;max-width:320px"></div>
-        <div class="scroll"><table class="t mtab" id="mArea"></table></div>
-        <div class="row" style="margin-top:8px"><button class="btn sm ghost hidden" id="mAreaMore"></button></div>
       </div>
     </div>
   </section>
@@ -753,7 +868,7 @@
       </div>
       <div class="panel">
         <h2>Keyboard shortcuts &amp; scanning</h2>
-        <p style="color:var(--ink)"><b>Click</b> a cell, then type or scan. <b>Enter</b> saves and moves. <b>Shift+click</b> or drag selects a range, and Enter then stays inside it and stops at the last cell. <b>F2</b> or double-click edits. Type <b>=</b> to enter a formula. <b>Delete</b> clears. <b>Space</b> ticks a checkbox. <b>Ctrl+PgUp / PgDn</b> switch sheets. Touch: tap a cell, double-tap to type, use <b>Select range</b> to pick a range, pinch to zoom. A Bluetooth/USB scanner works without any special mode: select a cell and scan.</p>
+        <p style="color:var(--ink)"><b>Click</b> a cell, then type or scan. <b>Enter</b> saves and moves. <b>Shift+click</b> or drag selects a range, and Enter then stays inside it and stops at the last cell. <b>F2</b> or double-click edits. Type <b>=</b> to enter a formula. <b>Delete</b> clears. <b>Space</b> ticks a checkbox. <b>Ctrl+PgUp / PgDn</b> switch sheets. Touch: tap a cell, double-tap to type, press and hold a cell then drag to select a range (an action bar offers fill down, fill series and more), pinch to zoom. A Bluetooth/USB scanner works without any special mode: select a cell and scan.</p>
         <div class="scroll"><table class="t keys"><tbody>
           <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>Copy, cut (moves the cells when you paste), paste</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / redo</td></tr>
@@ -801,7 +916,7 @@
         <p class="seth">Auto uses the compact layout on phones and tablets: menus on one line, smaller rows, icon buttons on phones.</p>
         <div class="setrow"><span class="setl">Formula bar</span><span class="seg" id="stFx"><button data-v="show">Show</button><button data-v="hide">Hide</button></span></div>
         <div class="setrow"><span class="setl">Focus mode</span><button class="btn sm ghost" id="stFocus">Turn on</button></div>
-        <p class="seth">Focus mode hides everything except the sheet and its tabs. Use the <b>Focus</b> button on the sheet toolbar to turn it on, and <b>Menus</b> at the bottom right to get them back.</p>
+        <p class="seth">Focus mode hides everything except the sheet and its tabs. Use the <b>Focus</b> button on the sheet toolbar to turn it on, and <b>Focus: On</b> at the bottom right to turn it off.</p>
       </div>
       <div class="panel">
         <h2>Enter key &amp; scanning</h2>
@@ -1280,7 +1395,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "6.3";
+const APP_VERSION = "6.5";
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
 let WK = [];            // per sheet: { edits: {er: {c: v}}, meta: {er: {c: {u,t}}}, added }
@@ -1393,7 +1508,7 @@ function firstFilledCol(){ const r0 = SH.raw[0] || []; for (let c = 0; c < ncols
 function stashActive(){
   if (!SH) return;
   WK[A].added = added;
-  STASH[A] = { undo: undoStack, V: { sort: V.sort, filters: V.filters, search: V.search, group: V.group, missing: V.missing }, S: { ...S }, top: scroller.scrollTop, left: scroller.scrollLeft };
+  STASH[A] = { undo: undoStack, V: { sort: V.sort, filters: V.filters, search: V.search, terms: V.terms, match: V.match, group: V.group, missing: V.missing }, S: { ...S }, top: scroller.scrollTop, left: scroller.scrollLeft };
 }
 function activateSheet(i, opts = {}){
   if (V.editing) commitEdit();
@@ -1410,7 +1525,7 @@ function activateSheet(i, opts = {}){
   detectTypes();
   const st = STASH[i];
   undoStack = st ? st.undo : []; redoStack = [];
-  Object.assign(V, st ? st.V : { sort: null, filters: {}, search: "", group: "", missing: null });
+  Object.assign(V, st ? st.V : { sort: null, filters: {}, search: "", terms: [], match: "all", group: "", missing: null });
   $("#q").value = V.search || "";
   computeCols(); buildSearch(); computeView();
   if (st) { Object.assign(S, st.S); clampSel(); }
@@ -1551,7 +1666,7 @@ function cellStyleCss(s, changed){
 /* =====================================================================
    View state: rows, columns, filters, selection
    ===================================================================== */
-const V = { ended: false, rows: [], cols: [], left: [], totalW: 0, sort: null, filters: {}, search: "", group: "", missing: null, stale: false, editing: false, typed: false, rangeMode: false };
+const V = { ended: false, rows: [], cols: [], left: [], totalW: 0, sort: null, filters: {}, search: "", terms: [], match: "all", group: "", missing: null, stale: false, editing: false, typed: false, rangeMode: false };
 const S = { r: 0, c: 0, ar: 0, ac: 0, fr: 0, fc: 0 };
 let TOUCH = matchMedia("(pointer: coarse)").matches;
 let RH, HH, RNW;
@@ -1607,7 +1722,33 @@ function computeCols(){
   document.documentElement.style.setProperty("--rh", RH + "px");
   document.documentElement.style.setProperty("--hh", HH + "px");
 }
-const viewFiltered = () => !!(V.search || V.group || V.missing || Object.keys(V.filters).length);
+const viewFiltered = () => !!(V.search || V.terms.length || V.group || V.missing || Object.keys(V.filters).length);
+/* ---- multi-term search: "surge", "-spare" (exclude), "space: PDC" (one column), "\"01A\"" (exact) ---- */
+function parseTerm(raw){
+  let s = String(raw || "").trim(), not = false, exact = false, col = -1;
+  if (/^-\S/.test(s)) { not = true; s = s.slice(1).trim(); }
+  const m = /^([^:"]{1,40}):\s*(.+)$/.exec(s);
+  if (m) {
+    const k = m[1].trim().toLowerCase();
+    let ci = HEAD.findIndex(h => h && h.toLowerCase() === k);
+    if (ci < 0) ci = HEAD.findIndex(h => h && h.toLowerCase().startsWith(k));
+    if (ci >= 0 && !isHidden(ci)) { col = ci; s = m[2].trim(); }
+  }
+  if (s.length > 2 && /^".*"$/.test(s)) { exact = true; s = s.slice(1, -1).trim(); }
+  return s ? { t: s, col, not, exact } : null;
+}
+function termHit(r, T){
+  const t = T.t.toLowerCase();
+  if (T.col >= 0) {
+    const v = isBool(T.col) ? (curVal(r, T.col) === true ? "true" : "false") : vt(curVal(r, T.col)).toLowerCase().trim();
+    return T.exact ? v === t : v.includes(t);
+  }
+  const idx = searchIdx[r] || "";
+  if (T.exact) return (" │ " + idx + " │ ").includes(" │ " + t + " │ ");
+  return t.split(/\s+/).every(w => idx.includes(w));
+}
+const termLabel = T => `${T.not ? "Not " : ""}${T.col >= 0 ? HEAD[T.col] + ": " : ""}${T.exact ? `"${T.t}"` : T.t}`;
+function liveTerms(){ const all = V.terms.slice(); const t = V.search ? parseTerm(V.search) : null; if (t) all.push(t); return all; }
 function rowPasses(r){
   if (cfg.group >= 0 && V.group && vt(curVal(r, cfg.group)) !== V.group) return false;
   for (const [cs, f] of Object.entries(V.filters)) {
@@ -1625,7 +1766,11 @@ function rowPasses(r){
     const hit = m.mode === "all" ? m.cols.every(c => isMissing(r, c)) : m.cols.some(c => isMissing(r, c));
     if (!hit) return false;
   }
-  if (V.search) { const terms = V.search.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.every(t => searchIdx[r].includes(t))) return false; }
+  if (V.search || V.terms.length) {
+    const all = liveTerms(), neg = all.filter(T => T.not), pos = all.filter(T => !T.not);
+    for (const T of neg) if (termHit(r, T)) return false;
+    if (pos.length && !(V.match === "any" ? pos.some(T => termHit(r, T)) : pos.every(T => termHit(r, T)))) return false;
+  }
   return true;
 }
 function computeView(keepActiveRow){
@@ -1671,12 +1816,31 @@ function renderHead(){
   ghead.innerHTML = h; ghead.style.width = V.totalW + "px";
 }
 let flashCell = null;
+/* highlight positive search terms in visible cells */
+function searchHighlighter(){
+  if (!V.search && !V.terms.length) return null;
+  const pos = liveTerms().filter(T => !T.not && !T.exact);
+  if (!pos.length) return null;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const byCol = {}, all = [];
+  for (const T of pos) { const words = T.col >= 0 ? [T.t] : T.t.split(/\s+/).filter(Boolean); (T.col >= 0 ? (byCol[T.col] = byCol[T.col] || []) : all).push(...words.map(esc)); }
+  const mk = list => list.length ? new RegExp("(" + list.sort((x, y) => y.length - x.length).join("|") + ")", "gi") : null;
+  const cache = {};
+  return { get(c){ if (!(c in cache)) cache[c] = mk(all.concat(byCol[c] || [])); return cache[c]; } };
+}
+function hlText(s, H, c){
+  const re = H.get(c); if (!re || !s) return escH(s);
+  let out = "", last = 0; re.lastIndex = 0; let m;
+  while ((m = re.exec(s))) { if (!m[0]) { re.lastIndex++; continue; } out += escH(s.slice(last, m.index)) + "<mark>" + escH(m[0]) + "</mark>"; last = m.index + m[0].length; }
+  return out + escH(s.slice(last));
+}
 function renderBody(){
   if (!WB) { gbody.innerHTML = ""; return; }
   const st = scroller.scrollTop, vh = scroller.clientHeight || 600;
   const first = Math.max(0, Math.floor(st / RH) - 8), last = Math.min(V.rows.length - 1, Math.ceil((st + vh) / RH) + 8);
   const R = rect(), multi = isRange(), NP = V.nPin, keyC = cfg.headerRow ? cfg.key : -1;
   const widths = V.cols.map(colWidth), edt = V.cols.map(isEditable), bl = V.cols.map(isBool);
+  const hlRe = searchHighlighter();
   let out = "";
   for (let i = first; i <= last; i++) {
     const r = V.rows[i]; const inR = i >= R.r1 && i <= R.r2;
@@ -1695,7 +1859,7 @@ function renderBody(){
       const fx = formulaAt(r, c);
       if (fx) cls += " fxc";
       const isFxEdit = v && typeof v === "object" && "fx" in v;
-      const content = bl[j] ? `<span class="chk ${v === true ? "on" : ""}" data-chk="1"></span>` : isFxEdit ? `<span class="fxt">=${escH(v.fx)}</span>` : escH(displayVal(r, c, v));
+      const content = bl[j] ? `<span class="chk ${v === true ? "on" : ""}" data-chk="1"></span>` : isFxEdit ? `<span class="fxt">=${escH(v.fx)}</span>` : hlRe ? hlText(displayVal(r, c, v), hlRe, c) : escH(displayVal(r, c, v));
       let css = `width:${widths[j]}px${j < NP ? `;left:${V.left[j]}px` : ""};`;
       const s = styleOf(r, c); if (s) css += cellStyleCss(s, chg);
       if (!s || !s.ha) if (typeof v === "number" || (v && typeof v === "object" && "d" in v)) css += "text-align:right;";
@@ -1750,13 +1914,17 @@ function renderFbar(){
     const lab = { blank: "is blank", notblank: "has data", true: "checked", false: "not checked", contains: `contains "${f.v}"` }[f.t];
     chips.push(`<span class="fchip">${escH(HEAD[c])} ${escH(lab)}<button data-clr="f:${c}">×</button></span>`);
   }
-  if (V.search) chips.push(`<span class="fchip">"${escH(V.search)}"<button data-clr="search">×</button></span>`);
+  const posN = V.terms.filter(T => !T.not).length + (V.search && parseTerm(V.search) && !parseTerm(V.search).not ? 1 : 0);
+  if (posN > 1) chips.push(`<span class="tmatch" role="group" aria-label="Match"><span>Match</span><button class="${V.match === "any" ? "on" : ""}" data-match="any" title="Rows matching at least one term">Any</button><button class="${V.match === "all" ? "on" : ""}" data-match="all" title="Rows matching every term">All</button></span>`);
+  V.terms.forEach((T, i) => chips.push(`<span class="fchip term ${T.not ? "not" : ""}"><button class="tlab" data-term="${i}" title="Change this term">${escH(termLabel(T))}<i>▾</i></button><button data-clr="t:${i}" aria-label="Remove">×</button></span>`));
+  if (V.search) chips.push(`<span class="fchip typing" title="Press Enter to keep this term">${escH(V.search)}…</span>`);
   if (V.sort) chips.push(`<span class="fchip">Sorted: ${escH(HEAD[V.sort.c])} ${V.sort.dir > 0 ? "A→Z" : "Z→A"}<button data-clr="sort">×</button></span>`);
   let html = chips.join("");
-  if (chips.length > 1) html += `<button class="linkbtn" data-clr="all">Clear all</button>`;
+  if (chips.length > 1 || V.terms.length) html += `<button class="linkbtn" data-clr="all">Clear all</button>`;
   if (V.stale) html += `<button class="stale" data-clr="refresh" title="Re-check the filters against your latest edits">↻ Refresh</button>`;
   $("#fbar").classList.toggle("nofilt", !chips.length);
-  html += `<span class="fcount">${V.rows.length.toLocaleString()} of ${nRows().toLocaleString()} rows</span>`;
+  const nT = liveTerms().length;
+  html += `<span class="fcount">${V.rows.length.toLocaleString()} of ${nRows().toLocaleString()} rows${nT ? ` match ${nT} term${nT > 1 ? "s" : ""}` : ""}</span>`;
   $("#fbar").innerHTML = html;
 }
 function renderStatus(){
@@ -1796,6 +1964,7 @@ function focusSink(){
 }
 function setActive(i, j, keepRange){
   if (!V.rows.length) return;
+  if (!keepRange && !LP.on) hideRangeBar();
   i = Math.max(0, Math.min(V.rows.length - 1, i)); j = Math.max(0, Math.min(V.cols.length - 1, j));
   S.r = i; S.c = j; V.ended = false;
   if (!keepRange) { S.ar = S.fr = i; S.ac = S.fc = j; }
@@ -1923,6 +2092,66 @@ function pasteText(txt){
 /* ---- Excel-style fills and jumps ---- */
 const isEmptyCell = (i, j) => { const v = curVal(V.rows[i], V.cols[j]); return isBool(V.cols[j]) ? v !== true : vt(v).trim() === ""; };
 /* Ctrl+D / Ctrl+R: copy the first row (column) of the selection into the rest. One row (column) selected: copy from the one above (left). Formulas shift like Excel's. */
+/* ---- range action bar (touch): the few things you do most, the rest under More ---- */
+function seriesOf(v, k){
+  if (typeof v === "number") return v + k;
+  const s = vt(v), m = /(\d+)(?!.*\d)/.exec(s); if (!m) return null;
+  const n = parseInt(m[1], 10) + k; if (n < 0) return null;
+  const num = m[1].length > 1 && m[1][0] === "0" ? String(n).padStart(m[1].length, "0") : String(n);
+  return s.slice(0, m.index) + num + s.slice(m.index + m[1].length);
+}
+function fillSeries(step){
+  const R = rect(); if (R.r1 === R.r2) { toast("Select more than one row", true); return; }
+  const list = []; let locked = 0, noNum = 0;
+  for (let j = R.c1; j <= R.c2; j++) {
+    const c = V.cols[j]; if (!isEditable(c) || isBool(c)) { locked++; continue; }
+    const sr = V.rows[R.r1], v = curVal(sr, c);
+    if (seriesOf(v, 0) === null) { noNum++; continue; }
+    for (let i = R.r1 + 1; i <= R.r2; i++) { const nv = seriesOf(v, (i - R.r1) * step); if (nv !== null) list.push([V.rows[i], c, nv]); }
+  }
+  const n = applyChanges(list); renderBody(); renderStatus(); renderFbar();
+  toast(n ? `Filled ${n} cell(s) as a series${noNum ? " · skipped columns with no number" : ""}` : noNum ? "The first cell has no number to count from" : "Nothing to change", !n);
+}
+function setChecks(on){
+  const cells = rangeCells().filter(([r, c]) => isEditable(c) && isBool(c));
+  if (!cells.length) { toast("No checkbox cells in the range", true); return; }
+  const n = applyChanges(cells.map(([r, c]) => [r, c, on ? true : (origVal(r, c) === true ? false : origVal(r, c) === false ? false : null)]));
+  renderBody(); renderStatus(); renderFbar(); toast(`${on ? "Checked" : "Unchecked"} ${n} cell(s)`);
+}
+function fillWith(){
+  const R = rect();
+  openDlg("Fill the range", `<p>Puts the same value in every editable cell of the ${(R.r2 - R.r1 + 1) * (R.c2 - R.c1 + 1)} selected.</p><input id="fwV" class="sel-in" type="text" autocomplete="off" style="width:100%;box-sizing:border-box;height:42px">`,
+    `<button class="btn ghost" data-close>Cancel</button><button class="btn accent" data-fw="ok">Fill</button>`);
+  setTimeout(() => $("#fwV") && $("#fwV").focus(), 50);
+  const go = () => { const v = $("#fwV").value; const cells = rangeCells().filter(([r, c]) => isEditable(c) && !isBool(c)); closeDlg();
+    const n = applyChanges(cells.map(([r, c]) => [r, c, v === "" ? null : coerce(c, v)])); renderBody(); renderStatus(); renderFbar(); toast(`Filled ${n} cell(s)`); };
+  dlgHandler = e => { if (e.type === "click" && e.target.closest && e.target.closest("[data-fw]")) go(); };
+  $("#fwV").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+}
+function rangeInfo(){
+  const R = rect(), cols = []; for (let j = R.c1; j <= R.c2; j++) cols.push(V.cols[j]);
+  const ed_ = cols.filter(isEditable), bools = ed_.filter(isBool), texts = ed_.filter(c => !isBool(c));
+  const first = texts.length ? curVal(V.rows[R.r1], texts[0]) : null;
+  return { R, n: (R.r2 - R.r1 + 1) * cols.length, rows: R.r2 - R.r1 + 1, bools, texts, first, series: texts.some(c => seriesOf(curVal(V.rows[R.r1], c), 0) !== null) };
+}
+function showRangeBar(){
+  if (!WB || !isRange()) { hideRangeBar(); return; }
+  const I = rangeInfo(), bar = $("#rangeBar");
+  const ex = I.series ? seriesOf(I.first, 1) : null;
+  const main = [];
+  if (I.texts.length && I.rows > 1) main.push(`<button data-ra="down" title="Copy the first cell into the rest">Fill down</button>`);
+  if (I.series && I.rows > 1) main.push(`<button data-ra="series" title="${escH(vt(I.first))} → ${escH(vt(ex))} → …">Fill series</button>`);
+  if (I.bools.length) { const allOn = rangeCells().filter(([r, c]) => I.bools.includes(c)).every(([r, c]) => curVal(r, c) === true); main.push(`<button data-ra="${allOn ? "uncheck" : "check"}">${allOn ? "Uncheck all" : "Check all"}</button>`); }
+  const more = [
+    I.series && I.rows > 1 ? `<button data-ra="seriesdown">Fill series counting down</button>` : "",
+    I.texts.length ? `<button data-ra="with">Fill with…</button>` : "",
+    I.bools.length ? `<button data-ra="${main.some(x => x.includes('"check"')) ? "uncheck" : "check"}">${main.some(x => x.includes('"check"')) ? "Uncheck all" : "Check all"}</button>` : "",
+    `<button data-ra="copy">Copy</button>`,
+    I.bools.length + I.texts.length ? `<button data-ra="clear" class="danger">Clear</button>` : ""].join("");
+  bar.innerHTML = `<span class="rbn">${I.n.toLocaleString()} cells</span>${main.join("")}<span class="rbmore"><button data-ra="more" aria-haspopup="true">More</button><span class="rbmenu hidden" id="rbMenu">${more}</span></span><button data-ra="close" class="rbx" aria-label="Close">×</button>`;
+  bar.classList.remove("hidden"); document.body.classList.add("rbon");
+}
+function hideRangeBar(){ const b = $("#rangeBar"); if (b) b.classList.add("hidden"); document.body.classList.remove("rbon"); }
 function fillSel(down){
   if (!V.rows.length) return;
   const R = rect(), list = []; let locked = 0;
@@ -2088,17 +2317,63 @@ canvas.addEventListener("pointerdown", e => {
     if (e.target.dataset.chk && isEditable(V.cols[j])) { setActive(i, j); toggleCells([[V.rows[i], V.cols[j]]]); return; }
     if (e.shiftKey) extendTo(i, j); else setActive(i, j);
     drag = { i, j };
-  } else if (!pinch && Date.now() - pinchEndedAt > 300) tap = { x: e.clientX, y: e.clientY, cell, rn, chk: !!e.target.dataset.chk };
+  } else if (!pinch && Date.now() - pinchEndedAt > 300) {
+    tap = { x: e.clientX, y: e.clientY, cell, rn, chk: !!e.target.dataset.chk };
+    if (cell) { clearTimeout(LP.timer); const i = +cell.dataset.vr, j = +cell.dataset.vc; LP.timer = setTimeout(() => lpStart(i, j), 420); }
+  }
 });
+/* ---- touch: press and hold a cell, then drag to select a range; lift to finish ---- */
+const LP = { on: false, timer: 0, x: 0, y: 0, raf: 0 };
+function lpStart(i, j){
+  if (!tap || pinch) return;
+  tap = null; LP.on = true; hideRangeBar();
+  setActive(i, j); document.body.classList.add("lpsel");
+  if (navigator.vibrate) navigator.vibrate(12);
+}
+function lpMove(x, y){
+  LP.x = x; LP.y = y;
+  const el = document.elementFromPoint(x, y), cell = el && el.closest && el.closest(".gc[data-vr]");
+  if (cell) { const i = +cell.dataset.vr, j = +cell.dataset.vc; if (i !== S.fr || j !== S.fc) extendTo(i, j); }
+  if (!LP.raf) LP.raf = requestAnimationFrame(lpAuto);
+}
+function lpAuto(){   // scroll while the finger is near an edge
+  LP.raf = 0; if (!LP.on) return;
+  const r = scroller.getBoundingClientRect(), edge = 44; let dy = 0, dx = 0;
+  if (LP.y > r.bottom - edge) dy = 14; else if (LP.y < r.top + HH + edge / 2) dy = -14;
+  if (LP.x > r.right - edge) dx = 14; else if (LP.x < r.left + (V.pinW || RNW) + 10) dx = -14;
+  if (dx || dy) { scroller.scrollTop += dy; scroller.scrollLeft += dx; lpMove(LP.x, LP.y); }
+}
+function lpEnd(){
+  if (!LP.on) return;
+  LP.on = false; document.body.classList.remove("lpsel"); cancelAnimationFrame(LP.raf); LP.raf = 0;
+  if (isRange()) showRangeBar();
+}
+/* the grid redraws while you drag, which detaches the cell your finger started on; touch events keep going to that
+   detached cell, so the listeners go on the cell itself for the length of the touch */
+const lpTouchMove = e => {
+  if (LP.on && e.touches.length === 1) { e.preventDefault(); lpMove(e.touches[0].clientX, e.touches[0].clientY); }
+  else if (LP.timer && e.touches.length === 1 && Math.hypot(e.touches[0].clientX - LP.sx, e.touches[0].clientY - LP.sy) > 10) { clearTimeout(LP.timer); LP.timer = 0; }
+};
+const lpTouchEnd = e => {
+  const t = e.currentTarget; t.removeEventListener("touchmove", lpTouchMove); t.removeEventListener("touchend", lpTouchEnd); t.removeEventListener("touchcancel", lpTouchEnd);
+  clearTimeout(LP.timer); LP.timer = 0; lpEnd();
+};
+scroller.addEventListener("touchstart", e => {
+  if (e.touches.length !== 1) { clearTimeout(LP.timer); LP.timer = 0; return; }
+  const t = e.target; LP.sx = e.touches[0].clientX; LP.sy = e.touches[0].clientY;
+  t.addEventListener("touchmove", lpTouchMove, { passive: false }); t.addEventListener("touchend", lpTouchEnd); t.addEventListener("touchcancel", lpTouchEnd);
+}, { passive: true });
+canvas.addEventListener("contextmenu", e => { if (TOUCH || LP.on) e.preventDefault(); });
 window.addEventListener("pointermove", e => {
   if (drag && e.pointerType === "mouse" && e.buttons === 1) {
     const el = document.elementFromPoint(e.clientX, e.clientY), cell = el && el.closest && el.closest(".gc[data-vr]");
     if (cell) { const i = +cell.dataset.vr, j = +cell.dataset.vc; if (i !== S.fr || j !== S.fc) extendTo(i, j); }
   } else if (drag && e.buttons === 0) drag = null;
-  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
+  if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) { tap = null; clearTimeout(LP.timer); LP.timer = 0; }
 });
 window.addEventListener("pointerup", () => {
-  drag = null;
+  drag = null; clearTimeout(LP.timer); LP.timer = 0;
+  if (LP.on) { lpEnd(); tap = null; return; }
   if (!tap || pinch || Date.now() - pinchEndedAt < 300) { tap = null; return; }
   const t = tap; tap = null;
   if (t.rn) { openRowDetail(V.rows[+t.rn.dataset.rn]); return; }
@@ -2114,7 +2389,7 @@ window.addEventListener("pointerup", () => {
   lastTap = { t: now, i, j };
   setActive(i, j);
 });
-window.addEventListener("pointercancel", () => { tap = null; drag = null; });
+window.addEventListener("pointercancel", () => { drag = null; if (!LP.on && !LP.timer) tap = null; });
 canvas.addEventListener("dblclick", e => {
   const cell = e.target.closest(".gc[data-vr]"); if (!cell || e.target.dataset.chk) return;
   const i = +cell.dataset.vr, j = +cell.dataset.vc; setActive(i, j);
@@ -2494,89 +2769,111 @@ const pctOf = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
 const pctTxt = p => (p === 100 || p === 0 ? p : p.toFixed(1)) + "%";
 const barHtml = p => `<div class="mbar ${p >= 100 ? "full" : p < 50 ? "low" : ""}" title="${pctTxt(p)} complete"><i style="width:${p}%"></i></div>`;
 function renderMissing(){
-  if (!WB) { $("#mBody").innerHTML = `<tr><td colspan="7" style="color:var(--muted)">Open a file first.</td></tr>`; $("#mStats").innerHTML = ""; $("#mProg").innerHTML = ""; $("#mBasis").textContent = ""; $("#mAreaPanel").classList.add("hidden"); return; }
-  $("#mSheet").textContent = SH.name;
+  if (!WB) { $("#mSum").textContent = "Open a file first."; ["#mProg", "#mChips", "#mSteps", "#mGoBar", "#mArea", "#mOther"].forEach(x => $(x).innerHTML = ""); $("#mAreaPanel").classList.add("hidden"); $("#mOtherPanel").classList.add("hidden"); return; }
+  $("#mSheet").textContent = WB.sheets.length > 1 ? "· " + SH.name : "";
   if (cfg.group >= 0 && M.group && !groupValues().includes(M.group)) M.group = "";
-  $("#mGroup").innerHTML = cfg.group < 0 ? `<option value="">(no area column)</option>` : `<option value="">All ${escH(HEAD[cfg.group])}</option>` + groupValues().map(v => `<option ${v === M.group ? "selected" : ""} value="${escH(v)}">${escH(v)}</option>`).join("");
-  $("#mGroup").disabled = cfg.group < 0;
-  $("#mExcl").innerHTML = `<option value="-1">(nothing)</option>` + HEAD.map((h, i) => isBool(i) ? `<option value="${i}" ${i === M.excl ? "selected" : ""}>${escH(h)}</option>` : "").join("");
-  $("#mAll").checked = M.all;
   renderMissStats();
 }
-/* everything that depends on the counts; called on any tick / filter change */
+const skipCol = () => HEAD.findIndex((h, i) => cfg.headerRow && isBool(i) && /\b(skip|exclude|ignore|n\/a|not applicable)\b/i.test(h || ""));
+/* everything that depends on the counts; called on any change */
 function renderMissStats(){
   const t0 = performance.now();
-  const D = computeMiss(), { total, complete, cellsMiss, tracked } = D, nT = tracked.length;
-  const cellsAll = total * nT, pRows = pctOf(complete, total), pCells = pctOf(cellsAll - cellsMiss, cellsAll);
-  const scope = M.group ? escH(M.group) : cfg.group >= 0 ? "All areas" : "Whole sheet";
-  $("#mStats").innerHTML = [
-    [total.toLocaleString(), "Rows", scope + (D.excluded ? ` · ${D.excluded.toLocaleString()} left out` : "")],
-    [complete.toLocaleString(), "Complete rows", pctTxt(pRows)],
-    [(total - complete).toLocaleString(), "Need work", pctTxt(Math.round((100 - pRows) * 10) / 10)],
-    [(cellsAll - cellsMiss).toLocaleString(), "Cells filled", `of ${cellsAll.toLocaleString()}`],
-    [cellsMiss.toLocaleString(), "Cells missing", pctTxt(Math.round((100 - pCells) * 10) / 10)]
-  ].map(([v, l, s], i) => `<div class="stat ${i === 2 && total - complete ? "warn" : i === 1 && total && complete === total ? "good" : ""}"><b>${v}</b><span>${l}</span><small>${s}</small></div>`).join("");
-  $("#mProg").innerHTML = total ? `<div class="mprogbar" title="${pctTxt(pCells)} of cells filled"><i style="width:${pCells}%"></i></div><span><b>${pctTxt(pCells)}</b> of tracked cells filled · <b>${pctTxt(pRows)}</b> of rows fully complete</span>` : "";
-  $("#mBasis").innerHTML = `“Complete” means nothing missing in ${M.sel.size ? "the ticked columns" : "the editable columns"}: ${tracked.map(c => `<b>${escH(HEAD[c])}</b>`).join(", ")}.${M.sel.size ? "" : " Tick columns below to choose others."}${!M.sel.size && V.cols.some(c => isEditable(c) && !tracked.includes(c)) ? ` <span style="color:var(--muted)">(Skip-type columns aren't counted.)</span>` : ""}`;
-
-  // ---- by column ----
-  const rowsC = D.cand.map(c => { const miss = D.colMiss.get(c); return { c, miss, fill: total - miss, p: pctOf(total - miss, total) }; });
-  if (M.sort === "missing") rowsC.sort((x, y) => y.miss - x.miss || x.c - y.c);
-  else if (M.sort === "pct") rowsC.sort((x, y) => x.p - y.p || x.c - y.c);
-  else rowsC.sort((x, y) => (isEditable(y.c) - isEditable(x.c)) || x.c - y.c);
-  $("#mBody").innerHTML = rowsC.map(({ c, miss, fill, p }) => `<tr class="${M.sel.has(c) ? "on" : ""}">
-      <td><input type="checkbox" id="mc${c}" data-mc="${c}" ${M.sel.has(c) ? "checked" : ""}></td>
-      <td><label for="mc${c}" class="mcol">${isEditable(c) ? "" : `<span style="opacity:.5">${LOCK_SVG}</span>`}${escH(HEAD[c])}${isBool(c) ? ` <small>(checkbox)</small>` : ""}</label></td>
-      <td class="num">${total.toLocaleString()}</td>
-      <td class="num">${fill.toLocaleString()}</td>
-      <td class="num">${miss ? `<b class="mmiss">${miss.toLocaleString()}</b>` : `<span class="mdone">✓ 0</span>`}</td>
-      <td><div class="mpct">${barHtml(p)}<span>${pctTxt(p)}</span></div></td>
-      <td>${miss ? `<button class="btn sm ghost" data-mone="${c}">Show ${miss.toLocaleString()}</button>` : ""}</td></tr>`).join("")
-    || `<tr><td colspan="7" style="color:var(--muted)">No columns.</td></tr>`;
-  document.querySelectorAll("#mSort button").forEach(x => x.classList.toggle("on", x.dataset.v === M.sort));
-  document.querySelectorAll("#mMode button").forEach(x => x.classList.toggle("on", x.dataset.v === M.mode));
-  $("#mOf").textContent = M.sel.size ? `of the ${M.sel.size} ticked column${M.sel.size > 1 ? "s" : ""}:` : "of the editable columns:";
-  $("#mCount").textContent = D.hits.toLocaleString();
-  $("#mGo").disabled = !D.hits;
-  $("#mGo").textContent = D.hits ? `Show ${D.hits.toLocaleString()} row${D.hits > 1 ? "s" : ""} on the sheet` : "Nothing missing";
-
+  const D = computeMiss(), { total, complete, tracked } = D;
+  const need = total - complete, pRows = pctOf(complete, total);
+  const basis = `Complete means every tracked step is filled: ${tracked.map(c => HEAD[c]).join(", ")}. For checkbox columns, missing means not checked. Blank rows aren't counted.`;
+  $("#mSum").innerHTML = total ? `<b>${complete.toLocaleString()}</b> of ${total.toLocaleString()} assets complete (${pctTxt(pRows)}) · <b>${need.toLocaleString()}</b> still need work${M.group ? ` in <b>${escH(M.group)}</b>` : ""}${D.excluded ? ` · ${D.excluded.toLocaleString()} left out` : ""} <span class="fminfo" tabindex="0" role="img" aria-label="${escH(basis)}" data-tip="${escH(basis)}">ⓘ</span>` : "No rows to check.";
+  $("#mProg").innerHTML = `<div class="fmbar" title="${pctTxt(pRows)} of assets complete"><i style="width:${Math.min(100, pRows)}%"></i></div>`;
+  // filter chips
+  const sk = skipCol();
+  const exclOpts = HEAD.map((h, i) => isBool(i) && !isHidden(i) ? `<option value="${i}" ${i === M.excl ? "selected" : ""}>${escH(h)}</option>` : "").join("");
+  $("#mChips").innerHTML = `
+    ${cfg.group >= 0 ? `<label class="fmchip ${M.group ? "on" : ""}"><span>${escH(HEAD[cfg.group])}:</span><select id="mGroup" aria-label="Area"><option value="">All</option>${groupValues().map(v => `<option ${v === M.group ? "selected" : ""} value="${escH(v)}">${escH(v)}</option>`).join("")}</select></label>` : ""}
+    <button class="fmchip on" id="mStepsBtn" type="button">Steps: ${M.sel.size ? `${tracked.length} chosen` : `${tracked.length} editable column${tracked.length === 1 ? "" : "s"}`} ▾</button>
+    ${sk >= 0 ? `<button class="fmchip ${M.excl === sk ? "on" : ""}" id="mSkip" type="button" aria-pressed="${M.excl === sk}">${M.excl === sk ? "✓ " : ""}Hide “${escH(HEAD[sk])}” rows</button>` : ""}
+    ${exclOpts && (sk < 0 || (M.excl >= 0 && M.excl !== sk)) ? `<label class="fmchip ${M.excl >= 0 ? "on" : ""}"><span>Leave out checked:</span><select id="mExcl" aria-label="Leave out rows where this is checked"><option value="-1">None</option>${exclOpts}</select></label>` : ""}`;
+  // step cards
+  $("#mSteps").innerHTML = tracked.map((c, k) => { const miss = D.colMiss.has(c) ? D.colMiss.get(c) : 0, fill = total - miss, p = pctOf(fill, total);
+    return `<div class="fmstep s${k % 6}">
+      <div class="fmsh"><span class="dico">${stepIcon(HEAD[c])}</span><span class="fmsn">${escH(HEAD[c])}</span></div>
+      <div class="fmsv">${miss ? `<b>${miss.toLocaleString()}</b><span>missing</span>` : `<b class="ok">✓</b><span>all filled</span>`}</div>
+      <div class="fmbar sm"><i style="width:${Math.min(100, p)}%"></i></div>
+      <div class="fmsf"><span>${fill.toLocaleString()} filled · ${pctTxt(p)}</span>${miss ? `<button class="linkbtn" data-mone="${c}">Work these →</button>` : ""}</div></div>`; }).join("");
+  $("#mGoBar").innerHTML = tracked.length > 1 ? `<span>Rows missing</span><span class="seg sm" id="mMode"><button data-v="any" class="${M.mode === "any" ? "on" : ""}">any</button><button data-v="all" class="${M.mode === "all" ? "on" : ""}">all</button></span><span>of these steps: <b>${D.hits.toLocaleString()}</b></span><button class="btn sm accent" id="mGo" ${D.hits ? "" : "disabled"}>${D.hits ? "Show them on the sheet" : "Nothing missing"}</button>` : "";
+  // other columns: untracked, still has gaps
+  const trackedSet = new Set(tracked);
+  const skc = skipCol(); const other = D.cand.filter(c => !trackedSet.has(c) && c !== cfg.group && c !== skc).map(c => ({ c, miss: D.colMiss.get(c) })).filter(x => x.miss > 0).sort((x, y) => x.miss - y.miss);
+  const full = D.cand.filter(c => !trackedSet.has(c) && c !== skc && !D.colMiss.get(c)).length;
+  const LIM = 6, shownO = M.oall ? other : other.slice(0, LIM);
+  $("#mOtherPanel").classList.toggle("hidden", !other.length && !full);
+  $("#mOtherSub").textContent = other.length ? `· ${other.length} with gaps` : "";
+  $("#mOther").innerHTML = shownO.map(({ c, miss }) => { const p = pctOf(total - miss, total); return `<div class="fmorow">
+      <span class="fmon">${isEditable(c) ? "" : `<span class="fmlk">${LOCK_SVG}</span>`}${escH(HEAD[c])}</span>
+      <span class="fmbar xs" title="${pctTxt(p)} filled"><i style="width:${Math.min(100, p)}%"></i></span>
+      <b>${miss.toLocaleString()}</b>
+      <button class="fmadd" data-madd="${c}" title="Track ${escH(HEAD[c])} as a step" aria-label="Track ${escH(HEAD[c])} as a step">+</button></div>`; }).join("")
+    + (other.length > LIM ? `<button class="fmmore" id="mOtherMore">${M.oall ? "Show fewer" : `Show ${(other.length - LIM).toLocaleString()} more`}</button>` : "")
+    + (full ? `<p class="fmnote">${full.toLocaleString()} other column${full === 1 ? " is" : "s are"} already full.</p>` : "");
   renderMissAreas();
   M.ms = Math.round(performance.now() - t0);
 }
+/* areas ranked by assets still needing work; numbered families (PDC Module-01A…) fold into one expandable row */
 function renderMissAreas(){
   const D = M.last, panel = $("#mAreaPanel");
   if (cfg.group < 0) { panel.classList.add("hidden"); return; }
   panel.classList.remove("hidden");
-  $("#mAreaName").textContent = HEAD[cfg.group];
-  const q = M.aq.trim().toLowerCase();
-  const nT = D.tracked.length;
-  let list = D.areas.map(x => Object.assign(x, { p: pctOf(x.rows * nT - x.cells, x.rows * nT) })).filter(x => !q || (x.name || "(blank)").toLowerCase().includes(q));
-  if (M.asort === "work") list.sort((x, y) => (y.rows - y.done) - (x.rows - x.done) || y.cells - x.cells || x.name.localeCompare(y.name, undefined, { numeric: true }));
-  else if (M.asort === "pct") list.sort((x, y) => x.p - y.p || (y.rows - y.done) - (x.rows - x.done));
-  else list.sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
+  const nT = D.tracked.length, q = M.aq.trim().toLowerCase();
+  const need = x => x.rows - x.done, pf = x => pctOf(x.rows * nT - x.cells, x.rows * nT);
+  M.open = M.open || new Set();
+  // families from the same grouping as the dashboard map (cells there = filled; here = missing)
+  const groups = spaceGroups(D.areas.map(x => ({ ...x, cells: x.rows * nT - x.cells })));
+  let items = [];
+  if (q) items = D.areas.filter(x => (x.name || "(blank)").toLowerCase().includes(q)).map(x => ({ kind: "area", a: x }));
+  else for (const g of groups) {
+    if (g.items.length >= 3 && g.name !== "Other spaces" && g.name !== "All") {
+      const mem = g.items.map(x => D.areas.find(y => y.name === x.name)).filter(Boolean);
+      items.push({ kind: "fam", name: g.name, mem, rows: mem.reduce((s, x) => s + x.rows, 0), done: mem.reduce((s, x) => s + x.done, 0), cells: mem.reduce((s, x) => s + x.cells, 0) });
+    } else for (const x of g.items) { const a = D.areas.find(y => y.name === x.name); if (a) items.push({ kind: "area", a }); }
+  }
+  const nd = it => it.kind === "fam" ? it.rows - it.done : need(it.a);
+  items = items.filter(it => nd(it) > 0).sort((x, y) => nd(y) - nd(x));
   const doneAreas = D.areas.filter(x => x.done === x.rows).length;
-  $("#mAreaCount").textContent = `· ${D.areas.length.toLocaleString()} total · ${doneAreas.toLocaleString()} fully complete`;
-  const LIM = 30, shown = M.aall ? list : list.slice(0, LIM);
-  const showCols = D.tracked.length <= 6;
-  const head = `<thead><tr><th>${escH(HEAD[cfg.group])}</th><th class="num">Rows</th><th class="num">Done</th><th class="num">Need work</th>${showCols ? D.tracked.map(c => `<th class="num mth" title="${escH(HEAD[c])} missing">${escH(HEAD[c])}</th>`).join("") : `<th class="num">Cells missing</th>`}<th style="min-width:120px" title="Share of the tracked cells that are filled">Filled</th><th></th></tr></thead>`;
-  const body = shown.map(x => { const need = x.rows - x.done; return `<tr class="${x.name === M.group ? "on" : ""}">
-      <td><button class="linkbtn" data-ascope="${escH(x.name)}" title="Show the totals for just this area">${escH(x.name || "(blank)")}</button></td>
-      <td class="num">${x.rows.toLocaleString()}</td><td class="num">${x.done.toLocaleString()}</td>
-      <td class="num">${need ? `<b class="mmiss">${need.toLocaleString()}</b>` : `<span class="mdone">✓</span>`}</td>
-      ${showCols ? x.miss.map(m => `<td class="num">${m ? m.toLocaleString() : `<span class="mzero">0</span>`}</td>`).join("") : `<td class="num">${x.cells.toLocaleString()}</td>`}
-      <td><div class="mpct">${barHtml(x.p)}<span>${pctTxt(x.p)}</span></div></td>
-      <td>${need ? `<button class="btn sm ghost" data-ago="${escH(x.name)}">Work it</button>` : ""}</td></tr>`; }).join("");
-  $("#mArea").innerHTML = head + `<tbody>${body || `<tr><td colspan="9" style="color:var(--muted)">No areas match.</td></tr>`}</tbody>`;
-  const more = $("#mAreaMore");
-  more.classList.toggle("hidden", list.length <= LIM);
-  more.textContent = M.aall ? `Show the first ${LIM} only` : `Show all ${list.length.toLocaleString()}`;
-  document.querySelectorAll("#mASort button").forEach(x => x.classList.toggle("on", x.dataset.v === M.asort));
+  $("#mAreaSub").textContent = `· ${D.areas.length.toLocaleString()} ${HEAD[cfg.group]}${D.areas.length === 1 ? "" : "s"}, ${doneAreas.toLocaleString()} done`;
+  const mx = Math.max(1, ...items.map(nd));
+  const row = (name, sub, n, p, attrs, cls = "") => `<div class="fmarow ${cls}">
+      <button class="fman" ${attrs}><b>${escH(name || "(blank)")}</b>${sub ? ` <small>${sub}</small>` : ""}</button>
+      <span class="fmbar xs" title="${n.toLocaleString()} assets need work"><i style="width:${Math.max(2, n / mx * 100)}%"></i></span>
+      <b class="fmn">${n.toLocaleString()}</b><span class="fmp" title="Steps filled">${pctTxt(p)}</span></div>`;
+  const LIM = 10, shown = M.aall || q ? items : items.slice(0, LIM);
+  let html = `<div class="fmahead"><span>${escH(HEAD[cfg.group])}</span><span></span><span>Need work</span><span>Filled</span></div>`;
+  for (const it of shown) {
+    if (it.kind === "fam") {
+      const open = M.open.has(it.name), p = pctOf(it.rows * nT - it.cells, it.rows * nT);
+      html += row(it.name, `${it.mem.length} · ${open ? "▴" : "▾"}`, it.rows - it.done, p, `data-mfam="${escH(it.name)}" aria-expanded="${open}"`, open ? "open" : "");
+      if (open) html += `<div class="fmkids">${it.mem.filter(x => need(x) > 0).sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true })).map(x => row(x.name, "", need(x), pf(x), `data-ago="${escH(x.name)}" title="Work ${escH(x.name)}"`, "kid")).join("")}</div>`;
+    } else html += row(it.a.name, "", need(it.a), pf(it.a), `data-ago="${escH(it.a.name)}" title="Work ${escH(it.a.name || "(blank)")}"`);
+  }
+  if (!shown.length) html += `<p class="fmnote">${q ? "No areas match." : "Every area is complete. ✓"}</p>`;
+  if (!q && items.length > LIM) html += `<button class="fmmore" id="mAreaMore">${M.aall ? `Show the top ${LIM}` : `Show all ${items.length.toLocaleString()}`}</button>`;
+  $("#mArea").innerHTML = html;
+}
+function openStepsDialog(){
+  const cur = new Set(trackedCols());
+  const cols = V.cols.filter(c => c !== cfg.group);
+  openDlg("Steps to track", `<p>Pick the columns that make an asset “complete”. Find Missing and the totals follow these.</p>
+    <div class="fmpick">${cols.map(c => `<label class="chkrow"><input type="checkbox" data-pick="${c}" ${cur.has(c) ? "checked" : ""}> ${isEditable(c) ? "" : `<span class="fmlk">${LOCK_SVG}</span>`}${escH(HEAD[c])}${isBool(c) ? ` <small>(checkbox)</small>` : ""}</label>`).join("")}</div>`,
+    `<button class="btn ghost" data-sp="reset">Use editable columns</button><button class="btn accent" data-sp="ok">Apply</button>`);
+  dlgHandler = e => {
+    const b = e.type === "click" && e.target.closest && e.target.closest("[data-sp]"); if (!b) return;
+    if (b.dataset.sp === "reset") M.sel = new Set();
+    else { const s = new Set([...document.querySelectorAll("[data-pick]:checked")].map(x => +x.dataset.pick)); if (!s.size) { toast("Pick at least one column"); return; } M.sel = s; }
+    closeDlg(); renderMissStats();
+  };
 }
 function applyMissing(colsOverride){
   const cols = colsOverride || (M.sel.size ? [...M.sel] : trackedCols()); if (!cols.length) return;
   for (const c of cols) if (isHidden(c)) cfg.roles[c] = "edit";
   saveCfg(); computeCols(); buildSearch();
-  V.missing = { cols, mode: M.mode, exclude: M.excl }; V.group = M.group; V.filters = {}; V.search = ""; $("#q").value = "";
+  V.missing = { cols, mode: M.mode, exclude: M.excl }; V.group = M.group; V.filters = {}; V.search = ""; V.terms = []; $("#q").value = "";
   renderGroupSel();
   const j = Math.max(0, V.cols.indexOf(cols[0]));
   S.c = j; computeView(); show("grid");
@@ -2609,18 +2906,18 @@ async function exportMissReport(){
 }
 let mQT = null;
 $("#view-missing").addEventListener("change", e => {
-  const cb = e.target.closest("[data-mc]"); if (cb) { const c = +cb.dataset.mc; cb.checked ? M.sel.add(c) : M.sel.delete(c); renderMissStats(); return; }
   if (e.target.id === "mGroup") { M.group = e.target.value; renderMissStats(); }
   if (e.target.id === "mExcl") { M.excl = +e.target.value; renderMissStats(); }
-  if (e.target.id === "mAll") { M.all = e.target.checked; renderMissStats(); }
 });
 $("#view-missing").addEventListener("input", e => { if (e.target.id === "mAreaQ") { clearTimeout(mQT); mQT = setTimeout(() => { M.aq = e.target.value; renderMissAreas(); }, 120); } });
 $("#view-missing").addEventListener("click", e => {
   const b = e.target.closest("#mMode button"); if (b) { M.mode = b.dataset.v; renderMissStats(); return; }
-  const s = e.target.closest("#mSort button"); if (s) { M.sort = s.dataset.v; renderMissStats(); return; }
-  const as = e.target.closest("#mASort button"); if (as) { M.asort = as.dataset.v; renderMissAreas(); return; }
+  if (e.target.closest("#mStepsBtn")) { openStepsDialog(); return; }
+  if (e.target.closest("#mSkip")) { const sk = skipCol(); M.excl = M.excl === sk ? -1 : sk; renderMissStats(); return; }
   if (e.target.closest("#mAreaMore")) { M.aall = !M.aall; renderMissAreas(); return; }
-  const sc = e.target.closest("[data-ascope]"); if (sc) { M.group = M.group === sc.dataset.ascope ? "" : sc.dataset.ascope; renderMissing(); $("#view-missing .pagescroll").scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (e.target.closest("#mOtherMore")) { M.oall = !M.oall; renderMissStats(); return; }
+  const fam = e.target.closest("[data-mfam]"); if (fam) { const n = fam.dataset.mfam; M.open = M.open || new Set(); M.open.has(n) ? M.open.delete(n) : M.open.add(n); renderMissAreas(); return; }
+  const add = e.target.closest("[data-madd]"); if (add) { const s = new Set(trackedCols()); s.add(+add.dataset.madd); M.sel = s; renderMissStats(); toast(`Tracking ${HEAD[+add.dataset.madd]} as a step`); return; }
   const ag = e.target.closest("[data-ago]"); if (ag) { M.group = ag.dataset.ago; applyMissing(); return; }
   const one = e.target.closest("[data-mone]"); if (one) { applyMissing([+one.dataset.mone]); return; }
   if (e.target.closest("#mGo")) applyMissing();
@@ -2718,7 +3015,7 @@ function ring(p, size = 132, w = 14){
   const r = (size - w) / 2, C = 2 * Math.PI * r, f = Math.max(0, Math.min(100, p)) / 100;
   return `<svg class="dring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${fmtPct(p)} complete">
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="${w}"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--act)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--dash)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
   </svg>`;
 }
 function renderDash(){
@@ -2746,25 +3043,26 @@ function renderDash(){
   const top = [...wkPeople.entries()].sort((x, y) => y[1] - x[1])[0];
   const trend = prev ? Math.round((wk - prev) / prev * 100) : null;
   const left = cellsAll - cellsFilled, perDay = fillWk / 7, daysLeft = perDay > 0 ? Math.ceil(left / perDay) : null;
-  const paceTxt = !left ? "Every step is filled. Done!" : daysLeft === null ? "No steps filled this week yet" : daysLeft <= 1 ? "About a day of work left at this week's pace" : daysLeft < 14 ? `About ${daysLeft} days left at this week's pace` : daysLeft < 120 ? `About ${Math.round(daysLeft / 7)} weeks left at this week's pace` : `About ${Math.round(daysLeft / 30)} months left at this week's pace`;
+  const paceTxt = !left ? "Every step is filled. Done!" : daysLeft === null ? (wk ? `None of this week's ${wk.toLocaleString()} update${wk === 1 ? "" : "s"} filled a tracked step (${[...stepNames].join(", ")})` : "No steps filled this week yet") : daysLeft <= 1 ? "About a day of work left at this week's pace" : daysLeft < 14 ? `About ${daysLeft} days left at this week's pace` : daysLeft < 120 ? `About ${Math.round(daysLeft / 7)} weeks left at this week's pace` : daysLeft < 730 ? `About ${Math.round(daysLeft / 30)} months left at this week's pace` : `More than 2 years left at this week's pace (${fillWk.toLocaleString()} step${fillWk === 1 ? "" : "s"} filled this week)`;
   const next = [5, 10, 25, 50, 75, 90, 100].find(m => m > pDone);
   const nextNeed = next ? Math.ceil(next / 100 * D.total) - D.complete : 0;
   // area map: group Spaces into families ("PDC Module-01A" → PDC Module, module 01, side A)
   const groups = spaceGroups(D.areas);
   const tile = x => { const p = pctN(x.cells, x.rows * nT), done = x.done === x.rows;
-    return `<button class="dtile ${done ? "done" : p ? "" : "zero"}" style="--p:${p ? Math.round(22 + p * .78) : 0}%${x.gc ? `;grid-column:${x.gc};grid-row:${x.gr}` : ""}" data-area="${escH(x.name)}" data-tip="${escH(x.name)}: ${fmtPct(p)} filled · ${x.done} of ${x.rows} asset${x.rows === 1 ? "" : "s"} complete${done ? " ✓" : " · tap to work it"}" aria-label="${escH(x.name)} ${fmtPct(p)}"></button>`; };
+    return `<button class="dtile ${done ? "done" : p ? "" : "zero"}" style="--p:${p ? Math.round(30 + p * .7) : 0}%${x.gc ? `;grid-column:${x.gc};grid-row:${x.gr}` : ""}" data-area="${escH(x.name)}" data-tip="${escH(x.name)}: ${fmtPct(p)} filled · ${x.done} of ${x.rows} asset${x.rows === 1 ? "" : "s"} complete${done ? " ✓" : " · tap to work it"}" aria-label="${escH(x.name)} ${fmtPct(p)}"></button>`; };
   const tileHtml = groups.map(g => { const gp = pctN(g.cells, g.rows * nT);
     const head = `<div class="dfh"><b>${escH(g.name)}</b><span>${g.items.length} · ${fmtPct(gp)}</span><i class="dfbar"><i style="width:${Math.min(100, gp)}%"></i></i></div>`;
     if (g.grid) return `<div class="dfam">${head}<div class="dfg" style="grid-template-columns:14px repeat(${g.cols},var(--tsz))">${g.sides.map((s, i) => `<span class="dfs" style="grid-row:${i + 1}">${escH(s)}</span>`).join("")}${g.items.map(tile).join("")}</div></div>`;
     return `<div class="dfam">${head}<div class="dfw">${g.items.map(tile).join("")}</div></div>`; }).join("");
   el.innerHTML = `
-    <div class="dhead">
-      <div><h1 class="dtitle">${escH(title)}</h1>
+    <div class="dhead pz-head">
+      <div><h1 class="dtitle">${escH(title)}</h1><p class="psub">As of ${escH(fmtShort(now))}</p>
         <p class="dsub">${escH(WB.fileName)} · as of ${escH(fmtShort(now))} · ${edits ? `${edits.toLocaleString()} edited cell${edits > 1 ? "s" : ""} on this device` : "no edits yet"}. Merge teammates' changes first for a team-wide picture.</p></div>
+      <button class="btn sm ghost pexit" id="dExit2">Exit presentation</button>
       <div class="dbtns"><button class="btn sm ghost" id="dEdit">Customize</button><button class="btn sm ghost" id="dPrint">Print / PDF</button><button class="btn sm accent" id="dPresent">Present</button></div>
     </div>
 
-    <div class="dgrid dtop2">
+    <div class="dgrid dtop2 pz-top">
       <div class="dcard dhero2">
         <div class="dringw">${ring(pDone)}<div class="dringc"><b>${fmtPct(pDone)}</b><span>complete</span></div></div>
         <div class="dherot">
@@ -2777,7 +3075,7 @@ function renderDash(){
       <div class="dcard dweek">
         <span class="dlab">This week</span>
         <b class="dnum">${wk.toLocaleString()} <small>updates</small></b>
-        ${trend === null ? `<span class="dnote">${prev ? "" : "First week with logged updates"}</span>` : `<span class="dtrend ${trend >= 0 ? "up" : "down"}">${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend)}% vs last week</span>`}
+        ${trend === null ? `<span class="dnote">${prev ? "" : wk ? "Nothing logged the week before to compare" : "No updates logged yet this week"}</span>` : `<span class="dtrend ${trend >= 0 ? "up" : "down"}">${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend)}% vs last week</span>`}
         ${top ? `<span class="dtop"><i>${escH(top[0].split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</i><span><b>${escH(top[0])}</b> led with ${top[1].toLocaleString()}</span></span>` : ""}
       </div>
       <div class="dcard dpace">
@@ -2788,21 +3086,21 @@ function renderDash(){
       </div>
     </div>
 
-    <div class="dgrid dsteps2">${D.cols.map((c, k) => { const p = pctN(D.filled[k], D.total); return `<div class="dcard dstepc s${k % 6}">
+    <div class="dgrid dsteps2 pz-steps">${D.cols.map((c, k) => { const p = pctN(D.filled[k], D.total); return `<div class="dcard dstepc s${k % 6}">
         <div class="dsh"><span class="dico">${stepIcon(HEAD[c])}</span><span class="dsn">${escH(HEAD[c])}</span></div>
         <b class="dsp">${fmtPct(p)}</b>
         <div class="dbar dsb" data-tip="${escH(HEAD[c])}: ${D.filled[k].toLocaleString()} of ${D.total.toLocaleString()} filled"><i style="width:${Math.min(100, p)}%"></i></div>
         <small>${D.filled[k].toLocaleString()} done · ${(D.total - D.filled[k]).toLocaleString()} to go</small></div>`; }).join("")}</div>
-    ${D.skipC >= 0 && D.skipped ? `<p class="dnote" style="margin:-4px 2px 12px">${D.skipped.toLocaleString()} assets are marked “${escH(HEAD[D.skipC])}”.</p>` : ""}
+    ${D.skipC >= 0 && D.skipped ? `<p class="dnote pz-skip" style="margin:-4px 2px 12px">${D.skipped.toLocaleString()} assets are marked “${escH(HEAD[D.skipC])}”.</p>` : ""}
 
-    ${cfg.group >= 0 ? `<div class="dcard dheat">
+    ${cfg.group >= 0 ? `<div class="dcard dheat pz-map">
       <div class="dhh"><h3>Every ${escH(HEAD[cfg.group])} at a glance <small>${D.areas.length.toLocaleString()} total</small></h3>
         <div class="dchips"><span><b>${areasDone.toLocaleString()}</b> complete</span><span><b>${inProg.toLocaleString()}</b> in progress</span><span><b>${notStarted.toLocaleString()}</b> not started</span></div></div>
       <div class="dfams">${tileHtml}</div>
       <div class="dlegend"><span>0%</span><i></i><span>100% filled</span><span class="dlg-done"><em></em> complete</span><span class="dnote" style="margin-left:auto">${groups.some(g => g.grid) ? "Numbered modules run left to right, sides stack top to bottom. " : ""}Tap a square to work that ${escH(HEAD[cfg.group])}</span></div>
     </div>` : ""}
 
-    <div class="dgrid dbot2">
+    <div class="dgrid dbot2 pz-bot1">
       <div class="dcard">
         <h3>Updates per day <small>last 14 days</small></h3>
         <div class="dcols">${D.days.map((x, i) => `<div class="dcol ${i === 13 ? "today" : ""}" data-tip="${escH(dfmt(x.t))}: ${x.n} update${x.n === 1 ? "" : "s"}"><i style="height:${x.n ? Math.max(3, x.n / maxDay * 100) : 0}%"></i></div>`).join("")}</div>
@@ -2810,21 +3108,21 @@ function renderDash(){
       </div>
       <div class="dcard">
         <h3>Who's updating <small>last 14 days</small></h3>
-        ${D.people.length ? `<div class="dpeople">${D.people.slice(0, 8).map(([u, n], i) => `<div class="dper"><i class="dav">${escH(u.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</i><span>${escH(u)}</span>${hbar(n / maxP * 100, `${u}: ${n} update${n === 1 ? "" : "s"}`)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>` : `<p class="dnote">No updates logged yet.</p>`}
+        ${D.people.length ? `<div class="dpeople">${D.people.slice(0, document.body.classList.contains("present") ? 5 : 8).map(([u, n], i) => `<div class="dper"><i class="dav">${escH(u.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</i><span>${escH(u)}</span>${hbar(n / maxP * 100, `${u}: ${n} update${n === 1 ? "" : "s"}`)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>` : `<p class="dnote">No updates logged yet.</p>`}
       </div>
     </div>
 
-    <div class="dgrid dbot2">
+    <div class="dgrid dbot2 pz-bot2">
       ${cfg.group >= 0 ? `<div class="dcard">
         <h3>${escH(HEAD[cfg.group])} with the most assets left</h3>
-        ${worst.length ? `<div class="dareas">${worst.map(x => { const p = pctN(x.cells, x.rows * nT); return `<div class="darea"><button class="dan linkbtn" data-area="${escH(x.name)}" title="Work ${escH(x.name)}">${escH(x.name)}</button>${hbar(p, `${x.name}: ${fmtPct(p)} of steps filled · ${x.done} of ${x.rows} assets complete`)}<span class="dap">${fmtPct(p)}</span><span class="dar">${(x.rows - x.done).toLocaleString()} left</span></div>`; }).join("")}</div>` : `<p class="dnote">Every area is complete. ✓</p>`}
+        ${worst.length ? `<div class="dareas">${worst.slice(0, document.body.classList.contains("present") ? 5 : 10).map(x => { const p = pctN(x.cells, x.rows * nT); return `<div class="darea"><button class="dan linkbtn" data-area="${escH(x.name)}" title="Work ${escH(x.name)}">${escH(x.name)}</button>${hbar(p, `${x.name}: ${fmtPct(p)} of steps filled · ${x.done} of ${x.rows} assets complete`)}<span class="dap">${fmtPct(p)}</span><span class="dar">${(x.rows - x.done).toLocaleString()} left</span></div>`; }).join("")}</div>` : `<p class="dnote">Every area is complete. ✓</p>`}
       </div>` : ""}
       <div class="dcard">
         <h3>Latest updates</h3>
-        ${D.recent.length ? `<div class="drecent">${D.recent.map(e => `<div class="drc"><b>${escH(e.k)}</b> <span>${escH(e.c)}</span> → <span class="drv">${escH(String(e.n).replace(/\s+\(merged\)$/, "") || "(blank)")}</span><small>${escH(e.u)} · ${escH(fmtShort(e.t))}</small></div>`).join("")}</div>` : `<p class="dnote">Nothing yet.</p>`}
+        ${D.recent.length ? `<div class="drecent">${D.recent.slice(0, document.body.classList.contains("present") ? 5 : 8).map(e => `<div class="drc"><b>${escH(e.k)}</b> <span>${escH(e.c)}</span> → <span class="drv">${escH(String(e.n).replace(/\s+\(merged\)$/, "") || "(blank)")}</span><small>${escH(e.u)} · ${escH(fmtShort(e.t))}</small></div>`).join("")}</div>` : `<p class="dnote">Nothing yet.</p>`}
       </div>
     </div>
-    <p class="dfoot">Tommo · ${escH(title)} · ${escH(fmtStamp(now))}</p>`;
+    <p class="dfoot pz-foot">Tommo · ${escH(title)} · ${escH(fmtStamp(now))}</p>`;
 }
 function openDashCustomize(){
   const d = dashCfg(), cur = dashCols();
@@ -2844,9 +3142,22 @@ function openDashCustomize(){
     }
   };
 }
+/* Present: a two-column layout scaled so the whole dashboard fits the screen with no scrolling */
+const PRESENT_W = 1600;
+function fitPresent(){
+  const el = $("#dash"); if (!el) return;
+  if (!document.body.classList.contains("present")) { el.style.zoom = ""; el.style.width = ""; return; }
+  el.style.zoom = 1; el.style.width = PRESENT_W + "px";
+  const box = $("#dashScroll"), pad = 24;
+  const vw = box.clientWidth - pad * 2, vh = box.clientHeight - pad * 2, h = el.scrollHeight;
+  const s = Math.max(.35, Math.min(vw / PRESENT_W, vh / h, 1.6));
+  el.style.zoom = s.toFixed(3);
+}
+addEventListener("resize", () => { if (document.body.classList.contains("present")) fitPresent(); });
 function setPresent(on){
   document.body.classList.toggle("present", on);
-  $("#dExit").classList.toggle("hidden", !on);
+  $("#dExit").classList.add("hidden");
+  renderDash(); requestAnimationFrame(fitPresent);
   const de = document.documentElement;
   if (on && de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(() => {});
   if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -2854,7 +3165,7 @@ function setPresent(on){
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")) setPresent(false); });
 $("#view-dash").addEventListener("click", e => {
   if (e.target.closest("#dPresent")) setPresent(true);
-  else if (e.target.closest("#dExit")) setPresent(false);
+  else if (e.target.closest("#dExit") || e.target.closest("#dExit2")) setPresent(false);
   else if (e.target.closest("#dPrint")) window.print();
   else if (e.target.closest("#dEdit")) openDashCustomize();
   else { const t = e.target.closest("[data-area]"); if (t && !document.body.classList.contains("present")) { M.group = t.dataset.area; M.sel = new Set(); applyMissing(); } }
@@ -2862,9 +3173,12 @@ $("#view-dash").addEventListener("click", e => {
 /* one tooltip for every bar on the dashboard (hover with a mouse, tap on a touchscreen) */
 const dtip = document.createElement("div"); dtip.className = "dtip hidden"; document.body.appendChild(dtip);
 const showTip = (t, x, y) => { dtip.textContent = t; dtip.classList.remove("hidden"); const w = dtip.offsetWidth; dtip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x - w / 2)) + "px"; dtip.style.top = Math.max(6, y - 40) + "px"; };
-$("#view-dash").addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType === "mouse") showTip(t.dataset.tip, e.clientX, e.clientY); else if (e.pointerType === "mouse") dtip.classList.add("hidden"); });
-$("#view-dash").addEventListener("pointerdown", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType !== "mouse") { showTip(t.dataset.tip, e.clientX, e.clientY); clearTimeout(dtip._t); dtip._t = setTimeout(() => dtip.classList.add("hidden"), 2200); } });
-$("#view-dash").addEventListener("pointerleave", () => dtip.classList.add("hidden"));
+["#view-dash", "#view-missing"].forEach(sel => {
+  $(sel).addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType === "mouse") showTip(t.dataset.tip, e.clientX, e.clientY); else if (e.pointerType === "mouse") dtip.classList.add("hidden"); });
+  $(sel).addEventListener("pointerdown", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType !== "mouse") { showTip(t.dataset.tip, e.clientX, e.clientY); clearTimeout(dtip._t); dtip._t = setTimeout(() => dtip.classList.add("hidden"), 3500); } });
+  $(sel).addEventListener("pointerleave", () => dtip.classList.add("hidden"));
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("present")) setPresent(false); });
 
 /* =====================================================================
    Other views
@@ -3283,7 +3597,7 @@ async function unloadWorkbook(){
   await Store.del("wb").catch(() => {}); await Store.del("work").catch(() => {});
   WB = null; SH = null; WK = []; log = []; edits = {}; meta = {}; added = 0; undoStack = []; redoStack = []; lastExport = null; lastShare = null;
   STASH.length = 0; cutSrc = null; pendingMerge = null;
-  Object.assign(V, { rows: [], cols: [], sort: null, filters: {}, search: "", group: "", missing: null, editing: false, ended: false });
+  Object.assign(V, { rows: [], cols: [], sort: null, filters: {}, search: "", terms: [], match: "all", group: "", missing: null, editing: false, ended: false });
   $("#q").value = ""; ed.blur();
   renderAll(); show("grid"); toast(`Closed ${nm}`);
 }
@@ -3577,10 +3891,10 @@ let current = "grid";
 function show(v){
   current = v;
   for (const s of ["grid", "dash", "missing", "changes", "file", "settings"]) $("#view-" + s).classList.toggle("hidden", s !== v);
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  document.querySelectorAll("nav button").forEach(b => { b.classList.toggle("active", b.dataset.view === v); if (b.dataset.view === v && b.scrollIntoView) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
   applyLayout();
   if (v !== "dash" && document.body.classList.contains("present")) setPresent(false);
-  if (v === "dash") renderDash();
+  if (v === "dash") { renderDash(); fitPresent(); }
   if (v === "changes") renderChanges(); if (v === "file") renderFile(); if (v === "missing") renderMissing(); if (v === "settings") renderSettings();
   if (v === "grid" && WB) { renderGrid(); focusSink(); }
 }
@@ -3611,17 +3925,47 @@ document.addEventListener("drop", e => { e.preventDefault(); const f = e.dataTra
 
 let qT;
 $("#q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { V.search = e.target.value.trim(); computeView(); scroller.scrollTop = 0; renderGrid(); }, 150); });
-$("#q").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); focusSink(); } });
+$("#q").addEventListener("keydown", e => {
+  const q = e.target;
+  if (e.key === "Enter") {
+    e.preventDefault(); clearTimeout(qT);
+    const T = parseTerm(q.value);
+    if (T) { V.terms.push(T); q.value = ""; V.search = ""; computeView(); scroller.scrollTop = 0; renderGrid(); return; }
+    q.blur(); focusSink(); return;
+  }
+  if (e.key === "Backspace" && !q.value && V.terms.length) { e.preventDefault(); V.terms.pop(); computeView(); renderGrid(); }
+  if (e.key === "Escape") { q.value = ""; V.search = ""; computeView(); renderGrid(); q.blur(); focusSink(); }
+});
+function openTermMenu(i){
+  const T = V.terms[i]; if (!T) return;
+  const cols = V.cols.filter(c => !isHidden(c));
+  openDlg("Search term", `<div class="menu tmenu">
+    <label class="dlab">Text</label><input id="tmT" class="sel-in" type="text" value="${escH(T.t)}" autocomplete="off">
+    <label class="dlab">Look in</label><select id="tmC" class="sel-in"><option value="-1">All columns</option>${cols.map(c => `<option value="${c}" ${c === T.col ? "selected" : ""}>${escH(HEAD[c])}</option>`).join("")}</select>
+    <label class="chkrow"><input type="checkbox" id="tmN" ${T.not ? "checked" : ""}> Exclude rows that match (Not)</label>
+    <label class="chkrow"><input type="checkbox" id="tmE" ${T.exact ? "checked" : ""}> Exact match (the whole cell)</label>
+    <p class="seth">Tip: type <b>-word</b> to exclude, <b>column: word</b> to search one column, and <b>"word"</b> for an exact match.</p>
+  </div>`, `<button class="btn ghost" data-tm="del">Remove</button><button class="btn accent" data-tm="ok">Apply</button>`);
+  dlgHandler = e => {
+    const b = e.target.closest && e.target.closest("[data-tm]"); if (!b || e.type !== "click") return;
+    if (b.dataset.tm === "del") V.terms.splice(i, 1);
+    else { const t = $("#tmT").value.trim(); if (!t) V.terms.splice(i, 1); else Object.assign(T, { t, col: +$("#tmC").value, not: $("#tmN").checked, exact: $("#tmE").checked }); }
+    closeDlg(); computeView(); scroller.scrollTop = 0; renderGrid();
+  };
+}
 $("#groupSel").addEventListener("change", e => { V.group = e.target.value; computeView(); scroller.scrollTop = 0; renderGrid(); focusSink(); });
 $("#fbar").addEventListener("click", e => {
+  const tm = e.target.closest("[data-term]"); if (tm) { openTermMenu(+tm.dataset.term); return; }
+  const mb = e.target.closest("[data-match]"); if (mb) { V.match = mb.dataset.match; computeView(); scroller.scrollTop = 0; renderGrid(); return; }
   const b = e.target.closest("[data-clr]"); if (!b) return;
   const k = b.dataset.clr;
   if (k === "missing") V.missing = null;
   else if (k === "group") { V.group = ""; renderGroupSel(); }
   else if (k === "search") { V.search = ""; $("#q").value = ""; }
+  else if (k.startsWith("t:")) V.terms.splice(+k.slice(2), 1);
   else if (k === "sort") V.sort = null;
   else if (k.startsWith("f:")) delete V.filters[k.slice(2)];
-  else if (k === "all") { V.missing = null; V.group = ""; V.search = ""; V.filters = {}; V.sort = null; $("#q").value = ""; renderGroupSel(); }
+  else if (k === "all") { V.missing = null; V.group = ""; V.search = ""; V.terms = []; V.filters = {}; V.sort = null; $("#q").value = ""; renderGroupSel(); }
   const keepRange = k === "refresh" ? rect() : null;
   computeView(true);
   if (keepRange && V.missing && V.rows.length) { S.ar = 0; S.fr = V.rows.length - 1; S.ac = S.fc = keepRange.c1; S.r = 0; S.c = keepRange.c1; scroller.scrollTop = 0; }
@@ -3636,6 +3980,16 @@ $("#sheettabs").addEventListener("click", e => {
 $("#sheettabs").addEventListener("contextmenu", e => { const t = e.target.closest("[data-sheet]"); if (!t) return; e.preventDefault(); if (+t.dataset.sheet !== A) activateSheet(+t.dataset.sheet); openSheetMenu(); });
 $("#bCols").addEventListener("click", openColumns);
 $("#bScanSet").addEventListener("click", openScanSettings);
+$("#rangeBar").addEventListener("click", e => {
+  const b = e.target.closest("[data-ra]"); if (!b) return;
+  const k = b.dataset.ra;
+  if (k === "more") { $("#rbMenu").classList.toggle("hidden"); return; }
+  if (k === "close") { hideRangeBar(); setActive(S.r, S.c); return; }
+  if (k === "down") fillSel(true); else if (k === "series") fillSeries(1); else if (k === "seriesdown") fillSeries(-1);
+  else if (k === "check") setChecks(true); else if (k === "uncheck") setChecks(false);
+  else if (k === "copy") copyRange(); else if (k === "clear") clearRange(); else if (k === "with") { hideRangeBar(); fillWith(); return; }
+  showRangeBar();
+});
 $("#bRange").addEventListener("click", () => { V.rangeMode = !V.rangeMode; $("#bRange").classList.toggle("on", V.rangeMode); toast(V.rangeMode ? "Tap the last cell of the range" : "Range select off"); });
 $("#bCam").addEventListener("click", openCamera);
 $("#bDetail").addEventListener("click", () => { if (V.rows.length) openRowDetail(V.rows[S.r]); });
@@ -3647,7 +4001,7 @@ $("#closeWb").addEventListener("click", closeWorkbook);
 window.addEventListener("online", setNet); window.addEventListener("offline", setNet);
 window.addEventListener("beforeunload", e => { if (V.editing) commitEdit(); if (saving) { e.preventDefault(); e.returnValue = ""; } });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { if (V.editing) commitEdit(); saveWork(); } });
-matchMedia("(pointer: coarse)").addEventListener("change", ev => { TOUCH = ev.matches; applyLayout(); setMetrics(); $("#bRange").classList.toggle("hidden", !TOUCH); if (WB) renderGrid(); });
+matchMedia("(pointer: coarse)").addEventListener("change", ev => { TOUCH = ev.matches; applyLayout(); setMetrics(); if (WB) renderGrid(); });
 
 /* ---- sign-in, settings, theme ---- */
 const savePrefs = () => { Store.set("prefs", prefs).catch(() => {}); try { localStorage.setItem("at-theme", prefs.theme); localStorage.setItem("at-palette", prefs.palette || "ocean"); localStorage.setItem("at-layout", prefs.layout || "auto"); } catch (e) {} };
@@ -3670,7 +4024,7 @@ function setFocus(on){
   if (on && current !== "grid") show("grid");
   applyLayout();
   if (WB) { renderBody(); ensureVisible(S.r, S.c); }
-  if (on && !prefs.focusTold) { prefs.focusTold = true; savePrefs(); toast("Focus mode. Tap Menus (bottom right) to get everything back"); }
+  if (on && !prefs.focusTold) { prefs.focusTold = true; savePrefs(); toast("Focus mode is on. Tap Focus: On (bottom right) to turn it off"); }
   if (current === "settings") renderSettings();
   focusSink();
 }
@@ -3789,7 +4143,6 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 /* boot */
 (async () => {
   setNet();
-  $("#bRange").classList.toggle("hidden", !TOUCH);
   if ("BarcodeDetector" in window && navigator.mediaDevices) $("#bCam").classList.remove("hidden");
   await Store.open();
   try { const p = await Store.get("prefs"); if (p) prefs = Object.assign(prefs, p); } catch (e) {}
