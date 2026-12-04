@@ -355,7 +355,7 @@
   .compact header{display:flex;align-items:center;gap:6px;padding:0 calc(6px + var(--safe-r)) 0 calc(4px + var(--safe-l))}
   .compact header nav{order:1;flex:1 1 auto;min-width:0;margin-top:0}
   .compact header .bar{order:2;flex:0 0 auto;gap:4px}
-  .compact .brand{display:none}
+  .compact header .brand{display:none}
   .compact nav button{padding:11px 9px 8px;font-size:13.5px}
   .compact nav .nl{display:none}
   .compact .status{gap:4px}
@@ -402,6 +402,10 @@
   /* ---- v6.1: calmer dark sheet ---- */
   [data-theme=dark]{--chg:rgba(240,186,60,.16);--chg-edge:#d9a52f;--chkon:#2e9e63;--lockbg:#161b20;--gline:#232a31;--hline:#333c45;--surface:#181d22}
   [data-theme=dark] .gc.chg{background:var(--chg);box-shadow:inset 3px 0 0 var(--chg-edge)}
+  [data-theme=dark]{--warn-bg:rgba(242,198,109,.08);--mchip-bg:rgba(242,198,109,.15);--mchip-btn:rgba(242,198,109,.28)}
+  [data-theme=dark] .banner{border-color:rgba(242,198,109,.25)}
+  .missres{background:color-mix(in srgb,var(--act) 7%,var(--surface));border-color:color-mix(in srgb,var(--act) 28%,var(--line))}
+  [data-theme=dark] .missres{background:color-mix(in srgb,var(--act) 10%,var(--surface))}
   [data-theme=dark] .gc.chg.lock{background:var(--chg)}
   [data-theme=dark] .gc.rn.chg{box-shadow:inset 4px 0 0 var(--chg-edge)}
   [data-theme=dark] .df input.chg{background:var(--chg);box-shadow:inset 3px 0 0 var(--chg-edge)}
@@ -478,13 +482,86 @@
     .dbar i,.dcol i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .dbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  /* ---- v6.2: passcode screens ---- */
+  .lcard h2{margin:2px 0 0;font-size:20px}
+  .lcard label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
+  .lcard .chkrow{flex-direction:row}
+  .rcode{font:700 22px/1.3 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.06em;text-align:center;padding:14px 10px;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line);color:var(--ink);user-select:all;-webkit-user-select:all}
+  .lalt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
+  .linkbtn.danger{color:var(--bad)}
+  .lwarn{color:var(--bad)!important;font-weight:600}
+  .btn.busy{opacity:.6;cursor:progress}
+  .dlab{display:block;margin:0 0 10px;font-weight:600;font-size:13.5px}
+  /* ---- v6.2: livelier dashboard ---- */
+  .dash{--s0:#257de0;--s1:#00b894;--s2:#6a4ce2;--s3:#f47230;--s4:#ee7fac;--s5:#008a17}
+  [data-theme=dark] .dash{--s0:#338ced;--s1:#00a888;--s2:#9887ef;--s3:#e76624;--s4:#e24d8b;--s5:#0aac23}
+  .dtop2{grid-template-columns:1.6fr 1fr 1fr}
+  .dhero2{flex-direction:row;align-items:center;gap:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--act) 10%,var(--surface)),var(--surface) 60%)}
+  .dringw{position:relative;flex:0 0 auto;width:132px;height:132px}
+  .dring circle:last-child{transition:stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)}
+  .dringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .dringc b{font-size:30px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .dringc span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+  .dherot{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .dnum small{font-size:14px;color:var(--muted);font-weight:600}
+  .dmiles{display:flex;gap:6px;flex-wrap:wrap}
+  .dmiles span{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+  .dmiles span.hit{background:var(--act);color:#fff}
+  .dweek{background:linear-gradient(160deg,color-mix(in srgb,var(--ok) 10%,var(--surface)),var(--surface) 70%)}
+  .dtrend{font-size:13px;font-weight:700}
+  .dtrend.up{color:var(--ok)} .dtrend.down{color:var(--bad)}
+  .dtop{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:auto}
+  .dtop i,.dav{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:inline-grid;place-items:center;font-style:normal;font-weight:800;font-size:11.5px}
+  .dpace .dbar{flex:none;height:12px}
+  .dsteps2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .dstepc{position:relative;overflow:hidden;gap:8px;--c:var(--s0)}
+  .dstepc.s1{--c:var(--s1)}.dstepc.s2{--c:var(--s2)}.dstepc.s3{--c:var(--s3)}.dstepc.s4{--c:var(--s4)}.dstepc.s5{--c:var(--s5)}
+  .dstepc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .dsh{display:flex;align-items:center;gap:9px}
+  .dico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+  .dico svg{width:19px;height:19px}
+  .dsn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dsp{font-size:32px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .dsb{flex:none;height:10px}
+  .dsb i{background:var(--c)}
+  .dstepc small{color:var(--muted);font-size:12px}
+  .dheat{margin-bottom:12px}
+  .dhh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .dhh .dchips{margin:0}
+  .dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px;margin:8px 0 4px}
+  .dtile{aspect-ratio:1;border:0;padding:0;border-radius:3px;cursor:pointer;background:color-mix(in srgb,var(--act) var(--p),var(--soft));transition:transform .12s}
+  .dtile:hover,.dtile:focus-visible{transform:scale(1.5);outline:2px solid var(--ink);outline-offset:1px;z-index:1;position:relative}
+  .dtile.done{background:var(--ok);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 45%,transparent)}
+  .dlegend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .dlegend i{width:120px;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--soft),var(--act))}
+  .dlg-done{display:inline-flex;align-items:center;gap:5px}
+  .dlg-done em{width:11px;height:11px;border-radius:3px;background:var(--ok);display:inline-block}
+  .dbot2{grid-template-columns:1fr 1fr;align-items:start}
+  .dcol.today i{background:var(--accent)}
+  .dcol i{background:color-mix(in srgb,var(--act) 75%,var(--surface))}
+  .dper{grid-template-columns:28px minmax(70px,1fr) 2fr 44px}
+  .dan.linkbtn{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;color:var(--ink)}
+  .dan.linkbtn:hover{color:var(--act)}
+  .dcard{transition:transform .15s,box-shadow .15s}
+  @media (hover:hover){ .dstepc:hover,.dhero2:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)} }
+  @media (max-width:1000px){ .dtop2{grid-template-columns:1fr 1fr} .dtop2 .dhero2{grid-column:1/-1} .dbot2{grid-template-columns:1fr} }
+  @media (max-width:600px){ .dhero2{flex-direction:column;align-items:flex-start} .dtop2{grid-template-columns:1fr} .dsteps2{grid-template-columns:1fr 1fr} .dsp{font-size:26px} .dtiles{grid-template-columns:repeat(auto-fill,minmax(13px,1fr))} }
+  @media print{ .dtile:hover{transform:none} .dtile,.dmiles span,.dico,.dstepc::before,.dsb i{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+  /* ---- v6.2: Tommo wordmark (googly eyes) ---- */
+  .brand svg.wm{height:25px;width:auto;display:block;overflow:visible;margin-top:-3px}
+  .lcard .brand svg.wm{height:34px}
+  .wm .wme{transform-box:fill-box;transform-origin:center;animation:wmblink 7s infinite}
+  .wm .wme:last-of-type{animation-delay:.04s}
+  .wm .wmp{transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+  @keyframes wmblink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+  @media (prefers-reduced-motion:reduce){ .wm .wme{animation:none} .wm .wmp{transition:none} }
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Tommo <span class="tag">OFFLINE</span></div>
+    <div class="brand"><svg class="wm" viewBox="-20 -704 3766 722" role="img" aria-label="Tommo"><path fill="currentColor" d="M373 -145V0H286Q193 0 141.0 -45.5Q89 -91 89 -194V-416H21V-558H89V-694H260V-558H372V-416H260V-192Q260 -167 272.0 -156.0Q284 -145 312 -145Z M2008 -326V0H1838V-303Q1838 -357 1809.5 -386.5Q1781 -416 1731 -416Q1681 -416 1652.5 -386.5Q1624 -357 1624 -303V0H1454V-303Q1454 -357 1425.5 -386.5Q1397 -416 1347 -416Q1297 -416 1268.5 -386.5Q1240 -357 1240 -303V0H1069V-558H1240V-488Q1266 -523 1308.0 -543.5Q1350 -564 1403 -564Q1466 -564 1515.5 -537.0Q1565 -510 1593 -460Q1622 -506 1672.0 -535.0Q1722 -564 1781 -564Q1885 -564 1946.5 -501.0Q2008 -438 2008 -326Z M3049 -326V0H2879V-303Q2879 -357 2850.5 -386.5Q2822 -416 2772 -416Q2722 -416 2693.5 -386.5Q2665 -357 2665 -303V0H2495V-303Q2495 -357 2466.5 -386.5Q2438 -416 2388 -416Q2338 -416 2309.5 -386.5Q2281 -357 2281 -303V0H2110V-558H2281V-488Q2307 -523 2349.0 -543.5Q2391 -564 2444 -564Q2507 -564 2556.5 -537.0Q2606 -510 2634 -460Q2663 -506 2713.0 -535.0Q2763 -564 2822 -564Q2926 -564 2987.5 -501.0Q3049 -438 3049 -326Z"/><g class="wme"><circle cx="706" cy="-279" r="256" fill="#fff" stroke="var(--wm-rim, var(--accent))" stroke-width="62"/><g class="wmp"><circle cx="727" cy="-324" r="140" fill="#1b2229"/><circle cx="786" cy="-383" r="42" fill="#fff"/></g></g><g class="wme"><circle cx="3407" cy="-279" r="256" fill="#fff" stroke="var(--wm-rim, var(--accent))" stroke-width="62"/><g class="wmp"><circle cx="3428" cy="-324" r="140" fill="#1b2229"/><circle cx="3487" cy="-383" r="42" fill="#fff"/></g></g></svg> <span class="tag">OFFLINE</span></div>
     <div class="status">
       <span class="pill file"><span id="filePill" class="fname">No file open</span><button class="pclose hidden" id="closeWb" title="Close workbook" aria-label="Close workbook">×</button></span>
       <button class="pill user" id="userPill" title="Signed-in user. Tap for settings"><span class="dot"></span><span>—</span></button>
@@ -535,7 +612,7 @@
       </div>
       <div class="empty hidden" id="emptyState" style="position:absolute;inset:0;overflow:auto">
         <h2>Open a spreadsheet to get started</h2>
-        <p>Any Excel workbook (.xlsx) or Smartsheet export, every sheet included. Open it while you have a connection. After that, everything works offline.</p>
+        <p>Any .xlsx workbook or Smartsheet export, every sheet included. Open it while you have a connection. After that, everything works offline.</p>
         <div class="row" style="justify-content:center;margin-top:14px">
           <button class="btn accent" data-action="open">Open a file</button>
           <button class="btn ghost" data-action="demo">Try the sample workbook</button>
@@ -632,7 +709,7 @@
     <div class="pagescroll">
       <div class="panel">
         <h2>Open</h2>
-        <p>Any .xlsx workbook or Smartsheet export (File → Export → Excel). Every sheet appears as a tab along the bottom. CSV works too.</p>
+        <p>Any .xlsx workbook or Smartsheet export (File → Export → .xlsx). Every sheet appears as a tab along the bottom. CSV works too.</p>
         <div class="row">
           <button class="btn accent" data-action="open">Open a file</button>
           <button class="btn ghost" data-action="demo">Open the sample workbook</button>
@@ -642,7 +719,7 @@
       </div>
       <div class="panel">
         <h2>Save back out</h2>
-        <p><b>Export workbook</b> gives you a full .xlsx with every sheet, your edits, the original formatting and column widths, and the formulas. Excel recalculates the formulas when it opens the file.</p>
+        <p><b>Export workbook</b> gives you a full .xlsx with every sheet, your edits, the original formatting and column widths, and the formulas. Spreadsheet apps recalculate the formulas when they open the file.</p>
         <div class="row">
           <button class="btn accent" data-action="export-wb" data-needs-file>Export workbook (.xlsx)</button>
           <button class="btn ghost" data-action="export-smart" data-needs-file>Changed rows for Smartsheet (this sheet)</button>
@@ -665,17 +742,18 @@
       </div>
       <div class="panel">
         <h2>Keyboard shortcuts &amp; scanning</h2>
-        <p style="color:var(--ink)">Works like Excel. <b>Click</b> a cell, then type or scan. <b>Enter</b> saves and moves. <b>Shift+click</b> or drag selects a range, and Enter then stays inside it and stops at the last cell. <b>F2</b> or double-click edits. Type <b>=</b> to enter a formula. <b>Delete</b> clears. <b>Space</b> ticks a checkbox. <b>Ctrl+PgUp / PgDn</b> switch sheets. Touch: tap a cell, double-tap to type, use <b>Select range</b> to pick a range, pinch to zoom. A Bluetooth/USB scanner works without any special mode: select a cell and scan.</p>
+        <p style="color:var(--ink)"><b>Click</b> a cell, then type or scan. <b>Enter</b> saves and moves. <b>Shift+click</b> or drag selects a range, and Enter then stays inside it and stops at the last cell. <b>F2</b> or double-click edits. Type <b>=</b> to enter a formula. <b>Delete</b> clears. <b>Space</b> ticks a checkbox. <b>Ctrl+PgUp / PgDn</b> switch sheets. Touch: tap a cell, double-tap to type, use <b>Select range</b> to pick a range, pinch to zoom. A Bluetooth/USB scanner works without any special mode: select a cell and scan.</p>
         <div class="scroll"><table class="t keys"><tbody>
           <tr><td><kbd>Ctrl</kbd> <kbd>C</kbd> / <kbd>X</kbd> / <kbd>V</kbd></td><td>Copy, cut (moves the cells when you paste), paste</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>Y</kbd></td><td>Undo / redo</td></tr>
-          <tr><td><kbd>Ctrl</kbd> <kbd>D</kbd></td><td>Fill down: copies the top cell of the selection into the cells below (one cell selected: copies the cell above). Formulas adjust like Excel.</td></tr>
+          <tr><td><kbd>Ctrl</kbd> <kbd>D</kbd></td><td>Fill down: copies the top cell of the selection into the cells below (one cell selected: copies the cell above). Formula references shift to match each row.</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>R</kbd></td><td>Fill right</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td><td>While typing: put the value in every selected cell</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>;</kbd> &nbsp; <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>;</kbd></td><td>Today's date / the current time</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Arrow</kbd></td><td>Jump to the edge of the data. Add <kbd>Shift</kbd> to select to it.</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last cell</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>Space</kbd> &nbsp; <kbd>Shift</kbd> <kbd>Space</kbd></td><td>Select the column / the row</td></tr>
+          <tr><td><kbd>Shift</kbd> + mouse wheel</td><td>Scroll left and right</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>A</kbd></td><td>Select everything</td></tr>
           <tr><td><kbd>Ctrl</kbd> <kbd>F</kbd></td><td>Search the sheet</td></tr>
           <tr><td><kbd>Ctrl</kbd> + mouse wheel, <kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Zoom in / out / back to 100%. Also the − 100% + buttons at the bottom right, or pinch on a touchscreen.</td></tr>
@@ -690,8 +768,18 @@
       <div class="panel">
         <h2>You</h2>
         <p>Every change you make is stamped with this name. Renaming only affects changes from now on.</p>
-        <div class="row"><input id="stName" class="sel-in" type="text" autocomplete="name" style="flex:1;max-width:320px"><button class="btn sm" id="stSave">Save name</button><button class="btn sm ghost" id="stOut">Sign out</button></div>
-        <label class="row" style="margin-top:12px"><input type="checkbox" id="stRemember" style="width:18px;height:18px"> Keep me signed in on this device</label>
+        <div class="row"><input id="stName" class="sel-in" type="text" autocomplete="name" style="flex:1;max-width:320px"><button class="btn sm" id="stSave">Save name</button><button class="btn sm ghost" id="stOut">Lock</button></div>
+      </div>
+      <div class="panel">
+        <h2>Passcode &amp; lock</h2>
+        <p>Tommo's data on this device is encrypted with your passcode. Nobody can open it without the passcode or the recovery code, including whoever has the device.</p>
+        <div class="setrow"><span class="setl">Auto-lock</span><select id="stLock" class="sel-in"><option value="5">After 5 minutes idle</option><option value="15">After 15 minutes idle</option><option value="30">After 30 minutes idle</option><option value="60">After 1 hour idle</option><option value="0">Never (only when the app is closed)</option></select></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px">
+          <button class="btn sm ghost" id="stLockNow">Lock now</button>
+          <button class="btn sm ghost" id="stChPass">Change passcode</button>
+          <button class="btn sm ghost" id="stNewCode">New recovery code</button>
+          <button class="btn sm danger" id="stReset">Reset this device…</button>
+        </div>
       </div>
       <div class="panel">
         <h2>Appearance</h2>
@@ -728,15 +816,9 @@
 
 <div class="login hidden" id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand">Tommo <span class="tag">OFFLINE</span></div>
-    <h2>Sign in</h2>
-    <p>Your name goes on every change you make, so the team can see who changed what.</p>
-    <label>Name<input id="lgName" type="text" list="lgUsers" autocomplete="name" autocapitalize="words" required></label>
+    <div class="brand"><svg class="wm" viewBox="-20 -704 3766 722" role="img" aria-label="Tommo"><path fill="currentColor" d="M373 -145V0H286Q193 0 141.0 -45.5Q89 -91 89 -194V-416H21V-558H89V-694H260V-558H372V-416H260V-192Q260 -167 272.0 -156.0Q284 -145 312 -145Z M2008 -326V0H1838V-303Q1838 -357 1809.5 -386.5Q1781 -416 1731 -416Q1681 -416 1652.5 -386.5Q1624 -357 1624 -303V0H1454V-303Q1454 -357 1425.5 -386.5Q1397 -416 1347 -416Q1297 -416 1268.5 -386.5Q1240 -357 1240 -303V0H1069V-558H1240V-488Q1266 -523 1308.0 -543.5Q1350 -564 1403 -564Q1466 -564 1515.5 -537.0Q1565 -510 1593 -460Q1622 -506 1672.0 -535.0Q1722 -564 1781 -564Q1885 -564 1946.5 -501.0Q2008 -438 2008 -326Z M3049 -326V0H2879V-303Q2879 -357 2850.5 -386.5Q2822 -416 2772 -416Q2722 -416 2693.5 -386.5Q2665 -357 2665 -303V0H2495V-303Q2495 -357 2466.5 -386.5Q2438 -416 2388 -416Q2338 -416 2309.5 -386.5Q2281 -357 2281 -303V0H2110V-558H2281V-488Q2307 -523 2349.0 -543.5Q2391 -564 2444 -564Q2507 -564 2556.5 -537.0Q2606 -510 2634 -460Q2663 -506 2713.0 -535.0Q2763 -564 2822 -564Q2926 -564 2987.5 -501.0Q3049 -438 3049 -326Z"/><g class="wme"><circle cx="706" cy="-279" r="256" fill="#fff" stroke="var(--wm-rim, var(--accent))" stroke-width="62"/><g class="wmp"><circle cx="727" cy="-324" r="140" fill="#1b2229"/><circle cx="786" cy="-383" r="42" fill="#fff"/></g></g><g class="wme"><circle cx="3407" cy="-279" r="256" fill="#fff" stroke="var(--wm-rim, var(--accent))" stroke-width="62"/><g class="wmp"><circle cx="3428" cy="-324" r="140" fill="#1b2229"/><circle cx="3487" cy="-383" r="42" fill="#fff"/></g></g></svg> <span class="tag">OFFLINE</span></div>
+    <div id="lockBody"></div>
     <datalist id="lgUsers"></datalist>
-    <label>Password<input id="lgPass" type="password" autocomplete="current-password" required></label>
-    <label class="chkrow"><input type="checkbox" id="lgRemember" checked> Keep me signed in on this device</label>
-    <div class="lerr" id="lgErr"></div>
-    <button class="btn accent" type="submit">Sign in</button>
   </form>
 </div>
 
@@ -1102,8 +1184,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "6.1";
-const PASSWORD = "aaa";   // shared sign-in password. Change it here. (A sign-in step, not real security: anyone can read this file.)
+const APP_VERSION = "6.2";
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
 let WK = [];            // per sheet: { edits: {er: {c: v}}, meta: {er: {c: {u,t}}}, added }
@@ -1558,7 +1639,7 @@ function renderFx(){
   const r = V.rows[S.r], c = V.cols[S.c], f = formulaAt(r, c), v = curVal(r, c);
   $("#fxRef").textContent = cellRef(r, c);
   $("#fxVal").textContent = f ? "=" + f : vt(v);
-  $("#fxVal").title = f ? "Formula (Excel recalculates it when you open the exported file)" : "";
+  $("#fxVal").title = f ? "Formula (recalculated when you open the exported file in a spreadsheet app)" : "";
   $("#fxBar").classList.toggle("isfx", !!f);
 }
 function renderFbar(){
@@ -1996,6 +2077,14 @@ function setZoom(z, cx, cy){
   clearTimeout(zoomSaveT); zoomSaveT = setTimeout(() => { prefs.zoom = ZOOM; savePrefs(); }, 300);
 }
 const zoomStep = dir => setZoom(dir === 0 ? 1 : (Math.round(ZOOM * 10) + dir) / 10);
+/* Shift + mouse wheel scrolls sideways (trackpads already send sideways scrolls on their own) */
+scroller.addEventListener("wheel", e => {
+  if (!e.shiftKey || e.ctrlKey || e.metaKey || !WB) return;
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (!d) return;
+  e.preventDefault();
+  scroller.scrollLeft += d * (e.deltaMode === 1 ? 40 : 1);
+}, { passive: false });
 scroller.addEventListener("wheel", e => {
   if (!(e.ctrlKey || e.metaKey) || !WB) return;
   e.preventDefault();
@@ -2491,65 +2580,122 @@ function computeDash(){
 const pctN = (a, b) => b ? a / b * 100 : 0;
 const fmtPct = p => (p > 0 && p < 1 ? p.toFixed(1) : Math.round(p)) + "%";
 function hbar(p, tip){ return `<div class="dbar" data-tip="${escH(tip)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
+const STEP_ICONS = {
+  model: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+  serial: '<path d="M4 5v14M7 5v14M10 5v14M14 5v14M16 5v14M20 5v14"/>',
+  verif: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  other: '<circle cx="12" cy="12" r="8"/>'
+};
+const stepIcon = h => { const k = /model/i.test(h) ? "model" : /serial|s\/?n\b/i.test(h) ? "serial" : /verif/i.test(h) ? "verif" : /tag/i.test(h) ? "tag" : "other";
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${STEP_ICONS[k]}</svg>`; };
+function ring(p, size = 132, w = 14){
+  const r = (size - w) / 2, C = 2 * Math.PI * r, f = Math.max(0, Math.min(100, p)) / 100;
+  return `<svg class="dring" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${fmtPct(p)} complete">
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="${w}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--act)" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
+  </svg>`;
+}
 function renderDash(){
   const el = $("#dash");
   if (!WB) { el.innerHTML = `<div class="panel"><h2>Dashboard</h2><p>Open a workbook to see project status.</p></div>`; return; }
   const D = computeDash(), d = dashCfg(), nT = D.cols.length;
   const title = d.title || SH.name;
   const pDone = pctN(D.complete, D.total);
-  const cellsFilled = D.filled.reduce((s, x) => s + x, 0), pCells = pctN(cellsFilled, D.total * nT);
+  const cellsFilled = D.filled.reduce((s, x) => s + x, 0), cellsAll = D.total * nT, pCells = pctN(cellsFilled, cellsAll);
   const edits = WK.reduce((s, w) => s + Object.values(w.edits).reduce((x, e) => x + Object.keys(e).length, 0), 0);
   const areasDone = D.areas.filter(x => x.done === x.rows).length;
-  const worst = D.areas.filter(x => x.done < x.rows).sort((x, y) => (y.rows - y.done) - (x.rows - x.done) || (x.cells / x.rows) - (y.cells / y.rows)).slice(0, 12);
   const notStarted = D.areas.filter(x => x.cells === 0).length, inProg = D.areas.length - areasDone - notStarted;
+  const worst = D.areas.filter(x => x.done < x.rows).sort((x, y) => (y.rows - y.done) - (x.rows - x.done) || (x.cells / x.rows) - (y.cells / y.rows)).slice(0, 10);
   const maxDay = Math.max(1, ...D.days.map(x => x.n)), maxP = Math.max(1, ...D.people.map(x => x[1]));
   const dfmt = t => new Date(t).toLocaleDateString([], { month: "short", day: "numeric" });
+  // this week vs last week, top helper, pace
+  const now = Date.now(), stepNames = new Set(D.cols.map(c => HEAD[c]));
+  let wk = 0, prev = 0, fillWk = 0; const wkPeople = new Map();
+  for (const e of log) {
+    if (e.s !== SH.name || /\(undo\)/.test(e.n)) continue;
+    const age = now - e.t;
+    if (age < 7 * DAY) { wk++; wkPeople.set(e.u, (wkPeople.get(e.u) || 0) + 1); if (stepNames.has(e.c) && String(e.n).replace(/\s+\(merged\)$/, "").trim() !== "" && !/^false$/i.test(String(e.n).trim())) fillWk++; }
+    else if (age < 14 * DAY) prev++;
+  }
+  const top = [...wkPeople.entries()].sort((x, y) => y[1] - x[1])[0];
+  const trend = prev ? Math.round((wk - prev) / prev * 100) : null;
+  const left = cellsAll - cellsFilled, perDay = fillWk / 7, daysLeft = perDay > 0 ? Math.ceil(left / perDay) : null;
+  const paceTxt = !left ? "Every step is filled. Done!" : daysLeft === null ? "No steps filled this week yet" : daysLeft <= 1 ? "About a day of work left at this week's pace" : daysLeft < 14 ? `About ${daysLeft} days left at this week's pace` : daysLeft < 120 ? `About ${Math.round(daysLeft / 7)} weeks left at this week's pace` : `About ${Math.round(daysLeft / 30)} months left at this week's pace`;
+  const next = [5, 10, 25, 50, 75, 90, 100].find(m => m > pDone);
+  const nextNeed = next ? Math.ceil(next / 100 * D.total) - D.complete : 0;
+  // area tiles, natural order so neighbours sit together
+  const tiles = D.areas.slice().sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
+  const tileHtml = tiles.map(x => { const p = pctN(x.cells, x.rows * nT), done = x.done === x.rows;
+    return `<button class="dtile ${done ? "done" : ""}" style="--p:${Math.round(p)}%" data-area="${escH(x.name)}" data-tip="${escH(x.name)}: ${fmtPct(p)} filled · ${x.done} of ${x.rows} asset${x.rows === 1 ? "" : "s"} complete${done ? " ✓" : " · tap to work it"}" aria-label="${escH(x.name)} ${fmtPct(p)}"></button>`; }).join("");
   el.innerHTML = `
     <div class="dhead">
       <div><h1 class="dtitle">${escH(title)}</h1>
-        <p class="dsub">${escH(WB.fileName)} · as of ${escH(fmtShort(Date.now()))} · ${edits ? `${edits.toLocaleString()} edited cell${edits > 1 ? "s" : ""} on this device` : "no edits yet"}. Merge teammates' changes first for a team-wide picture.</p></div>
+        <p class="dsub">${escH(WB.fileName)} · as of ${escH(fmtShort(now))} · ${edits ? `${edits.toLocaleString()} edited cell${edits > 1 ? "s" : ""} on this device` : "no edits yet"}. Merge teammates' changes first for a team-wide picture.</p></div>
       <div class="dbtns"><button class="btn sm ghost" id="dEdit">Customize</button><button class="btn sm ghost" id="dPrint">Print / PDF</button><button class="btn sm accent" id="dPresent">Present</button></div>
     </div>
 
-    <div class="dgrid dtop">
-      <div class="dcard dhero"><span class="dlab">Assets fully complete</span><b class="dbig">${fmtPct(pDone)}</b>
-        ${hbar(pDone, `${D.complete.toLocaleString()} of ${D.total.toLocaleString()} assets complete`)}
-        <span class="dnote">${D.complete.toLocaleString()} of ${D.total.toLocaleString()} assets have every step done</span></div>
-      <div class="dcard"><span class="dlab">Total assets</span><b class="dnum">${D.total.toLocaleString()}</b><span class="dnote">${cfg.group >= 0 ? `across ${D.areas.length.toLocaleString()} ${escH(HEAD[cfg.group])} values` : escH(SH.name)}</span></div>
-      <div class="dcard"><span class="dlab">Remaining</span><b class="dnum">${(D.total - D.complete).toLocaleString()}</b><span class="dnote">assets with at least one step open</span></div>
-      <div class="dcard"><span class="dlab">Steps filled</span><b class="dnum">${fmtPct(pCells)}</b><span class="dnote">${cellsFilled.toLocaleString()} of ${(D.total * nT).toLocaleString()} step cells</span></div>
-      <div class="dcard"><span class="dlab">Updates, last 7 days</span><b class="dnum">${D.week.toLocaleString()}</b><span class="dnote">${D.people.length ? `${D.people.length} ${D.people.length > 1 ? "people" : "person"} in the last 14 days` : "no activity logged yet"}</span></div>
-    </div>
-
-    <div class="dgrid dmid">
-      <div class="dcard">
-        <h3>Progress by step</h3>
-        <div class="dsteps">${D.cols.map((c, k) => { const p = pctN(D.filled[k], D.total); return `<div class="dstep"><div class="dsl"><span>${escH(HEAD[c])}</span><b>${fmtPct(p)}</b></div>${hbar(p, `${HEAD[c]}: ${D.filled[k].toLocaleString()} of ${D.total.toLocaleString()} filled`)}<small>${D.filled[k].toLocaleString()} done · ${(D.total - D.filled[k]).toLocaleString()} to go</small></div>`; }).join("")}</div>
-        ${D.skipC >= 0 && D.skipped ? `<p class="dnote" style="margin-top:10px">${D.skipped.toLocaleString()} assets marked “${escH(HEAD[D.skipC])}”.</p>` : ""}
+    <div class="dgrid dtop2">
+      <div class="dcard dhero2">
+        <div class="dringw">${ring(pDone)}<div class="dringc"><b>${fmtPct(pDone)}</b><span>complete</span></div></div>
+        <div class="dherot">
+          <span class="dlab">Assets fully complete</span>
+          <b class="dnum">${D.complete.toLocaleString()} <small>of ${D.total.toLocaleString()}</small></b>
+          <div class="dmiles">${[25, 50, 75, 100].map(m => `<span class="${pDone >= m ? "hit" : ""}">${m}%</span>`).join("")}</div>
+          <span class="dnote">${next ? `<b>${nextNeed.toLocaleString()}</b> more to reach ${next}%` : "Every asset is complete"}</span>
+        </div>
       </div>
-      ${cfg.group >= 0 ? `<div class="dcard">
-        <h3>${escH(HEAD[cfg.group])} with the most assets left</h3>
-        <div class="dchips"><span><b>${areasDone.toLocaleString()}</b> complete</span><span><b>${inProg.toLocaleString()}</b> in progress</span><span><b>${notStarted.toLocaleString()}</b> not started</span><span class="dtot">of ${D.areas.length.toLocaleString()}</span></div>
-        ${worst.length ? `<div class="dareas">${worst.map(x => { const p = pctN(x.cells, x.rows * nT); return `<div class="darea"><span class="dan" title="${escH(x.name)}">${escH(x.name)}</span>${hbar(p, `${x.name}: ${fmtPct(p)} of steps filled · ${x.done} of ${x.rows} assets complete`)}<span class="dap">${fmtPct(p)}</span><span class="dar">${(x.rows - x.done).toLocaleString()} left</span></div>`; }).join("")}</div>` : `<p class="dnote">Every area is complete. ✓</p>`}
-      </div>` : ""}
+      <div class="dcard dweek">
+        <span class="dlab">This week</span>
+        <b class="dnum">${wk.toLocaleString()} <small>updates</small></b>
+        ${trend === null ? `<span class="dnote">${prev ? "" : "First week with logged updates"}</span>` : `<span class="dtrend ${trend >= 0 ? "up" : "down"}">${trend >= 0 ? "▲" : "▼"} ${Math.abs(trend)}% vs last week</span>`}
+        ${top ? `<span class="dtop"><i>${escH(top[0].split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</i><span><b>${escH(top[0])}</b> led with ${top[1].toLocaleString()}</span></span>` : ""}
+      </div>
+      <div class="dcard dpace">
+        <span class="dlab">Steps filled</span>
+        <b class="dnum">${fmtPct(pCells)}</b>
+        ${hbar(pCells, `${cellsFilled.toLocaleString()} of ${cellsAll.toLocaleString()} step cells filled`)}
+        <span class="dnote">${escH(paceTxt)}</span>
+      </div>
     </div>
 
-    <div class="dgrid dbot">
+    <div class="dgrid dsteps2">${D.cols.map((c, k) => { const p = pctN(D.filled[k], D.total); return `<div class="dcard dstepc s${k % 6}">
+        <div class="dsh"><span class="dico">${stepIcon(HEAD[c])}</span><span class="dsn">${escH(HEAD[c])}</span></div>
+        <b class="dsp">${fmtPct(p)}</b>
+        <div class="dbar dsb" data-tip="${escH(HEAD[c])}: ${D.filled[k].toLocaleString()} of ${D.total.toLocaleString()} filled"><i style="width:${Math.min(100, p)}%"></i></div>
+        <small>${D.filled[k].toLocaleString()} done · ${(D.total - D.filled[k]).toLocaleString()} to go</small></div>`; }).join("")}</div>
+    ${D.skipC >= 0 && D.skipped ? `<p class="dnote" style="margin:-4px 2px 12px">${D.skipped.toLocaleString()} assets are marked “${escH(HEAD[D.skipC])}”.</p>` : ""}
+
+    ${cfg.group >= 0 ? `<div class="dcard dheat">
+      <div class="dhh"><h3>Every ${escH(HEAD[cfg.group])} at a glance <small>${D.areas.length.toLocaleString()} total</small></h3>
+        <div class="dchips"><span><b>${areasDone.toLocaleString()}</b> complete</span><span><b>${inProg.toLocaleString()}</b> in progress</span><span><b>${notStarted.toLocaleString()}</b> not started</span></div></div>
+      <div class="dtiles">${tileHtml}</div>
+      <div class="dlegend"><span>0%</span><i></i><span>100% filled</span><span class="dlg-done"><em></em> complete</span><span class="dnote" style="margin-left:auto">Tap a square to work that ${escH(HEAD[cfg.group])}</span></div>
+    </div>` : ""}
+
+    <div class="dgrid dbot2">
       <div class="dcard">
         <h3>Updates per day <small>last 14 days</small></h3>
-        <div class="dcols">${D.days.map(x => `<div class="dcol" data-tip="${escH(dfmt(x.t))}: ${x.n} update${x.n === 1 ? "" : "s"}"><i style="height:${x.n ? Math.max(3, x.n / maxDay * 100) : 0}%"></i></div>`).join("")}</div>
+        <div class="dcols">${D.days.map((x, i) => `<div class="dcol ${i === 13 ? "today" : ""}" data-tip="${escH(dfmt(x.t))}: ${x.n} update${x.n === 1 ? "" : "s"}"><i style="height:${x.n ? Math.max(3, x.n / maxDay * 100) : 0}%"></i></div>`).join("")}</div>
         <div class="daxis"><span>${dfmt(D.days[0].t)}</span><span>${dfmt(D.days[6].t)}</span><span>Today</span></div>
       </div>
       <div class="dcard">
         <h3>Who's updating <small>last 14 days</small></h3>
-        ${D.people.length ? `<div class="dpeople">${D.people.slice(0, 8).map(([u, n]) => `<div class="dper"><span>${escH(u)}</span>${hbar(n / maxP * 100, `${u}: ${n} update${n === 1 ? "" : "s"}`)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>` : `<p class="dnote">No updates logged yet.</p>`}
+        ${D.people.length ? `<div class="dpeople">${D.people.slice(0, 8).map(([u, n], i) => `<div class="dper"><i class="dav">${escH(u.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase())}</i><span>${escH(u)}</span>${hbar(n / maxP * 100, `${u}: ${n} update${n === 1 ? "" : "s"}`)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>` : `<p class="dnote">No updates logged yet.</p>`}
       </div>
+    </div>
+
+    <div class="dgrid dbot2">
+      ${cfg.group >= 0 ? `<div class="dcard">
+        <h3>${escH(HEAD[cfg.group])} with the most assets left</h3>
+        ${worst.length ? `<div class="dareas">${worst.map(x => { const p = pctN(x.cells, x.rows * nT); return `<div class="darea"><button class="dan linkbtn" data-area="${escH(x.name)}" title="Work ${escH(x.name)}">${escH(x.name)}</button>${hbar(p, `${x.name}: ${fmtPct(p)} of steps filled · ${x.done} of ${x.rows} assets complete`)}<span class="dap">${fmtPct(p)}</span><span class="dar">${(x.rows - x.done).toLocaleString()} left</span></div>`; }).join("")}</div>` : `<p class="dnote">Every area is complete. ✓</p>`}
+      </div>` : ""}
       <div class="dcard">
         <h3>Latest updates</h3>
         ${D.recent.length ? `<div class="drecent">${D.recent.map(e => `<div class="drc"><b>${escH(e.k)}</b> <span>${escH(e.c)}</span> → <span class="drv">${escH(String(e.n).replace(/\s+\(merged\)$/, "") || "(blank)")}</span><small>${escH(e.u)} · ${escH(fmtShort(e.t))}</small></div>`).join("")}</div>` : `<p class="dnote">Nothing yet.</p>`}
       </div>
     </div>
-    <p class="dfoot">Tommo · ${escH(title)} · ${escH(fmtStamp(Date.now()))}</p>`;
+    <p class="dfoot">Tommo · ${escH(title)} · ${escH(fmtStamp(now))}</p>`;
 }
 function openDashCustomize(){
   const d = dashCfg(), cur = dashCols();
@@ -2582,6 +2728,7 @@ $("#view-dash").addEventListener("click", e => {
   else if (e.target.closest("#dExit")) setPresent(false);
   else if (e.target.closest("#dPrint")) window.print();
   else if (e.target.closest("#dEdit")) openDashCustomize();
+  else { const t = e.target.closest("[data-area]"); if (t && !document.body.classList.contains("present")) { M.group = t.dataset.area; M.sel = new Set(); applyMissing(); } }
 });
 /* one tooltip for every bar on the dashboard (hover with a mouse, tap on a touchscreen) */
 const dtip = document.createElement("div"); dtip.className = "dtip hidden"; document.body.appendChild(dtip);
@@ -3011,6 +3158,217 @@ async function unloadWorkbook(){
   renderAll(); show("grid"); toast(`Closed ${nm}`);
 }
 
+
+/* =====================================================================
+   Device lock. Each device has its own passcode. The workbook, edits and
+   column setups are stored encrypted (AES-GCM 256) with a random data key;
+   that key is itself encrypted twice: once with the passcode, once with a
+   one-time recovery code (both stretched with PBKDF2-SHA256). The data key
+   only exists in memory while Tommo is unlocked.
+   ===================================================================== */
+const SECURE = new Set(["wb", "work", "cfgs"]);
+const Vault = (() => {
+  let key = null, plain = false;
+  const te = new TextEncoder(), td = new TextDecoder();
+  const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+  const ITER = 310000;
+  async function kek(secret, salt, iter){
+    const base = await crypto.subtle.importKey("raw", te.encode(secret), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: iter }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function seal(k, bytes){ const iv = rnd(12); return { iv: b64(iv), ct: b64(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, bytes))) }; }
+  async function unseal(k, box){ return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(box.iv) }, k, unb64(box.ct))); }
+  async function wrapWith(secret, raw){ const salt = rnd(16); return { salt: b64(salt), iter: ITER, box: await seal(await kek(secret, salt, ITER), raw) }; }
+  async function unwrapWith(secret, w){ return unseal(await kek(secret, unb64(w.salt), w.iter), w.box); }
+  const useKey = raw => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+  const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  function newCode(){ const AL = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = rnd(16); let s = ""; for (let i = 0; i < 16; i++) s += AL[r[i] % 32]; return s.match(/.{4}/g).join("-"); }
+  const getLock = () => Store.rawGet("lock");
+  return {
+    supported: () => !!(window.crypto && crypto.subtle && window.isSecureContext !== false),
+    get unlocked(){ return plain || !!key; },
+    get plain(){ return plain; },
+    usePlain(){ plain = true; },
+    lock(){ key = null; },
+    getLock,
+    async create(pass){
+      const raw = rnd(32), code = newCode();
+      await Store.rawSet("lock", { v: 1, created: Date.now(), byPass: await wrapWith(pass, raw), byCode: await wrapWith(norm(code), raw) });
+      key = await useKey(raw); raw.fill(0); return code;
+    },
+    async unlock(pass){ try { const raw = await unwrapWith(pass, (await getLock()).byPass); key = await useKey(raw); raw.fill(0); return true; } catch (e) { return false; } },
+    async recover(code, pass){
+      const L = await getLock(); let raw;
+      try { raw = await unwrapWith(norm(code), L.byCode); } catch (e) { return false; }
+      L.byPass = await wrapWith(pass, raw); await Store.rawSet("lock", L); key = await useKey(raw); raw.fill(0); return true;
+    },
+    async changePass(oldPass, pass){
+      const L = await getLock(); let raw;
+      try { raw = await unwrapWith(oldPass, L.byPass); } catch (e) { return false; }
+      L.byPass = await wrapWith(pass, raw); await Store.rawSet("lock", L); raw.fill(0); return true;
+    },
+    async newRecovery(pass){
+      const L = await getLock(); let raw;
+      try { raw = await unwrapWith(pass, L.byPass); } catch (e) { return null; }
+      const code = newCode(); L.byCode = await wrapWith(norm(code), raw); await Store.rawSet("lock", L); raw.fill(0); return code;
+    },
+    async encrypt(v){ return Object.assign({ __enc: 1 }, await seal(key, te.encode(JSON.stringify(v)))); },
+    async decrypt(box){ return JSON.parse(td.decode(await unseal(key, box))); }
+  };
+})();
+Store.rawGet = Store.get; Store.rawSet = Store.set;
+Store.get = async k => { const v = await Store.rawGet(k); if (v && v.__enc) { if (!Vault.unlocked || Vault.plain) throw new Error("locked"); return Vault.decrypt(v); } return v; };
+Store.set = async (k, v) => {
+  if (SECURE.has(k) && !Vault.plain) { if (!Vault.unlocked) throw new Error("locked"); return Store.rawSet(k, await Vault.encrypt(v)); }
+  return Store.rawSet(k, v);
+};
+
+/* ---- lock screens: setup, recovery code, unlock, forgot passcode, reset ---- */
+const MINPASS = 6;
+let lockMode = "", lockResolve = null, pendingCode = "";
+const fails = () => { try { return JSON.parse(localStorage.getItem("tommo-fails") || "{}"); } catch (e) { return {}; } };
+const setFails = f => { try { localStorage.setItem("tommo-fails", JSON.stringify(f)); } catch (e) {} };
+function lockScreen(mode){
+  return new Promise(res => { lockResolve = res; renderLock(mode); });
+}
+function renderLock(mode){
+  lockMode = mode;
+  const L = $("#login"), body = $("#lockBody");
+  L.classList.remove("hidden"); ed.blur();
+  $("#lgUsers").innerHTML = Object.keys(prefs.users).map(n => `<option value="${escH(n)}">`).join("");
+  const nameField = `<label>Your name<input id="lgName" type="text" list="lgUsers" autocomplete="name" autocapitalize="words" value="${escH(prefs.last || "")}" required></label>`;
+  const pass = (id, label, ac) => `<label>${label}<input id="${id}" type="password" autocomplete="${ac}" minlength="${MINPASS}" required></label>`;
+  const err = `<div class="lerr" id="lgErr"></div>`;
+  if (mode === "setup") body.innerHTML = `<h2>Set up Tommo on this device</h2>
+      <p>Pick a passcode for this device (at least ${MINPASS} characters). It encrypts everything Tommo keeps here, and you'll enter it each time you open the app.</p>
+      ${nameField}${pass("lgPass", "New passcode", "new-password")}${pass("lgPass2", "Type it again", "new-password")}${err}
+      <button class="btn accent" type="submit">Create passcode</button>`;
+  else if (mode === "code") body.innerHTML = `<h2>Save your recovery code</h2>
+      <p>If you ever forget your passcode, this code is the only way back in without losing your unshared changes. Write it down or save it in your phone's password manager. It won't be shown again.</p>
+      <div class="rcode" id="rcode">${escH(pendingCode)}</div>
+      <div class="row" style="gap:8px"><button class="btn sm ghost" type="button" id="rcCopy">Copy</button>${navigator.share ? `<button class="btn sm ghost" type="button" id="rcShare">Share / save…</button>` : ""}</div>
+      <label class="chkrow"><input type="checkbox" id="rcOk"> I've saved it somewhere safe</label>${err}
+      <button class="btn accent" type="submit">Continue</button>`;
+  else if (mode === "unlock") body.innerHTML = `<h2>Unlock Tommo</h2>
+      <p>Enter this device's passcode. Your name goes on every change you make.</p>
+      ${nameField}${pass("lgPass", "Passcode", "current-password")}${err}
+      <button class="btn accent" type="submit">Unlock</button>
+      <div class="lalt"><button type="button" class="linkbtn" data-lm="recover">Forgot passcode?</button></div>`;
+  else if (mode === "recover") body.innerHTML = `<h2>Reset your passcode</h2>
+      <p>Enter the recovery code you saved when you set up this device, then choose a new passcode. Nothing is lost.</p>
+      <label>Recovery code<input id="lgCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required></label>
+      ${pass("lgPass", "New passcode", "new-password")}${pass("lgPass2", "Type it again", "new-password")}${err}
+      <button class="btn accent" type="submit">Reset passcode</button>
+      <div class="lalt"><button type="button" class="linkbtn" data-lm="unlock">Back</button><button type="button" class="linkbtn danger" data-lm="reset">Lost the recovery code too?</button></div>`;
+  else if (mode === "reset") body.innerHTML = `<h2>Reset this device</h2>
+      <p class="lwarn">This erases Tommo's data on this device: the open workbook and every change that hasn't been shared or exported. It can't be undone. You'll set a new passcode and can open the workbook again from Smartsheet or a teammate's file.</p>
+      <label>Type RESET to confirm<input id="lgReset" type="text" autocomplete="off" autocapitalize="characters" required></label>${err}
+      <button class="btn danger" type="submit">Erase Tommo data on this device</button>
+      <div class="lalt"><button type="button" class="linkbtn" data-lm="unlock">Cancel</button></div>`;
+  else if (mode === "nameonly") body.innerHTML = `<h2>Who's working?</h2>
+      <p>${Store.available ? "This browser can't encrypt data, so nothing here is protected by a passcode. Use Safari, Chrome or Edge from the app's https link for full protection." : "This browser isn't letting Tommo save on this device."}</p>
+      ${nameField}${err}<button class="btn accent" type="submit">Continue</button>`;
+  setTimeout(() => { const f = body.querySelector("input:not([type=checkbox])"); if (f) { if (f.id === "lgName" && f.value) { const n = body.querySelector("#lgPass"); (n || f).focus(); } else f.focus(); } }, 60);
+}
+const lgErr = m => { const e = $("#lgErr"); if (e) e.textContent = m; };
+const cleanName = () => (($("#lgName") || {}).value || "").trim().replace(/\s+/g, " ");
+function lockDone(name){
+  $("#login").classList.add("hidden");
+  if (name) signIn(name, true);
+  const r = lockResolve; lockResolve = null; if (r) r();
+}
+async function migratePlain(){
+  for (const k of SECURE) { const v = await Store.rawGet(k).catch(() => null); if (v && !v.__enc) await Store.set(k, v); }
+}
+$("#lockBody").addEventListener("click", e => {
+  const m = e.target.closest("[data-lm]"); if (m) { renderLock(m.dataset.lm); return; }
+  if (e.target.id === "rcCopy") { (navigator.clipboard ? navigator.clipboard.writeText(pendingCode) : Promise.reject()).then(() => toast("Recovery code copied"), () => toast("Select the code and copy it", true)); }
+  if (e.target.id === "rcShare") navigator.share({ title: "Tommo recovery code", text: `Tommo recovery code (${location.host || "this device"}): ${pendingCode}` }).catch(() => {});
+});
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button[type=submit]"); if (btn && btn.disabled) return;
+  const busy = on => { if (btn) { btn.disabled = on; btn.classList.toggle("busy", on); } };
+  const name = cleanName(), p1 = ($("#lgPass") || {}).value || "", p2 = ($("#lgPass2") || {}).value || "";
+  if (["setup", "unlock", "nameonly"].includes(lockMode) && !name) { lgErr("Enter your name."); $("#lgName").focus(); return; }
+  if (lockMode === "nameonly") { lockDone(name); return; }
+  if (lockMode === "setup" || lockMode === "recover") {
+    if (p1.length < MINPASS) { lgErr(`The passcode needs at least ${MINPASS} characters.`); return; }
+    if (p1 !== p2) { lgErr("The two passcodes don't match."); $("#lgPass2").value = ""; $("#lgPass2").focus(); return; }
+  }
+  if (lockMode === "setup") {
+    busy(true); lgErr("");
+    try { pendingCode = await Vault.create(p1); await migratePlain(); prefs.last = name; savePrefs(); renderLock("code"); }
+    catch (err) { busy(false); lgErr("Couldn't set up encryption on this device: " + err.message); }
+    return;
+  }
+  if (lockMode === "code") {
+    if (!$("#rcOk").checked) { lgErr("Tick the box once you've saved the code."); return; }
+    pendingCode = ""; lockDone(prefs.last); return;
+  }
+  if (lockMode === "unlock") {
+    const f = fails(); if (f.until && f.until > Date.now()) { lgErr(`Too many tries. Wait ${Math.ceil((f.until - Date.now()) / 1000)} seconds.`); return; }
+    busy(true); lgErr("Unlocking…");
+    const ok = await Vault.unlock(p1); busy(false);
+    if (!ok) {
+      const n = (f.n || 0) + 1; setFails({ n, until: n >= 5 ? Date.now() + 30000 * Math.pow(2, Math.min(n - 5, 5)) : 0 });
+      lgErr(n >= 5 ? "Wrong passcode. Locked for a little while. Use Forgot passcode? if you need to." : "Wrong passcode. Try again.");
+      $("#lgPass").value = ""; $("#lgPass").focus(); return;
+    }
+    setFails({}); lgErr(""); lockDone(name); return;
+  }
+  if (lockMode === "recover") {
+    busy(true); lgErr("Checking…");
+    const ok = await Vault.recover(($("#lgCode") || {}).value, p1); busy(false);
+    if (!ok) { lgErr("That recovery code doesn't match this device."); return; }
+    setFails({}); toast("Passcode reset. Nothing was lost"); lockDone(prefs.last || ""); if (!prefs.current) renderLock("unlock"); return;
+  }
+  if (lockMode === "reset") {
+    if ((($("#lgReset") || {}).value || "").trim().toUpperCase() !== "RESET") { lgErr("Type RESET to confirm."); return; }
+    await Store.clear().catch(() => {}); setFails({});
+    location.reload(); return;
+  }
+});
+/* auto-lock after the chosen idle time; locking reloads the app so nothing stays in memory */
+let lastAct = Date.now();
+["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+async function lockNow(){
+  if (!Vault.unlocked || Vault.plain) { signOut(); return; }
+  if (V.editing) commitEdit();
+  clearTimeout(saveTimer); await saveWork();
+  logSession("Locked"); savePrefs();
+  Vault.lock(); location.reload();
+}
+function checkIdle(){
+  const m = prefs.lockMin === undefined ? 15 : +prefs.lockMin;
+  if (!m || !Vault.unlocked || Vault.plain || !$("#login").classList.contains("hidden")) return;
+  if (Date.now() - lastAct > m * 60000) lockNow();
+}
+setInterval(checkIdle, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkIdle(); });
+
+/* the wordmark's eyes glance toward where you're working */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = 0, tx = 0, ty = 0;
+  const look = (x, y) => { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(apply); };
+  function apply(){
+    raf = 0;
+    document.querySelectorAll("svg.wm").forEach(svg => {
+      const r = svg.getBoundingClientRect(); if (!r.width) return;
+      svg.querySelectorAll(".wme").forEach(g => {
+        const c = g.querySelector("circle"), cx = r.left + r.width * ((+c.getAttribute("cx") + 20) / 3766), cy = r.top + r.height / 2;
+        const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+        g.querySelector(".wmp").style.transform = `translate(${(dx / d * 38 * k).toFixed(1)}px, ${(dy / d * 26 * k).toFixed(1)}px)`;
+      });
+    });
+  }
+  addEventListener("pointermove", e => { if (e.pointerType === "mouse") look(e.clientX, e.clientY); }, { passive: true });
+  addEventListener("pointerdown", e => look(e.clientX, e.clientY), { passive: true });
+})();
+
 /* sample workbook (made up) */
 function sampleBook(){
   const headers = ["Site", "Project Phase", "Integra Equipment Name", "Description", "Discipline", "Type", "CFT Equipment Location", "Tagging Priority", "Space", "Manufacturer", "Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Asset Location Tag", "Physical Tag Applied", "Asset Owner"];
@@ -3147,15 +3505,7 @@ function applyTheme(){
   if (WB) renderBody();
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (prefs.theme === "auto") applyTheme(); });
-function showLogin(){
-  if (V.editing) commitEdit();
-  $("#login").classList.remove("hidden");
-  $("#lgName").value = prefs.last || ""; $("#lgPass").value = ""; $("#lgErr").textContent = "";
-  $("#lgRemember").checked = prefs.remember !== false;
-  $("#lgUsers").innerHTML = Object.keys(prefs.users).map(n => `<option value="${escH(n)}">`).join("");
-  ed.blur();
-  setTimeout(() => ($("#lgName").value ? $("#lgPass") : $("#lgName")).focus(), 60);
-}
+function showLogin(){ renderLock(Vault.plain ? "nameonly" : "unlock"); }
 function logSession(a, u){ prefs.sessions.unshift({ u: u || USER(), t: Date.now(), a }); prefs.sessions = prefs.sessions.slice(0, 300); }
 function signIn(name, remember){
   prefs.current = name; prefs.last = name; prefs.remember = remember;
@@ -3167,13 +3517,6 @@ function signIn(name, remember){
   if (WB && current === "grid") { renderGrid(); focusSink(); }
 }
 function signOut(){ if (V.editing) commitEdit(); saveWork(); logSession("Signed out"); prefs.current = ""; savePrefs(); updateUserUI(); showLogin(); }
-$("#loginForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const name = $("#lgName").value.trim().replace(/\s+/g, " "), pw = $("#lgPass").value;
-  if (!name) { $("#lgErr").textContent = "Enter your name."; $("#lgName").focus(); return; }
-  if (pw !== PASSWORD) { $("#lgErr").textContent = "Wrong password. Try again."; $("#lgPass").value = ""; $("#lgPass").focus(); return; }
-  signIn(name, $("#lgRemember").checked);
-});
 function updateUserUI(){
   $("#userPill").innerHTML = `<span class="dot ${prefs.current ? "on" : ""}"></span><span>${escH(prefs.current || "Not signed in")}</span>`;
   if (current === "settings") renderSettings();
@@ -3181,7 +3524,7 @@ function updateUserUI(){
 function renderSettings(){
   $("#appVer").textContent = `Tommo · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
   $("#stName").value = prefs.current || "";
-  $("#stRemember").checked = prefs.remember !== false;
+  $("#stLock").value = String(prefs.lockMin === undefined ? 15 : prefs.lockMin);
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
   $("#stPalette").innerHTML = PALETTES.map(([k, n, h, ac]) => `<button class="sw ${k === (prefs.palette || "classic") ? "on" : ""}" data-p="${k}" title="${n}"><i style="background:linear-gradient(135deg,${h} 0 55%,${ac} 55%)"></i><span>${n}</span></button>`).join("");
   document.querySelectorAll("#stLayout button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.layout || "auto")));
@@ -3208,8 +3551,42 @@ $("#stSave").addEventListener("click", () => {
   savePrefs(); updateUserUI(); toast(`Changes will now be stamped "${n}"`);
 });
 $("#stName").addEventListener("keydown", e => { if (e.key === "Enter") $("#stSave").click(); });
-$("#stOut").addEventListener("click", signOut);
-$("#stRemember").addEventListener("change", e => { prefs.remember = e.target.checked; savePrefs(); });
+$("#stOut").addEventListener("click", () => lockNow());
+$("#stLockNow").addEventListener("click", () => lockNow());
+$("#stLock").addEventListener("change", e => { prefs.lockMin = +e.target.value; savePrefs(); toast(+e.target.value ? `Tommo locks after ${e.target.selectedOptions[0].text.replace("After ", "").replace(" idle", "")} without use` : "Tommo locks only when the app is closed"); });
+function passDialog(title, fields, okText, onOk){
+  openDlg(title, fields.map(([id, label]) => `<label class="dlab">${label}<input id="${id}" type="password" class="sel-in" style="width:100%;margin-top:4px" autocomplete="off"></label>`).join("") + `<div class="lerr" id="pdErr"></div>`,
+    `<button class="btn ghost" data-close>Cancel</button><button class="btn accent" data-pd>${okText}</button>`);
+  setTimeout(() => $("#" + fields[0][0]).focus(), 60);
+  dlgHandler = async e => {
+    if (e.type !== "click" || !e.target.closest("[data-pd]")) return;
+    const v = Object.fromEntries(fields.map(([id]) => [id, $("#" + id).value]));
+    const err = m => { $("#pdErr").textContent = m; };
+    const b = e.target.closest("[data-pd]"); b.disabled = true;
+    try { await onOk(v, err); } finally { b.disabled = false; }
+  };
+}
+$("#stChPass").addEventListener("click", () => {
+  if (Vault.plain) { toast("This browser can't encrypt, so there's no passcode", true); return; }
+  passDialog("Change passcode", [["pdOld", "Current passcode"], ["pdNew", `New passcode (at least ${MINPASS} characters)`], ["pdNew2", "Type it again"]], "Change", async (v, err) => {
+    if (v.pdNew.length < MINPASS) return err(`At least ${MINPASS} characters.`);
+    if (v.pdNew !== v.pdNew2) return err("The new passcodes don't match.");
+    if (!(await Vault.changePass(v.pdOld, v.pdNew))) return err("The current passcode is wrong.");
+    closeDlg(); logSession("Changed passcode"); savePrefs(); toast("Passcode changed. Your recovery code still works");
+  });
+});
+$("#stNewCode").addEventListener("click", () => {
+  if (Vault.plain) { toast("This browser can't encrypt, so there's no recovery code", true); return; }
+  passDialog("New recovery code", [["pdOld", "Enter your passcode"]], "Make a new code", async (v, err) => {
+    const code = await Vault.newRecovery(v.pdOld);
+    if (!code) return err("Wrong passcode.");
+    logSession("New recovery code"); savePrefs();
+    openDlg("Your new recovery code", `<p>The old code no longer works. Save this one somewhere safe.</p><div class="rcode">${escH(code)}</div>`,
+      `<button class="btn ghost" data-cc>Copy</button><button class="btn accent" data-close>Done</button>`);
+    dlgHandler = e => { if (e.type === "click" && e.target.closest("[data-cc]") && navigator.clipboard) navigator.clipboard.writeText(code).then(() => toast("Copied")); };
+  });
+});
+$("#stReset").addEventListener("click", () => { if (V.editing) commitEdit(); renderLock("reset"); lockResolve = null; });
 $("#stPalette").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; prefs.palette = b.dataset.p; savePrefs(); applyTheme(); renderSettings(); if (WB) renderBody(); });
 $("#stLayout").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.layout = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
 $("#stFx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.fxbar = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
@@ -3238,7 +3615,8 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
   if (prefs.scan) { Object.assign(SCAN, prefs.scan); delete SCAN.scanMode; }
   if (prefs.zoom) { ZOOM = prefs.zoom; setMetrics(); }
   applyTheme(); applyLayout(); updateUserUI();
-  if (!prefs.current || prefs.remember === false) showLogin();
+  if (!Store.available || !Vault.supported()) { Vault.usePlain(); await lockScreen("nameonly"); }
+  else await lockScreen((await Vault.getLock()) ? "unlock" : "setup");
   if (!Store.available) { const b = $("#storeBanner"); b.classList.remove("hidden"); b.textContent = "This browser isn't letting the app save on this device. Export before closing, or open the file in Edge or Chrome."; }
   setSave("idle");
   try {
