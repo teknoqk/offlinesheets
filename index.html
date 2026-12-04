@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2229">
+<meta name="theme-color" content="#0c3553">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -487,6 +487,8 @@
   .lcard label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13.5px}
   .lcard .chkrow{flex-direction:row}
   .rcode{font:700 22px/1.3 ui-monospace,Consolas,"SF Mono",monospace;letter-spacing:.06em;text-align:center;padding:14px 10px;border-radius:10px;background:var(--soft);border:1.5px dashed var(--line);color:var(--ink);user-select:all;-webkit-user-select:all}
+  .rcbtns{gap:10px;margin:12px 0 16px;flex-wrap:wrap}
+  .rcbtns .btn{flex:1;min-height:44px;justify-content:center}
   .lalt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
   .linkbtn.danger{color:var(--bad)}
   .lwarn{color:var(--bad)!important;font-weight:600}
@@ -528,8 +530,19 @@
   .dheat{margin-bottom:12px}
   .dhh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
   .dhh .dchips{margin:0}
-  .dtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px;margin:8px 0 4px}
-  .dtile{aspect-ratio:1;border:0;padding:0;border-radius:3px;cursor:pointer;background:color-mix(in srgb,var(--act) var(--p),var(--soft));transition:transform .12s}
+  .dfams{--tsz:13px;display:flex;flex-direction:column;gap:12px;margin:12px 0 10px}
+  .dfam{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .dfh{width:190px;flex:none;display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:baseline;font-size:13px}
+  .dfh b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dfh span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .dfbar{grid-column:1/-1;height:4px;border-radius:99px;background:var(--soft);overflow:hidden}
+  .dfbar i{display:block;height:100%;background:var(--act);border-radius:99px}
+  .dfg{display:grid;gap:3px;grid-auto-rows:var(--tsz);align-items:center}
+  .dfs{grid-column:1;font-size:10px;font-weight:700;color:var(--muted);line-height:1}
+  .dfw{display:flex;flex-wrap:wrap;gap:3px;flex:1;min-width:200px}
+  .dfw .dtile{width:var(--tsz);height:var(--tsz)}
+  .dtile{border:0;padding:0;border-radius:3px;cursor:pointer;background:color-mix(in srgb,var(--act) var(--p),var(--soft));transition:transform .12s;width:var(--tsz);height:var(--tsz)}
+  .dtile.zero{background:color-mix(in srgb,var(--soft) 65%,transparent)}
   .dtile:hover,.dtile:focus-visible{transform:scale(1.5);outline:2px solid var(--ink);outline-offset:1px;z-index:1;position:relative}
   .dtile.done{background:var(--ok);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 45%,transparent)}
   .dlegend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
@@ -545,16 +558,14 @@
   .dcard{transition:transform .15s,box-shadow .15s}
   @media (hover:hover){ .dstepc:hover,.dhero2:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)} }
   @media (max-width:1000px){ .dtop2{grid-template-columns:1fr 1fr} .dtop2 .dhero2{grid-column:1/-1} .dbot2{grid-template-columns:1fr} }
-  @media (max-width:600px){ .dhero2{flex-direction:column;align-items:flex-start} .dtop2{grid-template-columns:1fr} .dsteps2{grid-template-columns:1fr 1fr} .dsp{font-size:26px} .dtiles{grid-template-columns:repeat(auto-fill,minmax(13px,1fr))} }
+  @media (max-width:600px){ .dhero2{flex-direction:column;align-items:flex-start} .dtop2{grid-template-columns:1fr} .dsteps2{grid-template-columns:1fr 1fr} .dsp{font-size:26px} .dfams{--tsz:10px} .dfh{width:100%} .dfg{gap:2px} }
   @media print{ .dtile:hover{transform:none} .dtile,.dmiles span,.dico,.dstepc::before,.dsb i{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
   /* ---- v6.2: Tommo wordmark (googly eyes) ---- */
   .brand svg.wm{height:25px;width:auto;display:block;overflow:visible;margin-top:-3px}
   .lcard .brand svg.wm{height:34px}
-  .wm .wme{transform-box:fill-box;transform-origin:center;animation:wmblink 7s infinite}
-  .wm .wme:last-of-type{animation-delay:.04s}
+  .wm .wme,.wm .wmp{transform-box:fill-box;transform-origin:center}
   .wm .wmp{transition:transform .35s cubic-bezier(.3,.7,.3,1)}
-  @keyframes wmblink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
-  @media (prefers-reduced-motion:reduce){ .wm .wme{animation:none} .wm .wmp{transition:none} }
+  @media (prefers-reduced-motion:reduce){ .wm .wmp{transition:none} }
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
@@ -612,7 +623,7 @@
       </div>
       <div class="empty hidden" id="emptyState" style="position:absolute;inset:0;overflow:auto">
         <h2>Open a spreadsheet to get started</h2>
-        <p>Any .xlsx workbook or Smartsheet export, every sheet included. Open it while you have a connection. After that, everything works offline.</p>
+        <p>Any .xlsx workbook, Smartsheet export or Google Sheets download, every sheet included. Open it while you have a connection. After that, everything works offline.</p>
         <div class="row" style="justify-content:center;margin-top:14px">
           <button class="btn accent" data-action="open">Open a file</button>
           <button class="btn ghost" data-action="demo">Try the sample workbook</button>
@@ -709,7 +720,7 @@
     <div class="pagescroll">
       <div class="panel">
         <h2>Open</h2>
-        <p>Any .xlsx workbook or Smartsheet export (File → Export → .xlsx). Every sheet appears as a tab along the bottom. CSV works too.</p>
+        <p>Any .xlsx workbook, a Smartsheet export (File → Export → .xlsx) or a Google Sheets download (File → Download → .xlsx, .ods, .csv or .tsv). Every sheet appears as a tab along the bottom. Use .xlsx or .ods to bring every tab; .csv and .tsv carry only the tab you had open.</p>
         <div class="row">
           <button class="btn accent" data-action="open">Open a file</button>
           <button class="btn ghost" data-action="demo">Open the sample workbook</button>
@@ -785,6 +796,7 @@
         <h2>Appearance</h2>
         <div class="setrow"><span class="setl">Mode</span><span class="seg" id="stTheme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="auto">Match device</button></span></div>
         <div class="setrow"><span class="setl">Color</span><div class="swatches" id="stPalette"></div></div>
+        <div class="setrow"><span class="setl">Logo eyes</span><span class="seg" id="stEyes"><button data-v="lively">Lively</button><button data-v="blink">Blink only</button><button data-v="off">Off</button></span></div>
         <div class="setrow"><span class="setl">Layout</span><span class="seg" id="stLayout"><button data-v="auto">Auto</button><button data-v="compact">Compact</button><button data-v="comfortable">Roomy</button></span></div>
         <p class="seth">Auto uses the compact layout on phones and tablets: menus on one line, smaller rows, icon buttons on phones.</p>
         <div class="setrow"><span class="setl">Formula bar</span><span class="seg" id="stFx"><button data-v="show">Show</button><button data-v="hide">Hide</button></span></div>
@@ -822,13 +834,13 @@
   </form>
 </div>
 
-<input type="file" id="fileIn" accept=".xlsx,.xlsm,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,text/csv" multiple class="hidden">
+<input type="file" id="fileIn" accept=".xlsx,.xlsm,.ods,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.oasis.opendocument.spreadsheet,text/csv,text/tab-separated-values" multiple class="hidden">
 
 <dialog id="dlg"><div class="dlg"><h3><span id="dlgTitle"></span><button class="x" data-close aria-label="Close">×</button></h3><div class="body" id="dlgBody"></div><div class="foot" id="dlgFoot"></div></div></dialog>
 
 <script>
 "use strict";
-try { const t = localStorage.getItem("at-theme"); document.documentElement.dataset.theme = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; document.documentElement.dataset.palette = localStorage.getItem("at-palette") || "classic"; const L = localStorage.getItem("at-layout") || "auto"; if (L === "compact" || (L === "auto" && matchMedia("(pointer: coarse)").matches)) document.body.classList.add("compact"); } catch (e) {}
+try { const t = localStorage.getItem("at-theme"); document.documentElement.dataset.theme = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; if (!localStorage.getItem("tommo-pal63")) { if ((localStorage.getItem("at-palette") || "classic") === "classic") localStorage.setItem("at-palette", "ocean"); localStorage.setItem("tommo-pal63", "1"); } document.documentElement.dataset.palette = localStorage.getItem("at-palette") || "ocean"; const L = localStorage.getItem("at-layout") || "auto"; if (L === "compact" || (L === "auto" && matchMedia("(pointer: coarse)").matches)) document.body.classList.add("compact"); } catch (e) {}
 /* =====================================================================
    XLSX reader / writer — all sheets, styles, widths, formulas, merges.
    No libraries; works offline.
@@ -1128,7 +1140,91 @@ const XL = (() => {
     const te = new TextEncoder();
     return zip(files.map(([name, s]) => ({ name, data: te.encode(s) })));
   }
-  return { read, write, colName, colIndex, parseRef, shiftFormula };
+  /* ---------------- OpenDocument (.ods), e.g. Google Sheets → Download → .ods ---------------- */
+  const ODS_T = "urn:oasis:names:tc:opendocument:xmlns:table:1.0", ODS_O = "urn:oasis:names:tc:opendocument:xmlns:office:1.0";
+  const odsDate = s => { const m = /^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d):(\d\d(?:\.\d+)?))?/.exec(s); if (!m) return null;
+    const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0)); return Math.round((t / 864e5 + 25569) * 1e6) / 1e6; };
+  const odsFormula = f => f.replace(/^of:/, "").replace(/\[\.?\$?([A-Z]+\$?\d+)(?::\.?\$?([A-Z]+\$?\d+))?\]/g, (_, a, b) => b ? a + ":" + b : a).replace(/^=/, "");
+  async function readOds(buf){
+    const get = await unzip(buf);
+    const txt = await get("content.xml");
+    if (!txt) throw new Error("That doesn't look like a spreadsheet file.");
+    const doc = parseXml(txt), sheets = [];
+    const at = (el, ns, n) => el.getAttributeNS(ns, n);
+    for (const tb of kids(doc, "table")) {
+      if (tb.namespaceURI !== ODS_T) continue;
+      const raw = [], f = {}, hidden = {}, colW = {}, merges = [];
+      let ci0 = 0;
+      for (const col of kids(tb, "table-column")) {
+        const rep = Math.min(+(at(col, ODS_T, "number-columns-repeated") || 1), 500);
+        if (at(col, ODS_T, "visibility") === "collapse") for (let i = 0; i < rep; i++) hidden[ci0 + i] = 1;
+        ci0 += rep; if (ci0 > 2000) break;
+      }
+      let ri = 0;
+      for (const row of kids(tb, "table-row")) {
+        const rrep = +(at(row, ODS_T, "number-rows-repeated") || 1);
+        const out = []; let ci = 0, any = false;
+        for (const c of Array.from(row.children)) {
+          if (c.localName !== "table-cell" && c.localName !== "covered-table-cell") continue;
+          const crep = +(at(c, ODS_T, "number-columns-repeated") || 1);
+          const type = at(c, ODS_O, "value-type");
+          let val = null;
+          if (type === "float" || type === "percentage" || type === "currency") val = +at(c, ODS_O, "value");
+          else if (type === "boolean") val = at(c, ODS_O, "boolean-value") === "true";
+          else if (type === "date") { const d = odsDate(at(c, ODS_O, "date-value") || ""); val = d === null ? null : { d }; }
+          else if (type === "time") val = at(c, ODS_O, "time-value");
+          else if (type) val = kids(c, "p").map(p => p.textContent).join("\n");
+          if (val === "") val = null;
+          const fm = at(c, ODS_T, "formula");
+          const ms = +(at(c, ODS_T, "number-columns-spanned") || 1), mr = +(at(c, ODS_T, "number-rows-spanned") || 1);
+          if (ms > 1 || mr > 1) merges.push(colName(ci) + (ri + 1) + ":" + colName(ci + ms - 1) + (ri + mr));
+          if (val !== null || fm) {
+            for (let k = 0; k < Math.min(crep, 200); k++) { if (val !== null) out[ci + k] = val; if (fm) f[ri + "," + (ci + k)] = odsFormula(fm); }
+            any = true;
+          }
+          ci += crep; if (ci > 16384) break;
+        }
+        if (any) { for (let k = 0; k < Math.min(rrep, 1000); k++) raw[ri + k] = k ? out.slice() : out; }
+        ri += rrep; if (ri > 1048576) break;
+      }
+      while (raw.length && !raw[raw.length - 1]) raw.pop();
+      for (let i = 0; i < raw.length; i++) if (!raw[i]) raw[i] = [];
+      sheets.push({ name: at(tb, ODS_T, "name") || "Sheet" + (sheets.length + 1), raw, sty: [], f, colW, hidden, merges });
+    }
+    if (!sheets.length) throw new Error("No sheets found in that file.");
+    return { sheets, styles: [{}] };
+  }
+
+  /* ---------------- CSV / TSV (Google Sheets → Download → .csv / .tsv) ---------------- */
+  function parseDelimited(text, delim){
+    text = text.replace(/^﻿/, "");
+    if (!delim) { const line = text.slice(0, 5000).split(/\r?\n/)[0] || ""; const cnt = ch => line.split(ch).length; delim = cnt("\t") > cnt(",") && cnt("\t") > cnt(";") ? "\t" : cnt(";") > cnt(",") ? ";" : ","; }
+    const rows = []; let row = [], cell = "", q = false, quoted = false;
+    const push = () => { row.push(quoted ? cell : typed(cell)); cell = ""; quoted = false; };
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"' && cell === "") { q = true; quoted = true; }
+      else if (ch === delim) push();
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; push(); rows.push(row); row = []; }
+      else cell += ch;
+    }
+    if (cell !== "" || row.length) { push(); rows.push(row); }
+    return rows.map(r => { const o = []; r.forEach((v, i) => { if (v !== null && v !== "") o[i] = v; }); return o; });
+  }
+  // plain values: TRUE/FALSE become checkboxes; plain numbers become numbers (but not IDs with leading zeros)
+  function typed(s){
+    if (s === "") return null;
+    if (/^(TRUE|FALSE)$/i.test(s)) return /^true$/i.test(s);
+    if (/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(s)) return +s;
+    return s;
+  }
+  function readDelimited(text, name, delim){
+    const raw = parseDelimited(text, delim);
+    return { styles: [{}], sheets: [{ name: name.replace(/\.(csv|tsv|txt)$/i, "").slice(0, 31) || "Sheet1", raw, sty: [], f: {}, colW: {}, hidden: {}, merges: [] }] };
+  }
+
+  return { read, readOds, readDelimited, write, colName, colIndex, parseRef, shiftFormula };
 })();
 
 /* CSV reader (fallback if someone exports CSV) */
@@ -1184,7 +1280,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "6.2";
+const APP_VERSION = "6.3";
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
 let WK = [];            // per sheet: { edits: {er: {c: v}}, meta: {er: {c: {u,t}}}, added }
@@ -1196,7 +1292,7 @@ let log = [], lastExport = null, lastShare = null;
 let colTypes = [], searchIdx = [];
 let undoStack = [], redoStack = [];
 const STASH = [];       // per-sheet view state while another sheet is active
-let prefs = { current: "", last: "", remember: true, theme: "light", palette: "classic", layout: "auto", fxbar: "show", focus: false, users: {}, sessions: [], scan: null };
+let prefs = { current: "", last: "", remember: true, theme: "light", palette: "ocean", eyes: "lively", layout: "auto", fxbar: "show", focus: false, users: {}, sessions: [], scan: null };
 const SCAN = { dir: "down", end: "stop", skipFilled: false, beep: true };
 let ZOOM = 1;           // grid zoom (Ctrl + wheel, Ctrl +/-, pinch)
 const USER = () => prefs.current || "Unknown";
@@ -2578,6 +2674,35 @@ function computeDash(){
   return { cols, filled, total, complete, skipped, skipC, areas: [...areas.values()], days, people: [...people.entries()].sort((x, y) => y[1] - x[1]), week, recent: recent.slice(0, 8) };
 }
 const pctN = (a, b) => b ? a / b * 100 : 0;
+/* Group Space names into families. Names like "PDC Module-01A" form a grid (number across, letter down);
+   other families become a row of squares; families with fewer than 3 Spaces share one "Other" row. */
+function spaceGroups(areas){
+  const nat = (x, y) => x.name.localeCompare(y.name, undefined, { numeric: true });
+  const famOf = n => { const s = n.replace(/\s*\([^)]*\)/g, "").trim(); const m = /^(.*?)[\s\-_#]*\d/.exec(s); return (m && m[1].trim()) || s; };
+  const fams = new Map();
+  for (const a of areas) { const f = famOf(a.name); if (!fams.has(f)) fams.set(f, []); fams.get(f).push(a); }
+  const out = [], other = [];
+  for (const [name, items] of fams) {
+    if (items.length < 3) { other.push(...items); continue; }
+    items.sort(nat);
+    const g = { name, items: items.map(x => ({ ...x, gc: 0, gr: 0 })), rows: 0, cells: 0 };
+    for (const x of items) { g.rows += x.rows; g.cells += x.cells; }
+    // grid when every name ends in <number><optional single letter>, with a few letters and a sensible width
+    const parts = items.map(x => /(\d+)\s*([A-Za-z])?$/.exec(x.name.replace(/\s*\([^)]*\)/g, "").trim()));
+    if (parts.every(Boolean)) {
+      const nums = [...new Set(parts.map(p => +p[1]))].sort((x, y) => x - y), sides = [...new Set(parts.map(p => (p[2] || "").toUpperCase()))].sort();
+      const keys = new Set(parts.map(p => +p[1] + "|" + (p[2] || "").toUpperCase()));
+      if (sides.length <= 6 && nums.length <= 60 && keys.size === items.length && sides.length > 1) {
+        g.grid = true; g.cols = nums.length; g.sides = sides.map(s => s || "·");
+        g.items.forEach((x, i) => { x.gc = nums.indexOf(+parts[i][1]) + 2; x.gr = sides.indexOf((parts[i][2] || "").toUpperCase()) + 1; });
+      }
+    }
+    out.push(g);
+  }
+  out.sort((x, y) => (y.grid ? 1 : 0) - (x.grid ? 1 : 0) || y.items.length - x.items.length || x.name.localeCompare(y.name));
+  if (other.length) { other.sort(nat); const g = { name: out.length ? "Other spaces" : "All", items: other, rows: 0, cells: 0 }; for (const x of other) { g.rows += x.rows; g.cells += x.cells; } out.push(g); }
+  return out;
+}
 const fmtPct = p => (p > 0 && p < 1 ? p.toFixed(1) : Math.round(p)) + "%";
 function hbar(p, tip){ return `<div class="dbar" data-tip="${escH(tip)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
 const STEP_ICONS = {
@@ -2624,10 +2749,14 @@ function renderDash(){
   const paceTxt = !left ? "Every step is filled. Done!" : daysLeft === null ? "No steps filled this week yet" : daysLeft <= 1 ? "About a day of work left at this week's pace" : daysLeft < 14 ? `About ${daysLeft} days left at this week's pace` : daysLeft < 120 ? `About ${Math.round(daysLeft / 7)} weeks left at this week's pace` : `About ${Math.round(daysLeft / 30)} months left at this week's pace`;
   const next = [5, 10, 25, 50, 75, 90, 100].find(m => m > pDone);
   const nextNeed = next ? Math.ceil(next / 100 * D.total) - D.complete : 0;
-  // area tiles, natural order so neighbours sit together
-  const tiles = D.areas.slice().sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
-  const tileHtml = tiles.map(x => { const p = pctN(x.cells, x.rows * nT), done = x.done === x.rows;
-    return `<button class="dtile ${done ? "done" : ""}" style="--p:${Math.round(p)}%" data-area="${escH(x.name)}" data-tip="${escH(x.name)}: ${fmtPct(p)} filled · ${x.done} of ${x.rows} asset${x.rows === 1 ? "" : "s"} complete${done ? " ✓" : " · tap to work it"}" aria-label="${escH(x.name)} ${fmtPct(p)}"></button>`; }).join("");
+  // area map: group Spaces into families ("PDC Module-01A" → PDC Module, module 01, side A)
+  const groups = spaceGroups(D.areas);
+  const tile = x => { const p = pctN(x.cells, x.rows * nT), done = x.done === x.rows;
+    return `<button class="dtile ${done ? "done" : p ? "" : "zero"}" style="--p:${p ? Math.round(22 + p * .78) : 0}%${x.gc ? `;grid-column:${x.gc};grid-row:${x.gr}` : ""}" data-area="${escH(x.name)}" data-tip="${escH(x.name)}: ${fmtPct(p)} filled · ${x.done} of ${x.rows} asset${x.rows === 1 ? "" : "s"} complete${done ? " ✓" : " · tap to work it"}" aria-label="${escH(x.name)} ${fmtPct(p)}"></button>`; };
+  const tileHtml = groups.map(g => { const gp = pctN(g.cells, g.rows * nT);
+    const head = `<div class="dfh"><b>${escH(g.name)}</b><span>${g.items.length} · ${fmtPct(gp)}</span><i class="dfbar"><i style="width:${Math.min(100, gp)}%"></i></i></div>`;
+    if (g.grid) return `<div class="dfam">${head}<div class="dfg" style="grid-template-columns:14px repeat(${g.cols},var(--tsz))">${g.sides.map((s, i) => `<span class="dfs" style="grid-row:${i + 1}">${escH(s)}</span>`).join("")}${g.items.map(tile).join("")}</div></div>`;
+    return `<div class="dfam">${head}<div class="dfw">${g.items.map(tile).join("")}</div></div>`; }).join("");
   el.innerHTML = `
     <div class="dhead">
       <div><h1 class="dtitle">${escH(title)}</h1>
@@ -2669,8 +2798,8 @@ function renderDash(){
     ${cfg.group >= 0 ? `<div class="dcard dheat">
       <div class="dhh"><h3>Every ${escH(HEAD[cfg.group])} at a glance <small>${D.areas.length.toLocaleString()} total</small></h3>
         <div class="dchips"><span><b>${areasDone.toLocaleString()}</b> complete</span><span><b>${inProg.toLocaleString()}</b> in progress</span><span><b>${notStarted.toLocaleString()}</b> not started</span></div></div>
-      <div class="dtiles">${tileHtml}</div>
-      <div class="dlegend"><span>0%</span><i></i><span>100% filled</span><span class="dlg-done"><em></em> complete</span><span class="dnote" style="margin-left:auto">Tap a square to work that ${escH(HEAD[cfg.group])}</span></div>
+      <div class="dfams">${tileHtml}</div>
+      <div class="dlegend"><span>0%</span><i></i><span>100% filled</span><span class="dlg-done"><em></em> complete</span><span class="dnote" style="margin-left:auto">${groups.some(g => g.grid) ? "Numbered modules run left to right, sides stack top to bottom. " : ""}Tap a square to work that ${escH(HEAD[cfg.group])}</span></div>
     </div>` : ""}
 
     <div class="dgrid dbot2">
@@ -2847,7 +2976,8 @@ async function openFile(file){
   try {
     toast("Reading " + file.name + "…");
     let book;
-    if (/\.csv$/i.test(file.name)) { const rows = parseCSV(await file.text()); book = { styles: [{}], sheets: [{ name: file.name.replace(/\.csv$/i, "").slice(0, 31), raw: rows, sty: [], f: {}, colW: {}, hidden: {}, merges: [] }] }; }
+    if (/\.(csv|tsv|txt)$/i.test(file.name)) book = XL.readDelimited(await file.text(), file.name, /\.tsv$/i.test(file.name) ? "\t" : null);
+    else if (/\.ods$/i.test(file.name)) book = await XL.readOds(await file.arrayBuffer());
     else book = await XL.read(await file.arrayBuffer());
     if (book.sheets.some(s => s.name === CHANGE_SHEET)) { prepareMerge(book.sheets.find(s => s.name === CHANGE_SHEET), file.name); return; }
     if (WB && hasUnexported() && !confirm(`"${WB.fileName}" has ${unsavedCount()} change(s) that haven't been exported or shared yet.\n\nOpening another file closes it and throws those changes away. Cancel, then use Close workbook to save them first.\n\nOpen anyway?`)) return;
@@ -3248,7 +3378,7 @@ function renderLock(mode){
   else if (mode === "code") body.innerHTML = `<h2>Save your recovery code</h2>
       <p>If you ever forget your passcode, this code is the only way back in without losing your unshared changes. Write it down or save it in your phone's password manager. It won't be shown again.</p>
       <div class="rcode" id="rcode">${escH(pendingCode)}</div>
-      <div class="row" style="gap:8px"><button class="btn sm ghost" type="button" id="rcCopy">Copy</button>${navigator.share ? `<button class="btn sm ghost" type="button" id="rcShare">Share / save…</button>` : ""}</div>
+      <div class="row rcbtns"><button class="btn sm ghost" type="button" id="rcCopy">Copy</button>${navigator.share ? `<button class="btn sm ghost" type="button" id="rcShare">Share / save…</button>` : ""}</div>
       <label class="chkrow"><input type="checkbox" id="rcOk"> I've saved it somewhere safe</label>${err}
       <button class="btn accent" type="submit">Continue</button>`;
   else if (mode === "unlock") body.innerHTML = `<h2>Unlock Tommo</h2>
@@ -3349,24 +3479,73 @@ function checkIdle(){
 setInterval(checkIdle, 20000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkIdle(); });
 
-/* the wordmark's eyes glance toward where you're working */
-(() => {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let raf = 0, tx = 0, ty = 0;
+/* the wordmark's eyes: glance toward where you're working, blink, and now and then pull a face.
+   prefs.eyes: "lively" (blinks + idle moves), "blink" (blinks only), "off" (still). Reduced motion = still. */
+const Eyes = (() => {
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  let raf = 0, tx = 0, ty = 0, busy = false, quietUntil = 0, tBlink = 0, tMove = 0;
+  const mode = () => RM.matches ? "off" : (prefs.eyes || "lively");
+  const marks = () => [...document.querySelectorAll("svg.wm")].filter(s => s.getBoundingClientRect().width);
   const look = (x, y) => { tx = x; ty = y; if (!raf) raf = requestAnimationFrame(apply); };
   function apply(){
-    raf = 0;
-    document.querySelectorAll("svg.wm").forEach(svg => {
-      const r = svg.getBoundingClientRect(); if (!r.width) return;
+    raf = 0; if (busy || mode() === "off") return;
+    for (const svg of marks()) {
+      const r = svg.getBoundingClientRect();
       svg.querySelectorAll(".wme").forEach(g => {
         const c = g.querySelector("circle"), cx = r.left + r.width * ((+c.getAttribute("cx") + 20) / 3766), cy = r.top + r.height / 2;
         const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
         g.querySelector(".wmp").style.transform = `translate(${(dx / d * 38 * k).toFixed(1)}px, ${(dy / d * 26 * k).toFixed(1)}px)`;
       });
-    });
+    }
   }
+  // helpers: animate both eyes (lids) or both pupils with the Web Animations API
+  const lids = (frames, ms, which) => marks().flatMap(s => [...s.querySelectorAll(".wme")].filter((_, i) => which === undefined || i === which).map(g => g.animate(frames, { duration: ms, easing: "ease-in-out" })));
+  const pupils = (frames, ms, per) => marks().flatMap(s => [...s.querySelectorAll(".wmp")].map((p, i) => p.animate(per ? per(i) : frames, { duration: ms, easing: "ease-in-out" })));
+  const done = anims => Promise.all(anims.map(x => x.finished.catch(() => {})));
+  const S = v => ({ transform: `scaleY(${v})` }), T = (x, y, s = 1) => ({ transform: `translate(${x}px,${y}px) scale(${s})` });
+  const MOVES = {
+    blink: () => lids([S(1), S(.08), S(1)], 170),
+    double: async () => { await done(lids([S(1), S(.08), S(1)], 150)); await new Promise(r => setTimeout(r, 90)); return lids([S(1), S(.08), S(1)], 150); },
+    wink: () => lids([S(1), { transform: "scaleY(.08)", offset: .25 }, { transform: "scaleY(.08)", offset: .7 }, S(1)], 620, Math.random() < .5 ? 0 : 1),
+    squint: () => lids([S(1), { transform: "scaleY(.5)", offset: .2 }, { transform: "scaleY(.5)", offset: .85 }, S(1)], 1200),
+    squintLook: () => [...lids([S(1), { transform: "scaleY(.5)", offset: .15 }, { transform: "scaleY(.5)", offset: .88 }, S(1)], 1900),
+      ...pupils([T(0, 0), { ...T(-46, 6), offset: .3 }, { ...T(-46, 6), offset: .42 }, { ...T(46, 6), offset: .65 }, { ...T(46, 6), offset: .78 }, T(0, 0)], 1900)],
+    lookUp: () => pupils([T(0, 0), { ...T(6, -40), offset: .3 }, { ...T(6, -40), offset: .75 }, T(0, 0)], 1400),
+    roll: () => pupils([T(-40, 0), T(-28, -32), T(0, -42), T(28, -32), T(40, 0), T(0, 0)], 950),
+    surprise: () => [...lids([{ transform: "scale(1)" }, { transform: "scale(1.14)", offset: .2 }, { transform: "scale(1.14)", offset: .75 }, { transform: "scale(1)" }], 900),
+      ...pupils([T(0, 0), { ...T(0, -6, .7), offset: .2 }, { ...T(0, -6, .7), offset: .75 }, T(0, 0)], 900)],
+    crossEyed: () => pupils(null, 900, i => [T(0, 0), { ...T(i ? -42 : 42, 8), offset: .25 }, { ...T(i ? -42 : 42, 8), offset: .7 }, T(0, 0)]),
+    sleepy: () => lids([S(1), { transform: "scaleY(.3)", offset: .45 }, { transform: "scaleY(.3)", offset: .75 }, { transform: "scaleY(.08)", offset: .85 }, S(1)], 1700),
+    sideEye: () => [...pupils([T(0, 0), { ...T(-48, 12), offset: .2 }, { ...T(-48, 12), offset: .8 }, T(0, 0)], 1500),
+      ...lids([S(1), { transform: "scaleY(.72)", offset: .2 }, { transform: "scaleY(.72)", offset: .8 }, S(1)], 1500)]
+  };
+  // the bigger moves, with how often each comes up (blinks are separate)
+  const POOL = [["wink", 3], ["squint", 2], ["squintLook", 3], ["double", 3], ["lookUp", 2], ["roll", 1], ["surprise", 1], ["sleepy", 1], ["sideEye", 2], ["crossEyed", .5]];
+  const pick = () => { let r = Math.random() * POOL.reduce((s, x) => s + x[1], 0); for (const [n, w] of POOL) if ((r -= w) <= 0) return n; return "wink"; };
+  async function play(name){
+    if (busy || !marks().length) return;
+    busy = true;
+    try { await done([].concat(await MOVES[name]())); } catch (e) {}
+    busy = false; apply();
+  }
+  const quiet = () => document.hidden || Date.now() < quietUntil;
+  function loop(){
+    const now = Date.now(), m = mode();
+    if (m !== "off" && !busy && !quiet()) {
+      if (m === "lively" && now >= tMove) { tMove = now + 20000 + Math.random() * 20000; play(pick()); }
+      else if (now >= tBlink) { tBlink = now + 4500 + Math.random() * 5000; play(Math.random() < .12 ? "double" : "blink"); }
+    }
+  }
+  tBlink = Date.now() + 3000; tMove = Date.now() + 15000 + Math.random() * 15000;
+  setInterval(loop, 400);
+  // hold still while someone is typing or scrolling
+  const hush = () => { quietUntil = Date.now() + 3500; };
+  ["keydown", "wheel", "touchmove", "input"].forEach(ev => addEventListener(ev, hush, { passive: true, capture: true }));
+  addEventListener("scroll", hush, { passive: true, capture: true });
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") look(e.clientX, e.clientY); }, { passive: true });
   addEventListener("pointerdown", e => look(e.clientX, e.clientY), { passive: true });
+  const reset = () => document.querySelectorAll("svg.wm .wmp").forEach(p => p.style.transform = "");
+  return { play, reset, moves: Object.keys(MOVES), mode };
 })();
 
 /* sample workbook (made up) */
@@ -3471,8 +3650,8 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { if 
 matchMedia("(pointer: coarse)").addEventListener("change", ev => { TOUCH = ev.matches; applyLayout(); setMetrics(); $("#bRange").classList.toggle("hidden", !TOUCH); if (WB) renderGrid(); });
 
 /* ---- sign-in, settings, theme ---- */
-const savePrefs = () => { Store.set("prefs", prefs).catch(() => {}); try { localStorage.setItem("at-theme", prefs.theme); localStorage.setItem("at-palette", prefs.palette || "classic"); localStorage.setItem("at-layout", prefs.layout || "auto"); } catch (e) {} };
-const PALETTES = [["classic", "Classic", "#1b2229", "#f2b705"], ["ocean", "Ocean", "#0c3553", "#4cc3ff"], ["forest", "Forest", "#173d2b", "#8fd694"], ["plum", "Plum", "#35203f", "#e3a6ff"], ["sunset", "Sunset", "#4a1d12", "#ff9f43"], ["graphite", "Graphite", "#262626", "#d4d4d4"]];
+const savePrefs = () => { Store.set("prefs", prefs).catch(() => {}); try { localStorage.setItem("at-theme", prefs.theme); localStorage.setItem("at-palette", prefs.palette || "ocean"); localStorage.setItem("at-layout", prefs.layout || "auto"); } catch (e) {} };
+const PALETTES = [["ocean", "Ocean", "#0c3553", "#4cc3ff"], ["classic", "Hi-Vis", "#1b2229", "#f2b705"], ["forest", "Forest", "#173d2b", "#8fd694"], ["plum", "Plum", "#35203f", "#e3a6ff"], ["sunset", "Sunset", "#4a1d12", "#ff9f43"], ["graphite", "Graphite", "#262626", "#d4d4d4"]];
 /* compact layout on touch screens (or when chosen), focus mode, formula bar */
 function applyLayout(){
   const L = prefs.layout || "auto";
@@ -3500,7 +3679,7 @@ addEventListener("resize", () => { clearTimeout(layoutT); layoutT = setTimeout((
 function applyTheme(){
   const t = prefs.theme === "auto" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : prefs.theme;
   document.documentElement.dataset.theme = t;
-  document.documentElement.dataset.palette = prefs.palette || "classic";
+  document.documentElement.dataset.palette = prefs.palette || "ocean";
   document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--head").trim() || (t === "dark" ? "#0a0d10" : "#1b2229");
   if (WB) renderBody();
 }
@@ -3526,8 +3705,9 @@ function renderSettings(){
   $("#stName").value = prefs.current || "";
   $("#stLock").value = String(prefs.lockMin === undefined ? 15 : prefs.lockMin);
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
-  $("#stPalette").innerHTML = PALETTES.map(([k, n, h, ac]) => `<button class="sw ${k === (prefs.palette || "classic") ? "on" : ""}" data-p="${k}" title="${n}"><i style="background:linear-gradient(135deg,${h} 0 55%,${ac} 55%)"></i><span>${n}</span></button>`).join("");
+  $("#stPalette").innerHTML = PALETTES.map(([k, n, h, ac]) => `<button class="sw ${k === (prefs.palette || "ocean") ? "on" : ""}" data-p="${k}" title="${n}"><i style="background:linear-gradient(135deg,${h} 0 55%,${ac} 55%)"></i><span>${n}</span></button>`).join("");
   document.querySelectorAll("#stLayout button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.layout || "auto")));
+  document.querySelectorAll("#stEyes button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.eyes || "lively")));
   document.querySelectorAll("#stFx button").forEach(b => b.classList.toggle("on", b.dataset.v === (prefs.fxbar || "show")));
   $("#stFocus").textContent = prefs.focus ? "Turn off" : "Turn on";
   $("#stScanSum").innerHTML = `After Enter / each scan: <b>${SCAN.dir === "none" ? "stay" : SCAN.dir}</b> · at end of range: <b>${SCAN.end}</b>${SCAN.skipFilled ? " · <b>skip filled cells</b>" : ""} · beep <b>${SCAN.beep ? "on" : "off"}</b>`;
@@ -3588,6 +3768,7 @@ $("#stNewCode").addEventListener("click", () => {
 });
 $("#stReset").addEventListener("click", () => { if (V.editing) commitEdit(); renderLock("reset"); lockResolve = null; });
 $("#stPalette").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; prefs.palette = b.dataset.p; savePrefs(); applyTheme(); renderSettings(); if (WB) renderBody(); });
+$("#stEyes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.eyes = b.dataset.v; savePrefs(); renderSettings(); if (prefs.eyes === "off") Eyes.reset(); else Eyes.play("wink"); });
 $("#stLayout").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.layout = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
 $("#stFx").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; prefs.fxbar = b.dataset.v; savePrefs(); applyLayout(); renderSettings(); });
 $("#stFocus").addEventListener("click", () => setFocus(!prefs.focus));
@@ -3612,6 +3793,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
   if ("BarcodeDetector" in window && navigator.mediaDevices) $("#bCam").classList.remove("hidden");
   await Store.open();
   try { const p = await Store.get("prefs"); if (p) prefs = Object.assign(prefs, p); } catch (e) {}
+  if (!prefs.pal63) { if (!prefs.palette || prefs.palette === "classic") prefs.palette = "ocean"; prefs.pal63 = true; }
   if (prefs.scan) { Object.assign(SCAN, prefs.scan); delete SCAN.scanMode; }
   if (prefs.zoom) { ZOOM = prefs.zoom; setMetrics(); }
   applyTheme(); applyLayout(); updateUserUI();
