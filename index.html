@@ -7,10 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Offline Test">
+<meta name="apple-mobile-web-app-title" content="Tommo">
+<!-- Security policy: the page may only load its own files and cannot connect to any server. Workbooks never leave the device except as files the user saves or shares. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Offline Test</title>
+<title>Tommo</title>
 <style>
   :root{
     --bg:#f3f4f2; --panel:#fff; --ink:#15191d; --muted:#5d6670; --line:#d9ddd8; --gline:#e2e5e9;
@@ -396,13 +399,92 @@
   #scroller{touch-action:pan-x pan-y}
   .pinb{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 7px;font-size:14px;line-height:1.2;cursor:pointer;filter:grayscale(1);opacity:.45;flex:0 0 auto}
   .pinb.on{filter:none;opacity:1;border-color:var(--act);background:color-mix(in srgb,var(--act) 12%,transparent)}
+  /* ---- v6.1: calmer dark sheet ---- */
+  [data-theme=dark]{--chg:rgba(240,186,60,.16);--chg-edge:#d9a52f;--chkon:#2e9e63;--lockbg:#161b20;--gline:#232a31;--hline:#333c45;--surface:#181d22}
+  [data-theme=dark] .gc.chg{background:var(--chg);box-shadow:inset 3px 0 0 var(--chg-edge)}
+  [data-theme=dark] .gc.chg.lock{background:var(--chg)}
+  [data-theme=dark] .gc.rn.chg{box-shadow:inset 4px 0 0 var(--chg-edge)}
+  [data-theme=dark] .df input.chg{background:var(--chg);box-shadow:inset 3px 0 0 var(--chg-edge)}
+  [data-theme=dark] .chk{border-color:#5c6670;background:transparent}
+  [data-theme=dark] .chk.on{background:var(--chkon);border-color:var(--chkon)}
+  [data-theme=dark] .chk.on::after{border-color:#eafff3}
+  [data-theme=dark] #gbody .gc{color:#d9dee3}
+  [data-theme=dark] .gc.kc{color:#eef1f4}
+  [data-theme=dark] .gc.lock{color:#b3bcc5}
+  /* ---- v6.1: dashboard ---- */
+  .dash{max-width:1280px;margin:0 auto}
+  .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:4px 2px 14px}
+  .dtitle{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+  .dsub{margin:0;color:var(--muted);font-size:13px;max-width:760px}
+  .dbtns{display:flex;gap:8px;flex-wrap:wrap}
+  .dgrid{display:grid;gap:12px;margin-bottom:12px}
+  .dtop{grid-template-columns:2fr repeat(4,1fr)}
+  .dmid{grid-template-columns:1fr 1fr}
+  .dbot{grid-template-columns:1.2fr 1fr 1.2fr;align-items:start}
+  .dchips{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 8px;font-size:12.5px}
+  .dchips span{background:var(--soft);border-radius:99px;padding:3px 10px;color:var(--muted)}
+  .dchips b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .dchips .dtot{background:none;padding-left:2px}
+  @media (max-width:1000px){ .dtop{grid-template-columns:repeat(2,1fr)} .dtop .dhero{grid-column:1/-1} .dmid,.dbot{grid-template-columns:1fr} }
+  .dcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0;display:flex;flex-direction:column;gap:6px}
+  .dcard h3{margin:0 0 6px;font-size:14px;font-weight:700}
+  .dcard h3 small{color:var(--muted);font-weight:500;margin-left:6px}
+  .dlab{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .dbig{font-size:44px;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .dnum{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .dnote{font-size:12.5px;color:var(--muted);margin:0}
+  .dbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1;min-width:40px;cursor:default}
+  .dbar i{display:block;height:100%;background:var(--act);border-radius:4px}
+  .dhero .dbar{height:14px;flex:none;margin:6px 0 2px}
+  .dsteps{display:flex;flex-direction:column;gap:12px}
+  .dstep{display:flex;flex-direction:column;gap:5px}
+  .dstep .dbar{flex:none}
+  .dsl{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+  .dsl b{font-variant-numeric:tabular-nums}
+  .dstep small{color:var(--muted);font-size:12px}
+  .dareas,.dpeople{display:flex;flex-direction:column;gap:7px}
+  .darea,.dper{display:grid;grid-template-columns:minmax(80px,1.1fr) 2fr 44px 64px;align-items:center;gap:8px;font-size:13px}
+  .dper{grid-template-columns:minmax(80px,1fr) 2fr 44px}
+  .dan,.dper span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dap,.dper b{text-align:right;font-variant-numeric:tabular-nums}
+  .dar{color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+  .dcols{display:flex;align-items:flex-end;gap:2px;height:120px;padding-top:6px;border-bottom:1px solid var(--line)}
+  .dcol{flex:1;height:100%;display:flex;align-items:flex-end;cursor:default}
+  .dcol i{display:block;width:100%;background:var(--act);border-radius:4px 4px 0 0}
+  .dcol:hover i{filter:brightness(1.15)}
+  .daxis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .drecent{display:flex;flex-direction:column;gap:8px}
+  .drc{font-size:13px;line-height:1.35;border-bottom:1px solid var(--line);padding-bottom:7px}
+  .drc:last-child{border-bottom:0}
+  .drc span{color:var(--muted)}
+  .drc .drv{color:var(--ink);font-weight:600}
+  .drc small{display:block;color:var(--muted);font-size:11.5px}
+  .dfoot{text-align:center;color:var(--muted);font-size:11.5px;margin:6px 0 18px}
+  .dtip{position:fixed;z-index:200;pointer-events:none;background:var(--head);color:var(--head-ink);font-size:12.5px;padding:6px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+  .dexit{position:fixed;right:calc(14px + var(--safe-r));bottom:calc(14px + var(--safe-b));z-index:60;border:0;border-radius:99px;padding:10px 16px;font-weight:700;background:var(--head);color:var(--head-ink);box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+  body.present header,body.present #storeBanner{display:none!important}
+  body.present .dbtns{display:none}
+  body.present #view-dash .pagescroll{padding-top:calc(18px + env(safe-area-inset-top))}
+  body.present .dtitle{font-size:30px}
+  @media (max-width:600px){ .dbig{font-size:38px} .dnum{font-size:24px} .darea{grid-template-columns:minmax(70px,1fr) 1.3fr 40px} .darea .dar{display:none} }
+  @media print{
+    @page{size:landscape;margin:10mm}
+    header,#storeBanner,.toast,.dbtns,.dexit,.dtip,dialog{display:none!important}
+    .view{display:none!important}
+    #view-dash{display:block!important;position:static!important}
+    #view-dash .pagescroll{overflow:visible!important;height:auto!important;padding:0!important}
+    body,html{background:#fff!important;height:auto!important;overflow:visible!important}
+    .dcard{break-inside:avoid;box-shadow:none;border-color:#ccc}
+    .dbar i,.dcol i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .dbar{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
   kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 11.5px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink)}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <div class="brand">Offline Test <span class="tag">OFFLINE</span></div>
+    <div class="brand">Tommo <span class="tag">OFFLINE</span></div>
     <div class="status">
       <span class="pill file"><span id="filePill" class="fname">No file open</span><button class="pclose hidden" id="closeWb" title="Close workbook" aria-label="Close workbook">×</button></span>
       <button class="pill user" id="userPill" title="Signed-in user. Tap for settings"><span class="dot"></span><span>—</span></button>
@@ -412,11 +494,11 @@
   </div>
   <nav>
     <button data-view="grid" class="active">Sheet</button>
+    <button data-view="dash">Dash<span class="nl">board</span></button>
     <button data-view="missing"><span class="nl">Find </span>Missing</button>
     <button data-view="changes">Changes <span class="badge hidden" id="chgBadge">0</span></button>
     <button data-view="file">File<span class="nl"> &amp; Team</span></button>
     <button data-view="settings">Settings</button>
-    <button data-view="test">Test</button>
   </nav>
 </header>
 <div class="banner hidden" id="storeBanner"></div>
@@ -469,6 +551,14 @@
       <div class="sheettabs" id="sheettabs"></div>
       <div class="gstatus" id="gstatus"></div>
     </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="view hidden" id="view-dash">
+    <div class="pagescroll" id="dashScroll">
+      <div class="dash" id="dash"></div>
+    </div>
+    <button class="dexit hidden" id="dExit">Exit presentation</button>
   </section>
 
   <!-- ================= FIND MISSING ================= -->
@@ -634,20 +724,11 @@
     </div>
   </section>
 
-  <!-- ================= TEST (blank, for trying new things) ================= -->
-  <section class="view hidden" id="view-test">
-    <div class="pagescroll">
-      <div class="panel" id="testPanel">
-        <h2>Test</h2>
-        <p>This page is blank for now.</p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <div class="login hidden" id="login">
   <form class="lcard" id="loginForm" autocomplete="on">
-    <div class="brand">Offline Test <span class="tag">OFFLINE</span></div>
+    <div class="brand">Tommo <span class="tag">OFFLINE</span></div>
     <h2>Sign in</h2>
     <p>Your name goes on every change you make, so the team can see who changed what.</p>
     <label>Name<input id="lgName" type="text" list="lgUsers" autocomplete="name" autocapitalize="words" required></label>
@@ -877,7 +958,7 @@ const XL = (() => {
     e.setUint32(12, cSize, true); e.setUint32(16, off, true);
     return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   }
-  const esc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F  ]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const esc = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hex8 = c => "FF" + c.replace("#", "").toUpperCase();
 
   /* book = { sheets: [{ name, rows, sty, f, colW, hidden, merges, freezeRow }], styles } */
@@ -1010,7 +1091,7 @@ const Store = (() => {
 
 
 /* =====================================================================
-   Offline Test — app
+   Tommo — app
    Model:  WB = imported workbook (never changed).  WK[i] = my edits per sheet.
    Edits are keyed by Excel row (er, 0-based) and column (c, 0-based).
    View rows r: r = er + OFF, where OFF = 0 when row 1 is a header row, else 1.
@@ -1021,7 +1102,7 @@ const ASSET_PRESET = {
   edit: ["Model Number", "Serial Number", "SN Verified by CFT", "Skip SN - Verify in future", "Physical Tag Applied"],
   show: ["Description", "Space", "Manufacturer", "Asset Location Tag"]
 };
-const APP_VERSION = "5.5";
+const APP_VERSION = "6.1";
 const PASSWORD = "aaa";   // shared sign-in password. Change it here. (A sign-in step, not real security: anyone can read this file.)
 
 let WB = null;          // { fileName, importedAt, fp, styles, sheets: [{ name, raw, sty, f, colW, hidden, merges }] }
@@ -1279,7 +1360,13 @@ function cellStyleCss(s, changed){
   if (s.b) css += "font-weight:700;"; if (s.i) css += "font-style:italic;"; if (s.u) css += "text-decoration:underline;";
   if (s.ha === "center" || s.ha === "right") css += `text-align:${s.ha};`;
   const dark = DARK();
-  if (s.fill && !changed) { css += `background-color:${s.fill};`; css += `color:${s.color && Math.abs(lum(s.color) - lum(s.fill)) > 0.35 ? s.color : (lum(s.fill) > 0.5 ? "#111" : "#fff")};`; }
+  if (s.fill && !changed && dark) {
+    // dark mode: Excel's fills are made for white paper, so tone them down instead of painting bright blocks
+    const L = lum(s.fill);
+    if (L < 0.9) css += `background-color:color-mix(in srgb, ${s.fill} ${L > 0.6 ? 22 : 34}%, var(--surface));`;
+    if (s.color && lum(s.color) > 0.45) css += `color:${s.color};`;
+  }
+  else if (s.fill && !changed) { css += `background-color:${s.fill};`; css += `color:${s.color && Math.abs(lum(s.color) - lum(s.fill)) > 0.35 ? s.color : (lum(s.fill) > 0.5 ? "#111" : "#fff")};`; }
   else if (s.color && !(dark && lum(s.color) < 0.45) && !(!dark && lum(s.color) > 0.85)) css += `color:${s.color};`;
   return css;
 }
@@ -2355,6 +2442,154 @@ $("#view-missing").addEventListener("click", e => {
   if (e.target.closest("#mExport")) exportMissReport();
 });
 
+
+/* =====================================================================
+   Dashboard: project status built live from the open sheet
+   ===================================================================== */
+const DAY = 86400000;
+function dashCfg(){ if (!cfg.dash) cfg.dash = { title: "", cols: null }; return cfg.dash; }
+function dashCols(){
+  const d = dashCfg();
+  if (Array.isArray(d.cols) && d.cols.length) return d.cols.filter(c => c < HEAD.length);
+  M.sel = M.sel || new Set();
+  const keep = M.sel; M.sel = new Set(); const t = trackedCols(); M.sel = keep;   // default = editable columns, skip-type left out
+  return t;
+}
+function computeDash(){
+  const cols = dashCols(), nT = cols.length, G = cfg.group;
+  const skipC = HEAD.findIndex((h, i) => cfg.headerRow && isBool(i) && /\bskip\b/i.test(h));
+  const filled = new Array(nT).fill(0);
+  const areas = new Map();
+  let total = 0, complete = 0, skipped = 0;
+  for (let r = 1; r <= nRows(); r++) {
+    if (rowBlank(r)) continue;
+    total++;
+    if (skipC >= 0 && curVal(r, skipC) === true) skipped++;
+    let nm = 0;
+    for (let k = 0; k < nT; k++) { if (isMissing(r, cols[k])) nm++; else filled[k]++; }
+    if (!nm) complete++;
+    if (G >= 0) {
+      const a_ = vt(curVal(r, G)).trim() || "(blank)";
+      let x = areas.get(a_); if (!x) areas.set(a_, x = { name: a_, rows: 0, done: 0, cells: 0 });
+      x.rows++; if (!nm) x.done++; x.cells += nT - nm;
+    }
+  }
+  // activity from the change log (this sheet, real edits only)
+  const now = Date.now(), start = new Date(); start.setHours(0, 0, 0, 0);
+  const days = Array.from({ length: 14 }, (_, i) => ({ t: start.getTime() - (13 - i) * DAY, n: 0 }));
+  const people = new Map(); let week = 0; const recent = [];
+  for (const e of log) {
+    if (e.s !== SH.name || /\(undo\)/.test(e.n)) continue;
+    if (recent.length < 8) recent.push(e);
+    if (now - e.t < 7 * DAY) week++;
+    const di = Math.floor((e.t - days[0].t) / DAY);
+    if (di >= 0 && di < 14) { days[di].n++; people.set(e.u, (people.get(e.u) || 0) + 1); }
+  }
+  recent.sort((x, y) => y.t - x.t);
+  return { cols, filled, total, complete, skipped, skipC, areas: [...areas.values()], days, people: [...people.entries()].sort((x, y) => y[1] - x[1]), week, recent: recent.slice(0, 8) };
+}
+const pctN = (a, b) => b ? a / b * 100 : 0;
+const fmtPct = p => (p > 0 && p < 1 ? p.toFixed(1) : Math.round(p)) + "%";
+function hbar(p, tip){ return `<div class="dbar" data-tip="${escH(tip)}"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>`; }
+function renderDash(){
+  const el = $("#dash");
+  if (!WB) { el.innerHTML = `<div class="panel"><h2>Dashboard</h2><p>Open a workbook to see project status.</p></div>`; return; }
+  const D = computeDash(), d = dashCfg(), nT = D.cols.length;
+  const title = d.title || SH.name;
+  const pDone = pctN(D.complete, D.total);
+  const cellsFilled = D.filled.reduce((s, x) => s + x, 0), pCells = pctN(cellsFilled, D.total * nT);
+  const edits = WK.reduce((s, w) => s + Object.values(w.edits).reduce((x, e) => x + Object.keys(e).length, 0), 0);
+  const areasDone = D.areas.filter(x => x.done === x.rows).length;
+  const worst = D.areas.filter(x => x.done < x.rows).sort((x, y) => (y.rows - y.done) - (x.rows - x.done) || (x.cells / x.rows) - (y.cells / y.rows)).slice(0, 12);
+  const notStarted = D.areas.filter(x => x.cells === 0).length, inProg = D.areas.length - areasDone - notStarted;
+  const maxDay = Math.max(1, ...D.days.map(x => x.n)), maxP = Math.max(1, ...D.people.map(x => x[1]));
+  const dfmt = t => new Date(t).toLocaleDateString([], { month: "short", day: "numeric" });
+  el.innerHTML = `
+    <div class="dhead">
+      <div><h1 class="dtitle">${escH(title)}</h1>
+        <p class="dsub">${escH(WB.fileName)} · as of ${escH(fmtShort(Date.now()))} · ${edits ? `${edits.toLocaleString()} edited cell${edits > 1 ? "s" : ""} on this device` : "no edits yet"}. Merge teammates' changes first for a team-wide picture.</p></div>
+      <div class="dbtns"><button class="btn sm ghost" id="dEdit">Customize</button><button class="btn sm ghost" id="dPrint">Print / PDF</button><button class="btn sm accent" id="dPresent">Present</button></div>
+    </div>
+
+    <div class="dgrid dtop">
+      <div class="dcard dhero"><span class="dlab">Assets fully complete</span><b class="dbig">${fmtPct(pDone)}</b>
+        ${hbar(pDone, `${D.complete.toLocaleString()} of ${D.total.toLocaleString()} assets complete`)}
+        <span class="dnote">${D.complete.toLocaleString()} of ${D.total.toLocaleString()} assets have every step done</span></div>
+      <div class="dcard"><span class="dlab">Total assets</span><b class="dnum">${D.total.toLocaleString()}</b><span class="dnote">${cfg.group >= 0 ? `across ${D.areas.length.toLocaleString()} ${escH(HEAD[cfg.group])} values` : escH(SH.name)}</span></div>
+      <div class="dcard"><span class="dlab">Remaining</span><b class="dnum">${(D.total - D.complete).toLocaleString()}</b><span class="dnote">assets with at least one step open</span></div>
+      <div class="dcard"><span class="dlab">Steps filled</span><b class="dnum">${fmtPct(pCells)}</b><span class="dnote">${cellsFilled.toLocaleString()} of ${(D.total * nT).toLocaleString()} step cells</span></div>
+      <div class="dcard"><span class="dlab">Updates, last 7 days</span><b class="dnum">${D.week.toLocaleString()}</b><span class="dnote">${D.people.length ? `${D.people.length} ${D.people.length > 1 ? "people" : "person"} in the last 14 days` : "no activity logged yet"}</span></div>
+    </div>
+
+    <div class="dgrid dmid">
+      <div class="dcard">
+        <h3>Progress by step</h3>
+        <div class="dsteps">${D.cols.map((c, k) => { const p = pctN(D.filled[k], D.total); return `<div class="dstep"><div class="dsl"><span>${escH(HEAD[c])}</span><b>${fmtPct(p)}</b></div>${hbar(p, `${HEAD[c]}: ${D.filled[k].toLocaleString()} of ${D.total.toLocaleString()} filled`)}<small>${D.filled[k].toLocaleString()} done · ${(D.total - D.filled[k]).toLocaleString()} to go</small></div>`; }).join("")}</div>
+        ${D.skipC >= 0 && D.skipped ? `<p class="dnote" style="margin-top:10px">${D.skipped.toLocaleString()} assets marked “${escH(HEAD[D.skipC])}”.</p>` : ""}
+      </div>
+      ${cfg.group >= 0 ? `<div class="dcard">
+        <h3>${escH(HEAD[cfg.group])} with the most assets left</h3>
+        <div class="dchips"><span><b>${areasDone.toLocaleString()}</b> complete</span><span><b>${inProg.toLocaleString()}</b> in progress</span><span><b>${notStarted.toLocaleString()}</b> not started</span><span class="dtot">of ${D.areas.length.toLocaleString()}</span></div>
+        ${worst.length ? `<div class="dareas">${worst.map(x => { const p = pctN(x.cells, x.rows * nT); return `<div class="darea"><span class="dan" title="${escH(x.name)}">${escH(x.name)}</span>${hbar(p, `${x.name}: ${fmtPct(p)} of steps filled · ${x.done} of ${x.rows} assets complete`)}<span class="dap">${fmtPct(p)}</span><span class="dar">${(x.rows - x.done).toLocaleString()} left</span></div>`; }).join("")}</div>` : `<p class="dnote">Every area is complete. ✓</p>`}
+      </div>` : ""}
+    </div>
+
+    <div class="dgrid dbot">
+      <div class="dcard">
+        <h3>Updates per day <small>last 14 days</small></h3>
+        <div class="dcols">${D.days.map(x => `<div class="dcol" data-tip="${escH(dfmt(x.t))}: ${x.n} update${x.n === 1 ? "" : "s"}"><i style="height:${x.n ? Math.max(3, x.n / maxDay * 100) : 0}%"></i></div>`).join("")}</div>
+        <div class="daxis"><span>${dfmt(D.days[0].t)}</span><span>${dfmt(D.days[6].t)}</span><span>Today</span></div>
+      </div>
+      <div class="dcard">
+        <h3>Who's updating <small>last 14 days</small></h3>
+        ${D.people.length ? `<div class="dpeople">${D.people.slice(0, 8).map(([u, n]) => `<div class="dper"><span>${escH(u)}</span>${hbar(n / maxP * 100, `${u}: ${n} update${n === 1 ? "" : "s"}`)}<b>${n.toLocaleString()}</b></div>`).join("")}</div>` : `<p class="dnote">No updates logged yet.</p>`}
+      </div>
+      <div class="dcard">
+        <h3>Latest updates</h3>
+        ${D.recent.length ? `<div class="drecent">${D.recent.map(e => `<div class="drc"><b>${escH(e.k)}</b> <span>${escH(e.c)}</span> → <span class="drv">${escH(String(e.n).replace(/\s+\(merged\)$/, "") || "(blank)")}</span><small>${escH(e.u)} · ${escH(fmtShort(e.t))}</small></div>`).join("")}</div>` : `<p class="dnote">Nothing yet.</p>`}
+      </div>
+    </div>
+    <p class="dfoot">Tommo · ${escH(title)} · ${escH(fmtStamp(Date.now()))}</p>`;
+}
+function openDashCustomize(){
+  const d = dashCfg(), cur = dashCols();
+  openDlg("Customize dashboard", `
+    <label class="lbl" for="dcTitle"><b>Title</b></label>
+    <input id="dcTitle" class="sel-in" style="width:100%;margin:6px 0 12px" value="${escH(d.title || "")}" placeholder="${escH(SH.name)}">
+    <b>Steps that count toward “complete”</b>
+    <div class="scroll" style="max-height:44dvh;margin-top:6px">${HEAD.map((h, i) => `<div class="opt"><input type="checkbox" id="dc${i}" data-dc="${i}" ${cur.includes(i) ? "checked" : ""}><label class="lbl" for="dc${i}">${escH(h)}${isEditable(i) ? "" : " <small>(locked)</small>"}</label></div>`).join("")}</div>`,
+    `<button class="btn ghost" data-dreset>Reset</button><button class="btn ghost" data-close>Cancel</button><button class="btn accent" data-dsave>Save</button>`);
+  dlgHandler = e => {
+    if (e.type !== "click") return;
+    if (e.target.closest("[data-dreset]")) { cfg.dash = { title: "", cols: null }; saveCfg(); closeDlg(); renderDash(); return; }
+    if (e.target.closest("[data-dsave]")) {
+      const cols = [...document.querySelectorAll("[data-dc]")].filter(x => x.checked).map(x => +x.dataset.dc);
+      if (!cols.length) { toast("Pick at least one step", true); return; }
+      cfg.dash = { title: $("#dcTitle").value.trim(), cols }; saveCfg(); closeDlg(); renderDash();
+    }
+  };
+}
+function setPresent(on){
+  document.body.classList.toggle("present", on);
+  $("#dExit").classList.toggle("hidden", !on);
+  const de = document.documentElement;
+  if (on && de.requestFullscreen && !document.fullscreenElement) de.requestFullscreen().catch(() => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")) setPresent(false); });
+$("#view-dash").addEventListener("click", e => {
+  if (e.target.closest("#dPresent")) setPresent(true);
+  else if (e.target.closest("#dExit")) setPresent(false);
+  else if (e.target.closest("#dPrint")) window.print();
+  else if (e.target.closest("#dEdit")) openDashCustomize();
+});
+/* one tooltip for every bar on the dashboard (hover with a mouse, tap on a touchscreen) */
+const dtip = document.createElement("div"); dtip.className = "dtip hidden"; document.body.appendChild(dtip);
+const showTip = (t, x, y) => { dtip.textContent = t; dtip.classList.remove("hidden"); const w = dtip.offsetWidth; dtip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x - w / 2)) + "px"; dtip.style.top = Math.max(6, y - 40) + "px"; };
+$("#view-dash").addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType === "mouse") showTip(t.dataset.tip, e.clientX, e.clientY); else if (e.pointerType === "mouse") dtip.classList.add("hidden"); });
+$("#view-dash").addEventListener("pointerdown", e => { const t = e.target.closest("[data-tip]"); if (t && e.pointerType !== "mouse") { showTip(t.dataset.tip, e.clientX, e.clientY); clearTimeout(dtip._t); dtip._t = setTimeout(() => dtip.classList.add("hidden"), 2200); } });
+$("#view-dash").addEventListener("pointerleave", () => dtip.classList.add("hidden"));
+
 /* =====================================================================
    Other views
    ===================================================================== */
@@ -2804,9 +3039,11 @@ function sampleBook(){
 let current = "grid";
 function show(v){
   current = v;
-  for (const s of ["grid", "missing", "changes", "file", "settings", "test"]) $("#view-" + s).classList.toggle("hidden", s !== v);
+  for (const s of ["grid", "dash", "missing", "changes", "file", "settings"]) $("#view-" + s).classList.toggle("hidden", s !== v);
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   applyLayout();
+  if (v !== "dash" && document.body.classList.contains("present")) setPresent(false);
+  if (v === "dash") renderDash();
   if (v === "changes") renderChanges(); if (v === "file") renderFile(); if (v === "missing") renderMissing(); if (v === "settings") renderSettings();
   if (v === "grid" && WB) { renderGrid(); focusSink(); }
 }
@@ -2942,7 +3179,7 @@ function updateUserUI(){
   if (current === "settings") renderSettings();
 }
 function renderSettings(){
-  $("#appVer").textContent = `Offline Test · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
+  $("#appVer").textContent = `Tommo · version ${APP_VERSION}${navigator.standalone || matchMedia("(display-mode: standalone)").matches ? " · Home Screen app" : ""}`;
   $("#stName").value = prefs.current || "";
   $("#stRemember").checked = prefs.remember !== false;
   document.querySelectorAll("#stTheme button").forEach(b => b.classList.toggle("on", b.dataset.v === prefs.theme));
